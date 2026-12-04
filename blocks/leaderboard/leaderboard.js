@@ -59,6 +59,11 @@ function readConfig(block) {
     const { origin } = new URL(cfg.api, window.location.href);
     if (origin !== API_ORIGIN && !IS_DEV) cfg.api = DEFAULTS.api;
   } catch (e) { cfg.api = DEFAULTS.api; }
+  // Local/preview hosts default to the mock JSON; author `mode | live` to hit the real API.
+  const authoredMode = [...block.children].some(
+    (row) => row.firstElementChild?.textContent.trim().toLowerCase() === 'mode',
+  );
+  if (IS_DEV && !authoredMode) cfg.mode = 'mock';
   if (cfg.mode === 'mock' && !IS_DEV) cfg.mode = 'live';
   if (!IS_DEV) cfg['site-key'] = DEFAULTS['site-key'];
 
