@@ -89,7 +89,7 @@ export default function decorate(block) {
   if (!carousel && labels.length > 1) {
     const heading = document.createElement('h2');
     heading.className = 'reward-list-heading';
-    heading.textContent = labels[0];
+    [heading.textContent] = labels;
     parts.push(heading);
   }
 

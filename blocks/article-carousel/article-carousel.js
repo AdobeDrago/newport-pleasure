@@ -1,6 +1,7 @@
 /**
  * Builds one slide from an authored row.
- * Cells: image | badge (optional, e.g. "+25 Points") | meta (date, category) | body (title link, summary, CTA link).
+ * Cells: image | badge (optional, e.g. "+25 Points") | meta (date, category)
+ * | body (title link, summary, CTA link).
  * The tile shows the image, badge and engagement row; the text stays in the DOM, hidden,
  * and the whole tile links to the article through the title link.
  * @param {Element} row The authored row
@@ -137,7 +138,8 @@ export default function decorate(block) {
   bulletButtons.forEach((b, i) => b.addEventListener('click', () => {
     const current = currentIndex();
     const currentSlide = ((current % count) + count) % count;
-    const delta = ((i - currentSlide + count + Math.floor(count / 2)) % count) - Math.floor(count / 2);
+    const half = Math.floor(count / 2);
+    const delta = ((i - currentSlide + count + half) % count) - half;
     scrollToIndex(current + delta);
   }));
 

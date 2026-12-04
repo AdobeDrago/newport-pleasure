@@ -31,9 +31,15 @@ const DEFAULTS = {
 };
 
 const TABLES = [
-  { key: 'leaderboardAlltimes', title: 'All Time High Score', col: 'Score', value: 'score', empty: 'No all-time scores available' },
-  { key: 'leaderboardThisWeek', title: 'This Week’s High Scores', col: 'Score', value: 'score', empty: 'No weekly scores available' },
-  { key: 'leaderboardTopPlayers', title: 'Top Loyal Players', col: 'Plays', value: 'numberOfPlays', empty: 'No loyal players data available' },
+  {
+    key: 'leaderboardAlltimes', title: 'All Time High Score', col: 'Score', value: 'score', empty: 'No all-time scores available',
+  },
+  {
+    key: 'leaderboardThisWeek', title: 'This Week’s High Scores', col: 'Score', value: 'score', empty: 'No weekly scores available',
+  },
+  {
+    key: 'leaderboardTopPlayers', title: 'Top Loyal Players', col: 'Plays', value: 'numberOfPlays', empty: 'No loyal players data available',
+  },
 ];
 
 function readConfig(block) {
@@ -210,7 +216,9 @@ export default async function decorate(block) {
   block.append(selector, header, content, play);
 
   let profileLabel = '';
-  try { profileLabel = playerLabel(await api.profile()); } catch (e) { /* signed out: no (YOU) row */ }
+  try {
+    profileLabel = playerLabel(await api.profile());
+  } catch (e) { /* signed out: no (YOU) row */ }
 
   function render(data) {
     best.textContent = data?.maxScore ?? '--';
@@ -234,7 +242,9 @@ export default async function decorate(block) {
     status.textContent = 'Loading…';
     try {
       const list = await api.versions(game.id);
-      const versions = list.flatMap((g) => g.versions || []).filter((v) => v.version && v.versionName);
+      const versions = list
+        .flatMap((g) => g.versions || [])
+        .filter((v) => v.version && v.versionName);
       select.replaceChildren(...versions.map((v) => new Option(v.versionName, v.version)));
       versionWrap.hidden = versions.length < 2; // single version: picker stays hidden
       if (versions.length) await showVersion(versions[0].version);
