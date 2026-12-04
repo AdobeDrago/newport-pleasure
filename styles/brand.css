@@ -1,0 +1,53 @@
+/*
+ * Legacy variable names used across the site's CSS.
+ * No values are defined here: every name aliases a system token from design/tokens.json,
+ * generated into design/tokens.css (loaded by scripts/design-tokens.js).
+ */
+:root {
+  /* colors */
+  --background-color: var(--newport-system-color-surface-default);
+  --text-color: var(--newport-system-color-text-primary);
+  --link-color: var(--newport-system-color-text-link-default);
+  --link-hover-color: var(--newport-system-color-text-link-hover);
+  --light-color: var(--newport-system-color-surface-muted);
+  --dark-color: var(--newport-system-color-text-inverse);
+  --brand-orange: var(--newport-system-color-brand-primary);
+  --brand-orange-hover: var(--newport-system-color-action-primary-background-hover);
+  --brand-orange-hover-ring: var(--newport-system-color-action-primary-ring);
+  --brand-green: var(--newport-system-color-brand-secondary);
+  --brand-grey: var(--newport-system-color-action-secondary-background);
+  --input-border-color: var(--newport-system-color-border-input);
+  --panel-background: var(--newport-system-color-surface-panel);
+
+  /* fonts */
+  --body-font-family: var(--newport-system-typography-body-font-family);
+  --heading-font-family: var(--newport-system-typography-heading-font-family);
+
+  /* body sizes */
+  --body-font-size-m: var(--newport-system-typography-body-font-size);
+  --body-font-size-s: var(--newport-system-typography-small-font-size);
+  --body-font-size-xs: var(--newport-system-typography-caption-font-size);
+
+  /* heading sizes (mobile first) */
+  --heading-font-size-xxl: var(--newport-system-typography-heading-1-font-size-mobile);
+  --heading-font-size-xl: var(--newport-system-typography-heading-2-font-size-mobile);
+  --heading-font-size-l: var(--newport-system-typography-heading-3-font-size-mobile);
+  --heading-font-size-m: var(--newport-system-typography-heading-4-font-size-mobile);
+  --heading-font-size-s: var(--newport-system-typography-heading-5-font-size-mobile);
+  --heading-font-size-xs: var(--newport-system-typography-heading-6-font-size-mobile);
+
+  /* spacing */
+  --content-max-width: var(--newport-system-layout-container-max);
+  --nav-height: 0; /* unitless on purpose: 404.html calc() depends on it; left as is */
+}
+
+@media (width >= 900px) {
+  :root {
+    --heading-font-size-xxl: var(--newport-system-typography-heading-1-font-size-desktop);
+    --heading-font-size-xl: var(--newport-system-typography-heading-2-font-size-desktop);
+    --heading-font-size-l: var(--newport-system-typography-heading-3-font-size-desktop);
+    --heading-font-size-m: var(--newport-system-typography-heading-4-font-size-desktop);
+    --heading-font-size-s: var(--newport-system-typography-heading-5-font-size-desktop);
+    --heading-font-size-xs: var(--newport-system-typography-heading-6-font-size-desktop);
+  }
+}

@@ -1,0 +1,287 @@
+/*
+ * Section wrapper: banners sit 25px in from the viewport edge; the hero
+ * variant runs edge to edge. Dimensions are measured from the source page
+ * (banner heights are fixed, copy sits inside a 1640px container).
+ */
+main > .section > .promo-banner-wrapper {
+  max-width: none;
+  padding: 0 25px;
+}
+
+main > .section > .promo-banner-wrapper:has(.promo-banner.hero) {
+  padding: 0;
+}
+
+main > .section:has(.promo-banner-wrapper) {
+  margin: 45px 0;
+}
+
+main > .section:first-of-type:has(.promo-banner.hero) {
+  margin-top: 0;
+}
+
+/* audience-targeted banner that the source page hides for the current visitor */
+main > .section:has(.promo-banner.audience-menthol) {
+  display: none;
+}
+
+.promo-banner {
+  --pb-height: 750px;
+  --pb-pad-top: 34px;
+
+  position: relative;
+  isolation: isolate;
+  display: flex;
+  align-items: center;
+  overflow: hidden;
+  min-height: var(--pb-height);
+  box-sizing: border-box;
+  color: #fff;
+}
+
+.promo-banner.hero {
+  --pb-height: 609px;
+}
+
+.promo-banner.content-bottom {
+  --pb-height: 866px;
+
+  align-items: flex-end;
+}
+
+.promo-banner.wide {
+  --pb-height: 633px;
+  --pb-pad-top: 194px;
+}
+
+/* background photo covers the whole banner */
+.promo-banner .promo-banner-bg {
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+}
+
+.promo-banner .promo-banner-bg img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: center;
+}
+
+.promo-banner .promo-banner-content {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 20px;
+  width: 100%;
+  max-width: 1640px;
+  margin: 0 auto;
+  box-sizing: border-box;
+  padding: 50px 20px;
+  text-align: center;
+}
+
+.promo-banner .promo-banner-media img,
+.promo-banner .promo-banner-text img {
+  display: block;
+  max-width: 100%;
+  height: auto;
+}
+
+.promo-banner h1,
+.promo-banner h2,
+.promo-banner h3 {
+  margin: 0;
+  font-family: var(--heading-font-family);
+  font-size: 48px;
+  font-weight: 900;
+  line-height: 1;
+  letter-spacing: 0.56px;
+  text-transform: uppercase;
+  color: #fff;
+}
+
+.promo-banner.mobile-heading-lg h2 {
+  font-size: 56px;
+}
+
+.promo-banner p {
+  margin: 0;
+  font-size: 24px;
+  line-height: 29px;
+}
+
+/* the supporting line carries 20px above and 10px below, as authored in the source */
+.promo-banner .promo-banner-text h2 + p:not(.promo-banner-cta-wrapper) {
+  padding: 20px 0 10px;
+}
+
+/* call to action: orange by default, gold with the "gold" variant */
+.promo-banner .promo-banner-cta-wrapper {
+  margin-top: 38px;
+  padding: 0;
+}
+
+.promo-banner a.promo-banner-cta:any-link {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  box-sizing: border-box;
+  width: 288px;
+  max-width: 100%;
+  height: 52px;
+  padding: 10px 24px;
+  border-radius: var(--button-radius);
+  background-color: var(--brand-orange);
+  color: #fff;
+  font-family: var(--button-font-family);
+  font-size: 14px;
+  font-weight: 700;
+  letter-spacing: var(--button-letter-spacing);
+  text-align: center;
+  text-decoration: none;
+  text-transform: uppercase;
+}
+
+.promo-banner a.promo-banner-cta:any-link:hover,
+.promo-banner a.promo-banner-cta:any-link:focus-visible {
+  background-color: var(--brand-orange-hover);
+}
+
+.promo-banner.gold a.promo-banner-cta:any-link {
+  background: linear-gradient(90deg, #ca9a36 43.48%, #ffe592);
+}
+
+.promo-banner.gold a.promo-banner-cta:any-link:hover,
+.promo-banner.gold a.promo-banner-cta:any-link:focus-visible {
+  background: linear-gradient(90deg, #b08428 43.48%, #f0d070);
+}
+
+@media (width >= 769px) {
+  .promo-banner .promo-banner-content {
+    align-items: flex-start;
+    gap: 0;
+    padding: var(--pb-pad-top) 152px 0;
+    text-align: left;
+  }
+
+  .promo-banner h1,
+  .promo-banner h2,
+  .promo-banner h3 {
+    min-height: 120px;
+    font-size: 60px;
+    line-height: 60px;
+  }
+
+  .promo-banner.hero h2 {
+    font-size: 70px;
+    line-height: 70px;
+  }
+
+  .promo-banner.mobile-heading-lg h2 {
+    font-size: 60px;
+  }
+
+  /* hero: logo lockup left, headline and button right, copy block nudged 19px below center */
+  .promo-banner.hero .promo-banner-content {
+    flex-direction: row;
+    align-items: center;
+    padding: 0;
+  }
+
+  .promo-banner.hero .promo-banner-media {
+    flex: 0 0 auto;
+    width: 561px;
+    max-width: 40%;
+    margin-left: 8.66%;
+  }
+
+  .promo-banner.hero .promo-banner-text {
+    flex: 0 0 auto;
+    margin: 38px 0 0 15.8%;
+  }
+
+  /* content-right: logo and copy pushed to the right edge, right aligned, sitting 195px above the bottom */
+  .promo-banner.content-right .promo-banner-content {
+    align-items: flex-end;
+    padding: 0 152px 195px;
+    text-align: right;
+  }
+
+  .promo-banner.content-right .promo-banner-text img {
+    display: block;
+    width: 327px;
+    max-width: 100%;
+    height: auto;
+    margin-left: auto;
+  }
+
+  .promo-banner.content-right .promo-banner-text {
+    text-align: right;
+  }
+}
+
+/* phones and small tablets: content is centered and stacked, positioned from the top of a fixed-height banner */
+@media (width < 769px) {
+  .promo-banner {
+    --pb-height: 764px;
+    --pb-mobile-top: 362px;
+
+    align-items: flex-start;
+    height: var(--pb-height);
+    overflow: visible;
+  }
+
+  .promo-banner.hero {
+    --pb-height: 736px;
+    --pb-mobile-top: 28px;
+  }
+
+  .promo-banner.content-bottom {
+    --pb-height: 704px;
+    --pb-mobile-top: 406px;
+
+    align-items: flex-start;
+  }
+
+  .promo-banner.wide {
+    --pb-height: 558px;
+    --pb-mobile-top: 434px;
+  }
+
+  .promo-banner .promo-banner-content {
+    gap: 0;
+    padding: var(--pb-mobile-top) 15px 0;
+  }
+
+  .promo-banner.hero .promo-banner-content {
+    padding-inline: 5px;
+  }
+
+  .promo-banner.hero .promo-banner-media {
+    width: 100%;
+    margin-bottom: 6px;
+  }
+
+  .promo-banner.hero .promo-banner-text {
+    width: 100%;
+  }
+
+  .promo-banner.hero h2 {
+    padding-bottom: 30px;
+  }
+
+  .promo-banner .promo-banner-text h2 + p:not(.promo-banner-cta-wrapper) {
+    padding: 10px 20px 0;
+  }
+
+  .promo-banner .promo-banner-cta-wrapper {
+    margin-top: 22px;
+  }
+
+  .promo-banner.content-right .promo-banner-text img {
+    width: 152px;
+    margin: 0 auto;
+  }
+}

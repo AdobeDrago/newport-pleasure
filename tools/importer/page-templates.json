@@ -1,0 +1,54 @@
+{
+  "metadata": {
+    "projectType": "da"
+  },
+  "templates": [
+    {
+      "name": "home",
+      "urls": [
+        "https://www.newport-pleasure.com/"
+      ],
+      "representativeUrl": "https://www.newport-pleasure.com/",
+      "description": "Logged-out homepage: sign-in (login) and email registration (registration-wizard) panel on a full-bleed green photo band",
+      "blocks": [
+        {
+          "name": "hero-login",
+          "instances": [
+            ".cmp-section--background-img:has(#np-logo) > picture.cmp-section__background-picture"
+          ]
+        },
+        {
+          "name": "login",
+          "instances": [
+            ".cmp-login__login"
+          ]
+        },
+        {
+          "name": "registration-wizard",
+          "instances": [
+            ".cmp-login__register"
+          ]
+        }
+      ],
+      "sections": [
+        {
+          "id": "section-1",
+          "name": "Sign-in band",
+          "selector": [
+            "div.section.cmp-section--alignment-left:has(.cmp-login)",
+            ".cmp-section--background-img:has(.cmp-login)"
+          ],
+          "style": "login-panel",
+          "blocks": [
+            "hero-login",
+            "login",
+            "registration-wizard"
+          ],
+          "defaultContent": [
+            "#find-your-logo"
+          ]
+        }
+      ]
+    }
+  ]
+}

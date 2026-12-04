@@ -1,0 +1,79 @@
+/*
+ * Section hosting the hero-login photo (class added by hero-login.js).
+ * The photo covers the whole section, including the blocks that follow it,
+ * so the section drops the default section margins and fills the viewport.
+ * Source: .cmp-section__container padding 30px 0, plus spacer components
+ * below the sign-in panel (4 x 30px mobile, 3 x 75px desktop).
+ */
+main > .section.hero-login-section {
+  position: relative;
+  isolation: isolate;
+  overflow: hidden;
+  min-height: 100vh;
+  margin: 0;
+  padding: var(--newport-component-hero-login-padding-top) 0 150px;
+  box-sizing: border-box;
+}
+
+main > .section.hero-login-section > .hero-login-wrapper {
+  max-width: none;
+  padding: 0;
+}
+
+.hero-login {
+  position: static;
+  text-align: center;
+}
+
+/* background photo: absolutely positioned against the section */
+.hero-login .hero-login-bg {
+  position: absolute;
+  inset: 0;
+  z-index: var(--newport-component-hero-login-layer);
+  display: block;
+  overflow: hidden;
+}
+
+.hero-login .hero-login-bg img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  max-width: none;
+  object-fit: cover;
+  object-position: 50% 50%;
+}
+
+/* brand wordmark */
+.hero-login .hero-login-content {
+  padding: var(--newport-component-hero-login-content-padding-block-mobile) 0;
+}
+
+.hero-login .hero-login-content picture {
+  display: block;
+}
+
+.hero-login .hero-login-content img {
+  display: block;
+  width: 237px;
+  max-width: 100%;
+  height: auto;
+  margin: 0 auto;
+}
+
+.hero-login .hero-login-content p {
+  margin: 0;
+}
+
+@media (width >= 900px) {
+  main > .section.hero-login-section {
+    padding-bottom: 330px;
+  }
+
+  .hero-login .hero-login-content {
+    padding: var(--newport-component-hero-login-content-padding-block-desktop) 0;
+  }
+
+  .hero-login .hero-login-content img {
+    width: 314px;
+  }
+}

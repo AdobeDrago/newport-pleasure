@@ -1,0 +1,1381 @@
+{
+  "mock-cf-0001": {
+    "leaderboardAlltimes": [
+      {
+        "campaignItemId": 44,
+        "gameVersion": "mock-cf-0001",
+        "score": 140000,
+        "won": true,
+        "displayName": "Sam O, ASHLAND, KY",
+        "timestamp": "2026-11-01T00:00:00Z",
+        "isCurrentUser": false
+      },
+      {
+        "campaignItemId": 44,
+        "gameVersion": "mock-cf-0001",
+        "score": 120400,
+        "won": true,
+        "displayName": "Riley V, FAIRMONT, WV",
+        "timestamp": "2026-11-03T03:11:00Z",
+        "isCurrentUser": false
+      },
+      {
+        "campaignItemId": 44,
+        "gameVersion": "mock-cf-0001",
+        "score": 103500,
+        "won": true,
+        "displayName": "Casey C, HUDSON, NY",
+        "timestamp": "2026-11-05T06:22:00Z",
+        "isCurrentUser": false
+      },
+      {
+        "campaignItemId": 44,
+        "gameVersion": "mock-cf-0001",
+        "score": 89000,
+        "won": true,
+        "displayName": "Morgan J, RIVERTON, UT",
+        "timestamp": "2026-11-07T09:33:00Z",
+        "isCurrentUser": false
+      },
+      {
+        "campaignItemId": 44,
+        "gameVersion": "mock-cf-0001",
+        "score": 76600,
+        "won": true,
+        "displayName": "Taylor Q, MADISON, WI",
+        "timestamp": "2026-11-09T12:44:00Z",
+        "isCurrentUser": false
+      },
+      {
+        "campaignItemId": 44,
+        "gameVersion": "mock-cf-0001",
+        "score": 65900,
+        "won": true,
+        "displayName": "Jamie X, GREENVILLE, SC",
+        "timestamp": "2026-11-11T15:55:00Z",
+        "isCurrentUser": false
+      },
+      {
+        "campaignItemId": 44,
+        "gameVersion": "mock-cf-0001",
+        "score": 56600,
+        "won": true,
+        "displayName": "Drew E, OAKDALE, CA",
+        "timestamp": "2026-11-13T18:06:00Z",
+        "isCurrentUser": false
+      },
+      {
+        "campaignItemId": 44,
+        "gameVersion": "mock-cf-0001",
+        "score": 48700,
+        "won": true,
+        "displayName": "Quinn L, DENTON, TX",
+        "timestamp": "2026-11-15T21:17:00Z",
+        "isCurrentUser": false
+      },
+      {
+        "campaignItemId": 44,
+        "gameVersion": "mock-cf-0001",
+        "score": 41900,
+        "won": true,
+        "displayName": "Avery S, LAKEVIEW, OH",
+        "timestamp": "2026-11-17T00:28:00Z",
+        "isCurrentUser": false
+      },
+      {
+        "campaignItemId": 44,
+        "gameVersion": "mock-cf-0001",
+        "score": 36000,
+        "won": true,
+        "displayName": "Reese Z, CLAYTON, MO",
+        "timestamp": "2026-11-19T03:39:00Z",
+        "isCurrentUser": false
+      },
+      {
+        "campaignItemId": 44,
+        "gameVersion": "mock-cf-0001",
+        "score": 31000,
+        "won": true,
+        "displayName": "Alex G, SPRINGFIELD, IL",
+        "timestamp": "2026-11-21T06:50:00Z",
+        "isCurrentUser": false
+      }
+    ],
+    "leaderboardThisWeek": [
+      {
+        "campaignItemId": 44,
+        "gameVersion": "mock-cf-0001",
+        "score": 30000,
+        "won": true,
+        "displayName": "Sam O, ASHLAND, KY",
+        "timestamp": "2026-11-28T00:00:00Z",
+        "isCurrentUser": false
+      },
+      {
+        "campaignItemId": 44,
+        "gameVersion": "mock-cf-0001",
+        "score": 25800,
+        "won": true,
+        "displayName": "Riley V, FAIRMONT, WV",
+        "timestamp": "2026-12-01T03:11:00Z",
+        "isCurrentUser": false
+      },
+      {
+        "campaignItemId": 44,
+        "gameVersion": "mock-cf-0001",
+        "score": 22200,
+        "won": true,
+        "displayName": "Casey C, HUDSON, NY",
+        "timestamp": "2026-12-01T06:22:00Z",
+        "isCurrentUser": false
+      },
+      {
+        "campaignItemId": 44,
+        "gameVersion": "mock-cf-0001",
+        "score": 19100,
+        "won": true,
+        "displayName": "Morgan J, RIVERTON, UT",
+        "timestamp": "2026-11-28T09:33:00Z",
+        "isCurrentUser": false
+      },
+      {
+        "campaignItemId": 44,
+        "gameVersion": "mock-cf-0001",
+        "score": 16400,
+        "won": true,
+        "displayName": "Taylor Q, MADISON, WI",
+        "timestamp": "2026-12-01T12:44:00Z",
+        "isCurrentUser": false
+      },
+      {
+        "campaignItemId": 44,
+        "gameVersion": "mock-cf-0001",
+        "score": 14100,
+        "won": true,
+        "displayName": "Jamie X, GREENVILLE, SC",
+        "timestamp": "2026-12-01T15:55:00Z",
+        "isCurrentUser": false
+      },
+      {
+        "campaignItemId": 44,
+        "gameVersion": "mock-cf-0001",
+        "score": 12100,
+        "won": true,
+        "displayName": "Drew E, OAKDALE, CA",
+        "timestamp": "2026-11-28T18:06:00Z",
+        "isCurrentUser": false
+      },
+      {
+        "campaignItemId": 44,
+        "gameVersion": "mock-cf-0001",
+        "score": 10400,
+        "won": true,
+        "displayName": "Quinn L, DENTON, TX",
+        "timestamp": "2026-12-01T21:17:00Z",
+        "isCurrentUser": false
+      },
+      {
+        "campaignItemId": 44,
+        "gameVersion": "mock-cf-0001",
+        "score": 9000,
+        "won": true,
+        "displayName": "Avery S, LAKEVIEW, OH",
+        "timestamp": "2026-12-01T00:28:00Z",
+        "isCurrentUser": false
+      },
+      {
+        "campaignItemId": 44,
+        "gameVersion": "mock-cf-0001",
+        "score": 7700,
+        "won": true,
+        "displayName": "Reese Z, CLAYTON, MO",
+        "timestamp": "2026-11-28T03:39:00Z",
+        "isCurrentUser": false
+      },
+      {
+        "campaignItemId": 44,
+        "gameVersion": "mock-cf-0001",
+        "score": 6600,
+        "won": true,
+        "displayName": "Alex G, SPRINGFIELD, IL",
+        "timestamp": "2026-12-01T06:50:00Z",
+        "isCurrentUser": false
+      }
+    ],
+    "leaderboardTopPlayers": [
+      {
+        "displayName": "Riley V, FAIRMONT, WV",
+        "isCurrentUser": false,
+        "numberOfPlays": 60,
+        "won": false
+      },
+      {
+        "displayName": "Casey C, HUDSON, NY",
+        "isCurrentUser": false,
+        "numberOfPlays": 48,
+        "won": false
+      },
+      {
+        "displayName": "Morgan J, RIVERTON, UT",
+        "isCurrentUser": false,
+        "numberOfPlays": 38,
+        "won": false
+      },
+      {
+        "displayName": "Taylor Q, MADISON, WI",
+        "isCurrentUser": false,
+        "numberOfPlays": 30,
+        "won": false
+      },
+      {
+        "displayName": "Jamie X, GREENVILLE, SC",
+        "isCurrentUser": false,
+        "numberOfPlays": 24,
+        "won": false
+      },
+      {
+        "displayName": "Drew E, OAKDALE, CA",
+        "isCurrentUser": false,
+        "numberOfPlays": 19,
+        "won": false
+      },
+      {
+        "displayName": "Quinn L, DENTON, TX",
+        "isCurrentUser": false,
+        "numberOfPlays": 15,
+        "won": false
+      },
+      {
+        "displayName": "Avery S, LAKEVIEW, OH",
+        "isCurrentUser": false,
+        "numberOfPlays": 12,
+        "won": false
+      },
+      {
+        "displayName": "Reese Z, CLAYTON, MO",
+        "isCurrentUser": false,
+        "numberOfPlays": 10,
+        "won": false
+      },
+      {
+        "displayName": "Alex G, SPRINGFIELD, IL",
+        "isCurrentUser": false,
+        "numberOfPlays": 8,
+        "won": false
+      },
+      {
+        "displayName": "Jordan N, BRISTOL, CT",
+        "isCurrentUser": false,
+        "numberOfPlays": 6,
+        "won": false
+      }
+    ],
+    "gameWins": 0,
+    "maxScore": 0
+  },
+  "mock-sd-0001": {
+    "leaderboardAlltimes": [
+      {
+        "campaignItemId": 44,
+        "gameVersion": "mock-sd-0001",
+        "score": 11800,
+        "won": true,
+        "displayName": "Sam O, ASHLAND, KY",
+        "timestamp": "2026-11-01T00:00:00Z",
+        "isCurrentUser": false
+      },
+      {
+        "campaignItemId": 44,
+        "gameVersion": "mock-sd-0001",
+        "score": 10100,
+        "won": true,
+        "displayName": "Riley V, FAIRMONT, WV",
+        "timestamp": "2026-11-03T03:11:00Z",
+        "isCurrentUser": false
+      },
+      {
+        "campaignItemId": 44,
+        "gameVersion": "mock-sd-0001",
+        "score": 8700,
+        "won": true,
+        "displayName": "Casey C, HUDSON, NY",
+        "timestamp": "2026-11-05T06:22:00Z",
+        "isCurrentUser": false
+      },
+      {
+        "campaignItemId": 44,
+        "gameVersion": "mock-sd-0001",
+        "score": 7500,
+        "won": true,
+        "displayName": "Morgan J, RIVERTON, UT",
+        "timestamp": "2026-11-07T09:33:00Z",
+        "isCurrentUser": false
+      },
+      {
+        "campaignItemId": 44,
+        "gameVersion": "mock-sd-0001",
+        "score": 6500,
+        "won": true,
+        "displayName": "Taylor Q, MADISON, WI",
+        "timestamp": "2026-11-09T12:44:00Z",
+        "isCurrentUser": false
+      },
+      {
+        "campaignItemId": 44,
+        "gameVersion": "mock-sd-0001",
+        "score": 5600,
+        "won": true,
+        "displayName": "Jamie X, GREENVILLE, SC",
+        "timestamp": "2026-11-11T15:55:00Z",
+        "isCurrentUser": false
+      },
+      {
+        "campaignItemId": 44,
+        "gameVersion": "mock-sd-0001",
+        "score": 4800,
+        "won": true,
+        "displayName": "Drew E, OAKDALE, CA",
+        "timestamp": "2026-11-13T18:06:00Z",
+        "isCurrentUser": false
+      },
+      {
+        "campaignItemId": 44,
+        "gameVersion": "mock-sd-0001",
+        "score": 4100,
+        "won": true,
+        "displayName": "Quinn L, DENTON, TX",
+        "timestamp": "2026-11-15T21:17:00Z",
+        "isCurrentUser": false
+      },
+      {
+        "campaignItemId": 44,
+        "gameVersion": "mock-sd-0001",
+        "score": 3500,
+        "won": true,
+        "displayName": "Avery S, LAKEVIEW, OH",
+        "timestamp": "2026-11-17T00:28:00Z",
+        "isCurrentUser": false
+      },
+      {
+        "campaignItemId": 44,
+        "gameVersion": "mock-sd-0001",
+        "score": 3000,
+        "won": true,
+        "displayName": "Reese Z, CLAYTON, MO",
+        "timestamp": "2026-11-19T03:39:00Z",
+        "isCurrentUser": false
+      },
+      {
+        "campaignItemId": 44,
+        "gameVersion": "mock-sd-0001",
+        "score": 2600,
+        "won": true,
+        "displayName": "Alex G, SPRINGFIELD, IL",
+        "timestamp": "2026-11-21T06:50:00Z",
+        "isCurrentUser": false
+      }
+    ],
+    "leaderboardThisWeek": [
+      {
+        "campaignItemId": 44,
+        "gameVersion": "mock-sd-0001",
+        "score": 9000,
+        "won": true,
+        "displayName": "Sam O, ASHLAND, KY",
+        "timestamp": "2026-11-28T00:00:00Z",
+        "isCurrentUser": false
+      },
+      {
+        "campaignItemId": 44,
+        "gameVersion": "mock-sd-0001",
+        "score": 7700,
+        "won": true,
+        "displayName": "Riley V, FAIRMONT, WV",
+        "timestamp": "2026-12-01T03:11:00Z",
+        "isCurrentUser": false
+      },
+      {
+        "campaignItemId": 44,
+        "gameVersion": "mock-sd-0001",
+        "score": 6700,
+        "won": true,
+        "displayName": "Casey C, HUDSON, NY",
+        "timestamp": "2026-12-01T06:22:00Z",
+        "isCurrentUser": false
+      },
+      {
+        "campaignItemId": 44,
+        "gameVersion": "mock-sd-0001",
+        "score": 5400,
+        "won": true,
+        "displayName": "Alex S, SPRINGFIELD, IL (YOU)",
+        "timestamp": "2026-12-01T09:12:00Z",
+        "isCurrentUser": true
+      },
+      {
+        "campaignItemId": 44,
+        "gameVersion": "mock-sd-0001",
+        "score": 5700,
+        "won": true,
+        "displayName": "Morgan J, RIVERTON, UT",
+        "timestamp": "2026-11-28T09:33:00Z",
+        "isCurrentUser": false
+      },
+      {
+        "campaignItemId": 44,
+        "gameVersion": "mock-sd-0001",
+        "score": 4900,
+        "won": true,
+        "displayName": "Taylor Q, MADISON, WI",
+        "timestamp": "2026-12-01T12:44:00Z",
+        "isCurrentUser": false
+      },
+      {
+        "campaignItemId": 44,
+        "gameVersion": "mock-sd-0001",
+        "score": 4200,
+        "won": true,
+        "displayName": "Jamie X, GREENVILLE, SC",
+        "timestamp": "2026-12-01T15:55:00Z",
+        "isCurrentUser": false
+      },
+      {
+        "campaignItemId": 44,
+        "gameVersion": "mock-sd-0001",
+        "score": 3600,
+        "won": true,
+        "displayName": "Drew E, OAKDALE, CA",
+        "timestamp": "2026-11-28T18:06:00Z",
+        "isCurrentUser": false
+      },
+      {
+        "campaignItemId": 44,
+        "gameVersion": "mock-sd-0001",
+        "score": 3100,
+        "won": true,
+        "displayName": "Quinn L, DENTON, TX",
+        "timestamp": "2026-12-01T21:17:00Z",
+        "isCurrentUser": false
+      },
+      {
+        "campaignItemId": 44,
+        "gameVersion": "mock-sd-0001",
+        "score": 2700,
+        "won": true,
+        "displayName": "Avery S, LAKEVIEW, OH",
+        "timestamp": "2026-12-01T00:28:00Z",
+        "isCurrentUser": false
+      },
+      {
+        "campaignItemId": 44,
+        "gameVersion": "mock-sd-0001",
+        "score": 2300,
+        "won": true,
+        "displayName": "Reese Z, CLAYTON, MO",
+        "timestamp": "2026-11-28T03:39:00Z",
+        "isCurrentUser": false
+      },
+      {
+        "campaignItemId": 44,
+        "gameVersion": "mock-sd-0001",
+        "score": 2000,
+        "won": true,
+        "displayName": "Alex G, SPRINGFIELD, IL",
+        "timestamp": "2026-12-01T06:50:00Z",
+        "isCurrentUser": false
+      }
+    ],
+    "leaderboardTopPlayers": [
+      {
+        "displayName": "Riley V, FAIRMONT, WV",
+        "isCurrentUser": false,
+        "numberOfPlays": 900,
+        "won": false
+      },
+      {
+        "displayName": "Casey C, HUDSON, NY",
+        "isCurrentUser": false,
+        "numberOfPlays": 720,
+        "won": false
+      },
+      {
+        "displayName": "Morgan J, RIVERTON, UT",
+        "isCurrentUser": false,
+        "numberOfPlays": 576,
+        "won": false
+      },
+      {
+        "displayName": "Taylor Q, MADISON, WI",
+        "isCurrentUser": false,
+        "numberOfPlays": 460,
+        "won": false
+      },
+      {
+        "displayName": "Jamie X, GREENVILLE, SC",
+        "isCurrentUser": false,
+        "numberOfPlays": 368,
+        "won": false
+      },
+      {
+        "displayName": "Drew E, OAKDALE, CA",
+        "isCurrentUser": false,
+        "numberOfPlays": 294,
+        "won": false
+      },
+      {
+        "displayName": "Quinn L, DENTON, TX",
+        "isCurrentUser": false,
+        "numberOfPlays": 235,
+        "won": false
+      },
+      {
+        "displayName": "Avery S, LAKEVIEW, OH",
+        "isCurrentUser": false,
+        "numberOfPlays": 188,
+        "won": false
+      },
+      {
+        "displayName": "Reese Z, CLAYTON, MO",
+        "isCurrentUser": false,
+        "numberOfPlays": 150,
+        "won": false
+      },
+      {
+        "displayName": "Alex G, SPRINGFIELD, IL",
+        "isCurrentUser": false,
+        "numberOfPlays": 120,
+        "won": false
+      },
+      {
+        "displayName": "Jordan N, BRISTOL, CT",
+        "isCurrentUser": false,
+        "numberOfPlays": 96,
+        "won": false
+      }
+    ],
+    "gameWins": 7,
+    "maxScore": 5400
+  },
+  "mock-rb-0002": {
+    "leaderboardAlltimes": [
+      {
+        "campaignItemId": 44,
+        "gameVersion": "mock-rb-0002",
+        "score": 33600,
+        "won": true,
+        "displayName": "Sam O, ASHLAND, KY",
+        "timestamp": "2026-11-01T00:00:00Z",
+        "isCurrentUser": false
+      },
+      {
+        "campaignItemId": 44,
+        "gameVersion": "mock-rb-0002",
+        "score": 28900,
+        "won": true,
+        "displayName": "Riley V, FAIRMONT, WV",
+        "timestamp": "2026-11-03T03:11:00Z",
+        "isCurrentUser": false
+      },
+      {
+        "campaignItemId": 44,
+        "gameVersion": "mock-rb-0002",
+        "score": 24900,
+        "won": true,
+        "displayName": "Casey C, HUDSON, NY",
+        "timestamp": "2026-11-05T06:22:00Z",
+        "isCurrentUser": false
+      },
+      {
+        "campaignItemId": 44,
+        "gameVersion": "mock-rb-0002",
+        "score": 21400,
+        "won": true,
+        "displayName": "Morgan J, RIVERTON, UT",
+        "timestamp": "2026-11-07T09:33:00Z",
+        "isCurrentUser": false
+      },
+      {
+        "campaignItemId": 44,
+        "gameVersion": "mock-rb-0002",
+        "score": 18400,
+        "won": true,
+        "displayName": "Taylor Q, MADISON, WI",
+        "timestamp": "2026-11-09T12:44:00Z",
+        "isCurrentUser": false
+      },
+      {
+        "campaignItemId": 44,
+        "gameVersion": "mock-rb-0002",
+        "score": 15800,
+        "won": true,
+        "displayName": "Jamie X, GREENVILLE, SC",
+        "timestamp": "2026-11-11T15:55:00Z",
+        "isCurrentUser": false
+      },
+      {
+        "campaignItemId": 44,
+        "gameVersion": "mock-rb-0002",
+        "score": 13600,
+        "won": true,
+        "displayName": "Drew E, OAKDALE, CA",
+        "timestamp": "2026-11-13T18:06:00Z",
+        "isCurrentUser": false
+      },
+      {
+        "campaignItemId": 44,
+        "gameVersion": "mock-rb-0002",
+        "score": 11700,
+        "won": true,
+        "displayName": "Quinn L, DENTON, TX",
+        "timestamp": "2026-11-15T21:17:00Z",
+        "isCurrentUser": false
+      },
+      {
+        "campaignItemId": 44,
+        "gameVersion": "mock-rb-0002",
+        "score": 10100,
+        "won": true,
+        "displayName": "Avery S, LAKEVIEW, OH",
+        "timestamp": "2026-11-17T00:28:00Z",
+        "isCurrentUser": false
+      },
+      {
+        "campaignItemId": 44,
+        "gameVersion": "mock-rb-0002",
+        "score": 8600,
+        "won": true,
+        "displayName": "Reese Z, CLAYTON, MO",
+        "timestamp": "2026-11-19T03:39:00Z",
+        "isCurrentUser": false
+      },
+      {
+        "campaignItemId": 44,
+        "gameVersion": "mock-rb-0002",
+        "score": 7400,
+        "won": true,
+        "displayName": "Alex G, SPRINGFIELD, IL",
+        "timestamp": "2026-11-21T06:50:00Z",
+        "isCurrentUser": false
+      }
+    ],
+    "leaderboardThisWeek": [
+      {
+        "campaignItemId": 44,
+        "gameVersion": "mock-rb-0002",
+        "score": 12000,
+        "won": true,
+        "displayName": "Sam O, ASHLAND, KY",
+        "timestamp": "2026-11-28T00:00:00Z",
+        "isCurrentUser": false
+      },
+      {
+        "campaignItemId": 44,
+        "gameVersion": "mock-rb-0002",
+        "score": 10300,
+        "won": true,
+        "displayName": "Riley V, FAIRMONT, WV",
+        "timestamp": "2026-12-01T03:11:00Z",
+        "isCurrentUser": false
+      },
+      {
+        "campaignItemId": 44,
+        "gameVersion": "mock-rb-0002",
+        "score": 8900,
+        "won": true,
+        "displayName": "Casey C, HUDSON, NY",
+        "timestamp": "2026-12-01T06:22:00Z",
+        "isCurrentUser": false
+      },
+      {
+        "campaignItemId": 44,
+        "gameVersion": "mock-rb-0002",
+        "score": 7600,
+        "won": true,
+        "displayName": "Morgan J, RIVERTON, UT",
+        "timestamp": "2026-11-28T09:33:00Z",
+        "isCurrentUser": false
+      },
+      {
+        "campaignItemId": 44,
+        "gameVersion": "mock-rb-0002",
+        "score": 6600,
+        "won": true,
+        "displayName": "Taylor Q, MADISON, WI",
+        "timestamp": "2026-12-01T12:44:00Z",
+        "isCurrentUser": false
+      },
+      {
+        "campaignItemId": 44,
+        "gameVersion": "mock-rb-0002",
+        "score": 5600,
+        "won": true,
+        "displayName": "Jamie X, GREENVILLE, SC",
+        "timestamp": "2026-12-01T15:55:00Z",
+        "isCurrentUser": false
+      },
+      {
+        "campaignItemId": 44,
+        "gameVersion": "mock-rb-0002",
+        "score": 4900,
+        "won": true,
+        "displayName": "Drew E, OAKDALE, CA",
+        "timestamp": "2026-11-28T18:06:00Z",
+        "isCurrentUser": false
+      },
+      {
+        "campaignItemId": 44,
+        "gameVersion": "mock-rb-0002",
+        "score": 4200,
+        "won": true,
+        "displayName": "Quinn L, DENTON, TX",
+        "timestamp": "2026-12-01T21:17:00Z",
+        "isCurrentUser": false
+      },
+      {
+        "campaignItemId": 44,
+        "gameVersion": "mock-rb-0002",
+        "score": 3600,
+        "won": true,
+        "displayName": "Avery S, LAKEVIEW, OH",
+        "timestamp": "2026-12-01T00:28:00Z",
+        "isCurrentUser": false
+      },
+      {
+        "campaignItemId": 44,
+        "gameVersion": "mock-rb-0002",
+        "score": 3100,
+        "won": true,
+        "displayName": "Reese Z, CLAYTON, MO",
+        "timestamp": "2026-11-28T03:39:00Z",
+        "isCurrentUser": false
+      },
+      {
+        "campaignItemId": 44,
+        "gameVersion": "mock-rb-0002",
+        "score": 2700,
+        "won": true,
+        "displayName": "Alex G, SPRINGFIELD, IL",
+        "timestamp": "2026-12-01T06:50:00Z",
+        "isCurrentUser": false
+      }
+    ],
+    "leaderboardTopPlayers": [
+      {
+        "displayName": "Riley V, FAIRMONT, WV",
+        "isCurrentUser": false,
+        "numberOfPlays": 300,
+        "won": false
+      },
+      {
+        "displayName": "Casey C, HUDSON, NY",
+        "isCurrentUser": false,
+        "numberOfPlays": 240,
+        "won": false
+      },
+      {
+        "displayName": "Morgan J, RIVERTON, UT",
+        "isCurrentUser": false,
+        "numberOfPlays": 192,
+        "won": false
+      },
+      {
+        "displayName": "Taylor Q, MADISON, WI",
+        "isCurrentUser": false,
+        "numberOfPlays": 153,
+        "won": false
+      },
+      {
+        "displayName": "Jamie X, GREENVILLE, SC",
+        "isCurrentUser": false,
+        "numberOfPlays": 122,
+        "won": false
+      },
+      {
+        "displayName": "Drew E, OAKDALE, CA",
+        "isCurrentUser": false,
+        "numberOfPlays": 98,
+        "won": false
+      },
+      {
+        "displayName": "Quinn L, DENTON, TX",
+        "isCurrentUser": false,
+        "numberOfPlays": 78,
+        "won": false
+      },
+      {
+        "displayName": "Avery S, LAKEVIEW, OH",
+        "isCurrentUser": false,
+        "numberOfPlays": 62,
+        "won": false
+      },
+      {
+        "displayName": "Reese Z, CLAYTON, MO",
+        "isCurrentUser": false,
+        "numberOfPlays": 50,
+        "won": false
+      },
+      {
+        "displayName": "Alex G, SPRINGFIELD, IL",
+        "isCurrentUser": false,
+        "numberOfPlays": 40,
+        "won": false
+      },
+      {
+        "displayName": "Jordan N, BRISTOL, CT",
+        "isCurrentUser": false,
+        "numberOfPlays": 32,
+        "won": false
+      }
+    ],
+    "gameWins": 0,
+    "maxScore": 0
+  },
+  "mock-rb-0003": {
+    "leaderboardAlltimes": [
+      {
+        "campaignItemId": 44,
+        "gameVersion": "mock-rb-0003",
+        "score": 28000,
+        "won": true,
+        "displayName": "Sam O, ASHLAND, KY",
+        "timestamp": "2026-11-01T00:00:00Z",
+        "isCurrentUser": false
+      },
+      {
+        "campaignItemId": 44,
+        "gameVersion": "mock-rb-0003",
+        "score": 24100,
+        "won": true,
+        "displayName": "Riley V, FAIRMONT, WV",
+        "timestamp": "2026-11-03T03:11:00Z",
+        "isCurrentUser": false
+      },
+      {
+        "campaignItemId": 44,
+        "gameVersion": "mock-rb-0003",
+        "score": 20700,
+        "won": true,
+        "displayName": "Casey C, HUDSON, NY",
+        "timestamp": "2026-11-05T06:22:00Z",
+        "isCurrentUser": false
+      },
+      {
+        "campaignItemId": 44,
+        "gameVersion": "mock-rb-0003",
+        "score": 17800,
+        "won": true,
+        "displayName": "Morgan J, RIVERTON, UT",
+        "timestamp": "2026-11-07T09:33:00Z",
+        "isCurrentUser": false
+      },
+      {
+        "campaignItemId": 44,
+        "gameVersion": "mock-rb-0003",
+        "score": 15300,
+        "won": true,
+        "displayName": "Taylor Q, MADISON, WI",
+        "timestamp": "2026-11-09T12:44:00Z",
+        "isCurrentUser": false
+      },
+      {
+        "campaignItemId": 44,
+        "gameVersion": "mock-rb-0003",
+        "score": 13200,
+        "won": true,
+        "displayName": "Jamie X, GREENVILLE, SC",
+        "timestamp": "2026-11-11T15:55:00Z",
+        "isCurrentUser": false
+      },
+      {
+        "campaignItemId": 44,
+        "gameVersion": "mock-rb-0003",
+        "score": 11300,
+        "won": true,
+        "displayName": "Drew E, OAKDALE, CA",
+        "timestamp": "2026-11-13T18:06:00Z",
+        "isCurrentUser": false
+      },
+      {
+        "campaignItemId": 44,
+        "gameVersion": "mock-rb-0003",
+        "score": 9700,
+        "won": true,
+        "displayName": "Quinn L, DENTON, TX",
+        "timestamp": "2026-11-15T21:17:00Z",
+        "isCurrentUser": false
+      },
+      {
+        "campaignItemId": 44,
+        "gameVersion": "mock-rb-0003",
+        "score": 8400,
+        "won": true,
+        "displayName": "Avery S, LAKEVIEW, OH",
+        "timestamp": "2026-11-17T00:28:00Z",
+        "isCurrentUser": false
+      },
+      {
+        "campaignItemId": 44,
+        "gameVersion": "mock-rb-0003",
+        "score": 7200,
+        "won": true,
+        "displayName": "Reese Z, CLAYTON, MO",
+        "timestamp": "2026-11-19T03:39:00Z",
+        "isCurrentUser": false
+      },
+      {
+        "campaignItemId": 44,
+        "gameVersion": "mock-rb-0003",
+        "score": 6200,
+        "won": true,
+        "displayName": "Alex G, SPRINGFIELD, IL",
+        "timestamp": "2026-11-21T06:50:00Z",
+        "isCurrentUser": false
+      }
+    ],
+    "leaderboardThisWeek": [
+      {
+        "campaignItemId": 44,
+        "gameVersion": "mock-rb-0003",
+        "score": 9000,
+        "won": true,
+        "displayName": "Sam O, ASHLAND, KY",
+        "timestamp": "2026-11-28T00:00:00Z",
+        "isCurrentUser": false
+      },
+      {
+        "campaignItemId": 44,
+        "gameVersion": "mock-rb-0003",
+        "score": 7700,
+        "won": true,
+        "displayName": "Riley V, FAIRMONT, WV",
+        "timestamp": "2026-12-01T03:11:00Z",
+        "isCurrentUser": false
+      },
+      {
+        "campaignItemId": 44,
+        "gameVersion": "mock-rb-0003",
+        "score": 6700,
+        "won": true,
+        "displayName": "Casey C, HUDSON, NY",
+        "timestamp": "2026-12-01T06:22:00Z",
+        "isCurrentUser": false
+      },
+      {
+        "campaignItemId": 44,
+        "gameVersion": "mock-rb-0003",
+        "score": 5700,
+        "won": true,
+        "displayName": "Morgan J, RIVERTON, UT",
+        "timestamp": "2026-11-28T09:33:00Z",
+        "isCurrentUser": false
+      },
+      {
+        "campaignItemId": 44,
+        "gameVersion": "mock-rb-0003",
+        "score": 4900,
+        "won": true,
+        "displayName": "Taylor Q, MADISON, WI",
+        "timestamp": "2026-12-01T12:44:00Z",
+        "isCurrentUser": false
+      },
+      {
+        "campaignItemId": 44,
+        "gameVersion": "mock-rb-0003",
+        "score": 4200,
+        "won": true,
+        "displayName": "Jamie X, GREENVILLE, SC",
+        "timestamp": "2026-12-01T15:55:00Z",
+        "isCurrentUser": false
+      },
+      {
+        "campaignItemId": 44,
+        "gameVersion": "mock-rb-0003",
+        "score": 3600,
+        "won": true,
+        "displayName": "Drew E, OAKDALE, CA",
+        "timestamp": "2026-11-28T18:06:00Z",
+        "isCurrentUser": false
+      },
+      {
+        "campaignItemId": 44,
+        "gameVersion": "mock-rb-0003",
+        "score": 3100,
+        "won": true,
+        "displayName": "Quinn L, DENTON, TX",
+        "timestamp": "2026-12-01T21:17:00Z",
+        "isCurrentUser": false
+      },
+      {
+        "campaignItemId": 44,
+        "gameVersion": "mock-rb-0003",
+        "score": 2700,
+        "won": true,
+        "displayName": "Avery S, LAKEVIEW, OH",
+        "timestamp": "2026-12-01T00:28:00Z",
+        "isCurrentUser": false
+      },
+      {
+        "campaignItemId": 44,
+        "gameVersion": "mock-rb-0003",
+        "score": 2300,
+        "won": true,
+        "displayName": "Reese Z, CLAYTON, MO",
+        "timestamp": "2026-11-28T03:39:00Z",
+        "isCurrentUser": false
+      },
+      {
+        "campaignItemId": 44,
+        "gameVersion": "mock-rb-0003",
+        "score": 2000,
+        "won": true,
+        "displayName": "Alex G, SPRINGFIELD, IL",
+        "timestamp": "2026-12-01T06:50:00Z",
+        "isCurrentUser": false
+      }
+    ],
+    "leaderboardTopPlayers": [
+      {
+        "displayName": "Riley V, FAIRMONT, WV",
+        "isCurrentUser": false,
+        "numberOfPlays": 200,
+        "won": false
+      },
+      {
+        "displayName": "Casey C, HUDSON, NY",
+        "isCurrentUser": false,
+        "numberOfPlays": 160,
+        "won": false
+      },
+      {
+        "displayName": "Morgan J, RIVERTON, UT",
+        "isCurrentUser": false,
+        "numberOfPlays": 128,
+        "won": false
+      },
+      {
+        "displayName": "Taylor Q, MADISON, WI",
+        "isCurrentUser": false,
+        "numberOfPlays": 102,
+        "won": false
+      },
+      {
+        "displayName": "Jamie X, GREENVILLE, SC",
+        "isCurrentUser": false,
+        "numberOfPlays": 81,
+        "won": false
+      },
+      {
+        "displayName": "Drew E, OAKDALE, CA",
+        "isCurrentUser": false,
+        "numberOfPlays": 65,
+        "won": false
+      },
+      {
+        "displayName": "Quinn L, DENTON, TX",
+        "isCurrentUser": false,
+        "numberOfPlays": 52,
+        "won": false
+      },
+      {
+        "displayName": "Avery S, LAKEVIEW, OH",
+        "isCurrentUser": false,
+        "numberOfPlays": 41,
+        "won": false
+      },
+      {
+        "displayName": "Reese Z, CLAYTON, MO",
+        "isCurrentUser": false,
+        "numberOfPlays": 33,
+        "won": false
+      },
+      {
+        "displayName": "Alex G, SPRINGFIELD, IL",
+        "isCurrentUser": false,
+        "numberOfPlays": 26,
+        "won": false
+      },
+      {
+        "displayName": "Jordan N, BRISTOL, CT",
+        "isCurrentUser": false,
+        "numberOfPlays": 21,
+        "won": false
+      }
+    ],
+    "gameWins": 0,
+    "maxScore": 0
+  },
+  "mock-rb-0001": {
+    "leaderboardAlltimes": [
+      {
+        "campaignItemId": 44,
+        "gameVersion": "mock-rb-0001",
+        "score": 30000,
+        "won": true,
+        "displayName": "Sam O, ASHLAND, KY",
+        "timestamp": "2026-11-01T00:00:00Z",
+        "isCurrentUser": false
+      },
+      {
+        "campaignItemId": 44,
+        "gameVersion": "mock-rb-0001",
+        "score": 25800,
+        "won": true,
+        "displayName": "Riley V, FAIRMONT, WV",
+        "timestamp": "2026-11-03T03:11:00Z",
+        "isCurrentUser": false
+      },
+      {
+        "campaignItemId": 44,
+        "gameVersion": "mock-rb-0001",
+        "score": 22200,
+        "won": true,
+        "displayName": "Casey C, HUDSON, NY",
+        "timestamp": "2026-11-05T06:22:00Z",
+        "isCurrentUser": false
+      },
+      {
+        "campaignItemId": 44,
+        "gameVersion": "mock-rb-0001",
+        "score": 19100,
+        "won": true,
+        "displayName": "Morgan J, RIVERTON, UT",
+        "timestamp": "2026-11-07T09:33:00Z",
+        "isCurrentUser": false
+      },
+      {
+        "campaignItemId": 44,
+        "gameVersion": "mock-rb-0001",
+        "score": 16400,
+        "won": true,
+        "displayName": "Taylor Q, MADISON, WI",
+        "timestamp": "2026-11-09T12:44:00Z",
+        "isCurrentUser": false
+      },
+      {
+        "campaignItemId": 44,
+        "gameVersion": "mock-rb-0001",
+        "score": 14100,
+        "won": true,
+        "displayName": "Jamie X, GREENVILLE, SC",
+        "timestamp": "2026-11-11T15:55:00Z",
+        "isCurrentUser": false
+      },
+      {
+        "campaignItemId": 44,
+        "gameVersion": "mock-rb-0001",
+        "score": 12100,
+        "won": true,
+        "displayName": "Drew E, OAKDALE, CA",
+        "timestamp": "2026-11-13T18:06:00Z",
+        "isCurrentUser": false
+      },
+      {
+        "campaignItemId": 44,
+        "gameVersion": "mock-rb-0001",
+        "score": 10400,
+        "won": true,
+        "displayName": "Quinn L, DENTON, TX",
+        "timestamp": "2026-11-15T21:17:00Z",
+        "isCurrentUser": false
+      },
+      {
+        "campaignItemId": 44,
+        "gameVersion": "mock-rb-0001",
+        "score": 9000,
+        "won": true,
+        "displayName": "Avery S, LAKEVIEW, OH",
+        "timestamp": "2026-11-17T00:28:00Z",
+        "isCurrentUser": false
+      },
+      {
+        "campaignItemId": 44,
+        "gameVersion": "mock-rb-0001",
+        "score": 7700,
+        "won": true,
+        "displayName": "Reese Z, CLAYTON, MO",
+        "timestamp": "2026-11-19T03:39:00Z",
+        "isCurrentUser": false
+      },
+      {
+        "campaignItemId": 44,
+        "gameVersion": "mock-rb-0001",
+        "score": 6600,
+        "won": true,
+        "displayName": "Alex G, SPRINGFIELD, IL",
+        "timestamp": "2026-11-21T06:50:00Z",
+        "isCurrentUser": false
+      }
+    ],
+    "leaderboardThisWeek": [
+      {
+        "campaignItemId": 44,
+        "gameVersion": "mock-rb-0001",
+        "score": 11000,
+        "won": true,
+        "displayName": "Sam O, ASHLAND, KY",
+        "timestamp": "2026-11-28T00:00:00Z",
+        "isCurrentUser": false
+      },
+      {
+        "campaignItemId": 44,
+        "gameVersion": "mock-rb-0001",
+        "score": 9500,
+        "won": true,
+        "displayName": "Riley V, FAIRMONT, WV",
+        "timestamp": "2026-12-01T03:11:00Z",
+        "isCurrentUser": false
+      },
+      {
+        "campaignItemId": 44,
+        "gameVersion": "mock-rb-0001",
+        "score": 8100,
+        "won": true,
+        "displayName": "Casey C, HUDSON, NY",
+        "timestamp": "2026-12-01T06:22:00Z",
+        "isCurrentUser": false
+      },
+      {
+        "campaignItemId": 44,
+        "gameVersion": "mock-rb-0001",
+        "score": 7000,
+        "won": true,
+        "displayName": "Morgan J, RIVERTON, UT",
+        "timestamp": "2026-11-28T09:33:00Z",
+        "isCurrentUser": false
+      },
+      {
+        "campaignItemId": 44,
+        "gameVersion": "mock-rb-0001",
+        "score": 6000,
+        "won": true,
+        "displayName": "Taylor Q, MADISON, WI",
+        "timestamp": "2026-12-01T12:44:00Z",
+        "isCurrentUser": false
+      },
+      {
+        "campaignItemId": 44,
+        "gameVersion": "mock-rb-0001",
+        "score": 5200,
+        "won": true,
+        "displayName": "Jamie X, GREENVILLE, SC",
+        "timestamp": "2026-12-01T15:55:00Z",
+        "isCurrentUser": false
+      },
+      {
+        "campaignItemId": 44,
+        "gameVersion": "mock-rb-0001",
+        "score": 4500,
+        "won": true,
+        "displayName": "Drew E, OAKDALE, CA",
+        "timestamp": "2026-11-28T18:06:00Z",
+        "isCurrentUser": false
+      },
+      {
+        "campaignItemId": 44,
+        "gameVersion": "mock-rb-0001",
+        "score": 3800,
+        "won": true,
+        "displayName": "Quinn L, DENTON, TX",
+        "timestamp": "2026-12-01T21:17:00Z",
+        "isCurrentUser": false
+      },
+      {
+        "campaignItemId": 44,
+        "gameVersion": "mock-rb-0001",
+        "score": 3300,
+        "won": true,
+        "displayName": "Avery S, LAKEVIEW, OH",
+        "timestamp": "2026-12-01T00:28:00Z",
+        "isCurrentUser": false
+      },
+      {
+        "campaignItemId": 44,
+        "gameVersion": "mock-rb-0001",
+        "score": 2800,
+        "won": true,
+        "displayName": "Reese Z, CLAYTON, MO",
+        "timestamp": "2026-11-28T03:39:00Z",
+        "isCurrentUser": false
+      },
+      {
+        "campaignItemId": 44,
+        "gameVersion": "mock-rb-0001",
+        "score": 2400,
+        "won": true,
+        "displayName": "Alex G, SPRINGFIELD, IL",
+        "timestamp": "2026-12-01T06:50:00Z",
+        "isCurrentUser": false
+      }
+    ],
+    "leaderboardTopPlayers": [
+      {
+        "displayName": "Riley V, FAIRMONT, WV",
+        "isCurrentUser": false,
+        "numberOfPlays": 250,
+        "won": false
+      },
+      {
+        "displayName": "Casey C, HUDSON, NY",
+        "isCurrentUser": false,
+        "numberOfPlays": 200,
+        "won": false
+      },
+      {
+        "displayName": "Morgan J, RIVERTON, UT",
+        "isCurrentUser": false,
+        "numberOfPlays": 160,
+        "won": false
+      },
+      {
+        "displayName": "Taylor Q, MADISON, WI",
+        "isCurrentUser": false,
+        "numberOfPlays": 128,
+        "won": false
+      },
+      {
+        "displayName": "Jamie X, GREENVILLE, SC",
+        "isCurrentUser": false,
+        "numberOfPlays": 102,
+        "won": false
+      },
+      {
+        "displayName": "Drew E, OAKDALE, CA",
+        "isCurrentUser": false,
+        "numberOfPlays": 81,
+        "won": false
+      },
+      {
+        "displayName": "Quinn L, DENTON, TX",
+        "isCurrentUser": false,
+        "numberOfPlays": 65,
+        "won": false
+      },
+      {
+        "displayName": "Avery S, LAKEVIEW, OH",
+        "isCurrentUser": false,
+        "numberOfPlays": 52,
+        "won": false
+      },
+      {
+        "displayName": "Reese Z, CLAYTON, MO",
+        "isCurrentUser": false,
+        "numberOfPlays": 41,
+        "won": false
+      },
+      {
+        "displayName": "Alex G, SPRINGFIELD, IL",
+        "isCurrentUser": false,
+        "numberOfPlays": 33,
+        "won": false
+      },
+      {
+        "displayName": "Jordan N, BRISTOL, CT",
+        "isCurrentUser": false,
+        "numberOfPlays": 26,
+        "won": false
+      }
+    ],
+    "gameWins": 0,
+    "maxScore": 0
+  }
+}

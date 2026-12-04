@@ -1,10 +1,10 @@
-.*
-*.md
-karma.config.js
-LICENSE
-package.json
-package-lock.json
+catalog/
+tools/importer/
+
+# Design-token tooling (authoring-time only). tokens.css and themes/*.css are served.
+design/*.mjs
+design/*.json
+design/themes/*.json
 test/*
-sync-block-collection.sh
 docs/*
 edge-functions/*

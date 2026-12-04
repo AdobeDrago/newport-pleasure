@@ -1,0 +1,117 @@
+main > .section > .doj-warning-wrapper {
+  max-width: none;
+  padding: 0;
+}
+
+/* dark grey bar, 40px tall, light grey 12.5px notice centered */
+.doj-warning .doj-warning-notice {
+  box-sizing: border-box;
+  min-height: 40px;
+  padding: 10px 15px;
+  background-color: #393939;
+  color: #a2a2a2;
+  font-family: Arial, sans-serif;
+  font-size: 10px;
+  line-height: 12px;
+  text-align: center;
+}
+
+.doj-warning .doj-warning-notice p {
+  margin: 0;
+}
+
+.doj-warning .doj-warning-notice a:any-link {
+  color: #a2a2a2;
+  text-decoration: underline;
+}
+
+.doj-warning .doj-warning-overlay {
+  position: fixed;
+  inset: 0;
+  z-index: 1000;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background-color: rgb(0 0 0 / 70%);
+}
+
+.doj-warning .doj-warning-overlay[hidden] {
+  display: none;
+}
+
+.doj-warning .doj-warning-modal {
+  position: relative;
+  box-sizing: border-box;
+  width: min(900px, calc(100% - 32px));
+  max-height: calc(100% - 64px);
+  overflow-y: auto;
+  padding: 40px 32px 32px;
+  background-color: #fff;
+  color: #000;
+  font-family: Arial, sans-serif;
+  font-size: 14px;
+  line-height: 1.5;
+  letter-spacing: 0;
+}
+
+.doj-warning .doj-warning-close {
+  position: absolute;
+  top: 10px;
+  right: 10px;
+  width: 32px;
+  height: 32px;
+  padding: 0;
+  border: 0;
+  background: transparent;
+  cursor: pointer;
+}
+
+.doj-warning .doj-warning-close::before,
+.doj-warning .doj-warning-close::after {
+  content: '';
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  width: 20px;
+  height: 2px;
+  background-color: #000;
+}
+
+.doj-warning .doj-warning-close::before {
+  transform: translate(-50%, -50%) rotate(45deg);
+}
+
+.doj-warning .doj-warning-close::after {
+  transform: translate(-50%, -50%) rotate(-45deg);
+}
+
+.doj-warning .doj-warning-statements h5 {
+  margin: 24px 0 8px;
+  font-size: 16px;
+  font-weight: 700;
+}
+
+.doj-warning .doj-warning-statements h5:first-child {
+  margin-top: 0;
+}
+
+.doj-warning .doj-warning-statements p {
+  margin: 0 0 8px;
+}
+
+.doj-warning .doj-warning-statements ul {
+  margin: 0 0 8px;
+  padding-left: 24px;
+}
+
+/* statements are separated by a rule above each heading after the first */
+.doj-warning .doj-warning-statements h5:not(:first-child) {
+  padding-top: 20px;
+  border-top: 1px solid #ccc;
+}
+
+@media (width >= 900px) {
+  .doj-warning .doj-warning-notice {
+    padding: 10px 0;
+  }
+}

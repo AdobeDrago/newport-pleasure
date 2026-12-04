@@ -1,273 +1,506 @@
-/* header and nav layout */
-header .nav-wrapper {
-  background-color: var(--background-color);
-  width: 100%;
-  z-index: 2;
-  position: fixed;
+/*
+ * Header: orange announcement bar over a green 75px nav bar, matched to the logged-in
+ * www.newport-pleasure.com at 375, 768, 1024, 1280 and 1440px.
+ * The whole header sticks to the top; the announcement scrolls away first.
+ *
+ * < 992px: menu button and bell on the left, logo centred, Rewards and Enter Code on the right.
+ *          The menu opens a 263px green panel from the left, under the nav bar, with the
+ *          Surgeon General's warning (copied from the footer) at its foot.
+ * >= 992px: logo, links and tools in one row. Links shrink and wrap before the tools move;
+ *          from 992 to 1199px the logo collapses, as on the source, but the tools stay on
+ *          screen (the source lets them run off the right edge).
+ *
+ * The <header> element holds the block, so the two rules below sit outside .header.
+ * header.js sets --announcement-height to 0 on the page once the bar is closed, or when
+ * the nav has no announcement.
+ */
+header {
+  position: sticky;
+  top: calc(-1 * var(--announcement-height, 50px));
+  z-index: 100;
+  height: auto;
+  min-height: 75px;
 }
 
-header nav {
+header.header-no-nav {
+  min-height: 0;
+}
+
+/* nav bar */
+.header .nav-wrapper {
+  width: 100%;
+  background-color: var(--brand-green);
+}
+
+.header nav {
+  position: relative;
   box-sizing: border-box;
-  display: grid;
-  grid-template:
-    'hamburger brand tools' var(--nav-height)
-    'sections sections sections' 1fr / auto 1fr auto;
+  display: flex;
   align-items: center;
-  gap: 0 24px;
+  max-width: 1640px;
+  height: 75px;
   margin: auto;
-  max-width: 1248px;
-  height: var(--nav-height);
-  padding: 0 24px;
+  padding: 0 12px 0 16px;
   font-family: var(--body-font-family);
 }
 
-header nav[aria-expanded='true'] {
-  grid-template:
-    'hamburger brand' var(--nav-height)
-    'sections sections' 1fr
-    'tools tools' var(--nav-height) / auto 1fr;
-  overflow-y: auto;
-  min-height: 100dvh;
-}
-
-@media (width >= 900px) {
-  header .nav-wrapper {
-    position: relative;
-  }
-
-  header nav {
-    display: flex;
-    justify-content: space-between;
-    gap: 0 32px;
-    max-width: 1264px;
-    padding: 0 32px;
-  }
-}
-
-header nav p {
+.header nav p {
   margin: 0;
-  line-height: 1;
 }
 
-header nav a:any-link {
-  color: currentcolor;
+.header nav a:any-link {
+  color: #fff;
+  text-decoration: none;
 }
 
-/* hamburger */
-header nav .nav-hamburger {
-  grid-area: hamburger;
-  height: 22px;
+.header nav .default-content-wrapper {
+  max-width: none;
+  margin: 0;
+  padding: 0;
+}
+
+.header nav .nav-sections ul,
+.header nav .nav-tools ul {
+  display: flex;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+/* logo: centred between the menu button and the tools on small screens */
+.header nav .nav-brand {
+  position: absolute;
+  top: 50%;
+  left: calc(50% + 7px);
+  transform: translate(-50%, -50%);
+}
+
+.header nav .nav-brand img {
+  display: block;
+
+  /* 99px from 375px up; narrower phones shrink it so it never runs into the tools */
+  width: min(99px, calc(100vw - 266px));
+  height: auto;
+  aspect-ratio: 99 / 50;
+  object-fit: contain;
+}
+
+/* main links: hidden until the menu opens on small screens */
+.header nav .nav-sections {
+  display: none;
+}
+
+.header nav .nav-sections li a {
   display: flex;
   align-items: center;
-}
-
-header nav .nav-hamburger button {
-  height: 22px;
-  margin: 0;
-  border: 0;
-  border-radius: 0;
-  padding: 0;
-  background-color: var(--background-color);
-  color: inherit;
-  overflow: initial;
-  text-overflow: initial;
-  white-space: initial;
-}
-
-header nav .nav-hamburger-icon,
-header nav .nav-hamburger-icon::before,
-header nav .nav-hamburger-icon::after {
   box-sizing: border-box;
-  display: block;
-  position: relative;
-  width: 20px;
-}
-
-header nav .nav-hamburger-icon::before,
-header nav .nav-hamburger-icon::after {
-  content: '';
-  position: absolute;
-  background: currentcolor;
-}
-
-header nav[aria-expanded='false'] .nav-hamburger-icon,
-header nav[aria-expanded='false'] .nav-hamburger-icon::before,
-header nav[aria-expanded='false'] .nav-hamburger-icon::after {
-  height: 2px;
-  border-radius: 2px;
-  background: currentcolor;
-}
-
-header nav[aria-expanded='false'] .nav-hamburger-icon::before {
-  top: -6px;
-}
-
-header nav[aria-expanded='false'] .nav-hamburger-icon::after {
-  top: 6px;
-}
-
-header nav[aria-expanded='true'] .nav-hamburger-icon {
-  height: 22px;
-}
-
-header nav[aria-expanded='true'] .nav-hamburger-icon::before,
-header nav[aria-expanded='true'] .nav-hamburger-icon::after {
-  top: 3px;
-  left: 1px;
-  transform: rotate(45deg);
-  transform-origin: 2px 1px;
-  width: 24px;
-  height: 2px;
-  border-radius: 2px;
-}
-
-header nav[aria-expanded='true'] .nav-hamburger-icon::after {
-  top: unset;
-  bottom: 3px;
-  transform: rotate(-45deg);
-}
-
-@media (width >= 900px) {
-  header nav .nav-hamburger {
-    display: none;
-    visibility: hidden;
-  }
-}
-
-/* brand */
-header .nav-brand {
-  grid-area: brand;
-  flex-basis: 128px;
-  font-size: var(--heading-font-size-s);
+  font-family: 'Gotham Bold', var(--body-font-family);
   font-weight: 700;
-  line-height: 1;
+  letter-spacing: 0.32px;
+  text-transform: capitalize;
 }
 
-header nav .nav-brand img {
-  width: 128px;
-  height: auto;
+/* rewards, code, notifications and profile controls */
+.header nav .nav-tools {
+  margin-left: auto;
 }
 
-/* sections */
-header nav .nav-sections {
-  grid-area: sections;
-  flex: 1 1 auto;
-  display: none;
-  visibility: hidden;
+.header nav .nav-tools ul {
+  align-items: center;
+  gap: 5px;
 }
 
-header nav[aria-expanded='true'] .nav-sections {
-  display: block;
-  visibility: visible;
-  align-self: start;
-}
-
-header nav .nav-sections ul {
-  list-style: none;
-  padding-left: 0;
-  font-size: var(--body-font-size-s);
-}
-
-header nav .nav-sections ul > li {
-  font-weight: 500;
-}
-
-header nav .nav-sections .nav-drop > button {
-  all: unset;
-  display: inline-block;
+.header nav .nav-tools li {
   position: relative;
-  padding-right: 16px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  font-size: 8px;
+  line-height: 10px;
+  letter-spacing: 0.3px;
+  text-transform: uppercase;
+  white-space: nowrap;
+}
+
+.header nav .nav-tools li.nav-rewards a {
+  font-family: 'GT America Black', var(--body-font-family);
+  font-size: 12px;
+  font-weight: 400;
+  letter-spacing: -0.2px;
+}
+
+/* lines up with the code brackets; on the source the points balance sits below it */
+.header nav .nav-tools li.nav-rewards {
+  top: -8px;
+}
+
+.header nav .nav-tools li.nav-code {
+  font-size: 7px;
+  letter-spacing: 0;
+}
+
+.header nav .nav-tools li.nav-rewards a::after {
+  content: '';
+  display: inline-block;
+  width: 5px;
+  height: 5px;
+  margin: 0 0 3px 4px;
+  border-right: 2px solid #fff;
+  border-bottom: 2px solid #fff;
+  transform: rotate(45deg);
+}
+
+.header nav .nav-tools li.nav-code::before {
+  content: '[··· ···]';
+  margin-bottom: 4px;
+  font-size: 12px;
+  font-weight: 700;
+  line-height: 14px;
+  letter-spacing: 0;
+}
+
+.header nav .nav-tools li.nav-notifications,
+.header nav .nav-tools li.nav-profile {
+  width: 30px;
+  height: 36px;
+  overflow: hidden;
+  background-repeat: no-repeat;
+  background-position: center;
+  background-size: contain;
+  text-indent: -999px;
+}
+
+.header nav .nav-tools li.nav-notifications a,
+.header nav .nav-tools li.nav-profile a {
+  display: block;
+  width: 100%;
+  height: 100%;
+}
+
+/* small screens: the bell sits next to the menu button */
+.header nav .nav-tools li.nav-notifications {
+  position: absolute;
+  top: 20px;
+  left: 81px;
+  width: 26px;
+  height: 35px;
+  background-image: url('data:image/svg+xml;utf8,<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 28"><path fill="%23fff" d="M12 28a3.2 3.2 0 0 0 3.1-2.5H8.9A3.2 3.2 0 0 0 12 28zm9.5-8.2V12c0-4.6-2.8-8.2-7-9.2V1.7a2.5 2.5 0 0 0-5 0v1.1c-4.2 1-7 4.6-7 9.2v7.8L0 22v1.5h24V22z"/></svg>');
+}
+
+.header nav .nav-tools li.nav-profile {
+  display: none;
+  background-image: url('data:image/svg+xml;utf8,<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 30 36" fill="none" stroke="%23fff" stroke-width="2"><circle cx="15" cy="10" r="8"/><path d="M2 35c0-8 5-14 13-14s13 6 13 14"/></svg>');
+}
+
+/* menu button (small screens), 40px wide on the left */
+.header nav .nav-hamburger {
+  position: absolute;
+  top: 50%;
+  left: 18px;
+  transform: translateY(-50%);
+}
+
+.header nav .nav-hamburger button {
+  display: flex;
+  align-items: center;
+  width: 40px;
+  height: 44px;
+  padding: 0;
+  border: 0;
+  background: transparent;
   cursor: pointer;
 }
 
-header nav .nav-sections .nav-drop > button::after {
+.header nav .nav-hamburger-icon,
+.header nav .nav-hamburger-icon::before,
+.header nav .nav-hamburger-icon::after {
+  display: block;
+  position: relative;
+  width: 40px;
+  height: 4px;
+  border-radius: 2px;
+  background-color: #fff;
+  content: '';
+}
+
+.header nav .nav-hamburger-icon::before {
+  position: absolute;
+  top: -11px;
+}
+
+.header nav .nav-hamburger-icon::after {
+  position: absolute;
+  top: 11px;
+}
+
+/* open: the bars turn into a thin cross */
+.header nav[aria-expanded='true'] .nav-hamburger-icon {
+  height: 3px;
+  background-color: transparent;
+}
+
+.header nav[aria-expanded='true'] .nav-hamburger-icon::before,
+.header nav[aria-expanded='true'] .nav-hamburger-icon::after {
+  top: 0;
+  width: 30px;
+  height: 3px;
+}
+
+.header nav[aria-expanded='true'] .nav-hamburger-icon::before {
+  transform: rotate(45deg);
+}
+
+.header nav[aria-expanded='true'] .nav-hamburger-icon::after {
+  transform: rotate(-45deg);
+}
+
+/* menu panel (small screens): 263px from the left, from the nav bar to the bottom of the window */
+.header nav[aria-expanded='true'] {
+  z-index: 2;
+  box-shadow: rgb(0 0 0 / 30%) 0 4px 10px 0;
+}
+
+.header nav[aria-expanded='true'] .nav-sections {
+  position: fixed;
+  top: var(--nav-panel-top, 125px);
+  bottom: 0;
+  left: 0;
+  z-index: -1;
+  display: flex;
+  flex-direction: column;
+  box-sizing: border-box;
+  width: 263px;
+  overflow-y: auto;
+  background-color: var(--brand-green);
+}
+
+.header nav[aria-expanded='true'] .nav-sections ul {
+  flex-direction: column;
+
+  /* the source's height (4.5 links at 651px tall), but never under 2.5 links on short screens */
+  max-height: max(calc(100vh - 316px), 185px);
+  overflow-y: auto;
+  scrollbar-width: none;
+}
+
+.header nav[aria-expanded='true'] .nav-sections li {
+  position: relative;
+  flex: 0 0 auto;
+}
+
+.header nav[aria-expanded='true'] .nav-sections li::after {
   content: '';
   position: absolute;
-  top: 0.5em;
-  right: 2px;
-  transform: rotate(135deg);
-  width: 6px;
-  height: 6px;
-  border: 2px solid currentcolor;
-  border-radius: 0 1px 0 0;
-  border-width: 2px 2px 0 0;
+  bottom: 0;
+  left: 0;
+  width: 100%;
+  height: 1px;
+  background-color: rgb(0 0 0 / 20%);
 }
 
-header nav .nav-sections .nav-drop > button[aria-expanded='true']::after {
-  top: unset;
-  bottom: 0.5em;
-  transform: rotate(315deg);
+.header nav[aria-expanded='true'] .nav-sections li a {
+  height: 74px;
+  padding: 0 16px;
+  font-size: 20px;
+  line-height: 29px;
 }
 
-header nav .nav-sections .nav-drop > button:focus-visible {
-  outline: 2px solid currentcolor;
-  outline-offset: 2px;
-}
-
-header nav .nav-sections ul > li > ul {
-  margin-top: 0;
-}
-
-header nav .nav-sections ul > li > ul > li {
-  font-weight: 400;
-}
-
-header nav .nav-sections .nav-drop > button[aria-expanded='false'] + ul {
+/* Surgeon General's warning at the foot of the panel */
+.header nav .nav-panel-warnings {
   display: none;
 }
 
-@media (width >= 900px) {
-  header nav .nav-sections {
-    display: block;
-    visibility: visible;
-    white-space: nowrap;
+.header nav[aria-expanded='true'] .nav-panel-warnings {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  margin-top: auto;
+}
+
+.header nav .nav-panel-warnings-label {
+  margin: 0;
+  color: #fff;
+  font-family: var(--newport-system-typography-utility-font-family);
+  font-size: 12px;
+  font-weight: 700;
+  line-height: 12px;
+  letter-spacing: 2.304px;
+  text-transform: uppercase;
+}
+
+/* natural size (250x73), resting on the bottom edge, as on the source */
+.header nav .nav-panel-warnings img {
+  display: block;
+  flex: 0 0 auto;
+  width: 250px;
+  max-width: none;
+  height: 73px;
+}
+
+@media (width >= 992px) {
+  .header nav {
+    padding: 0 16px;
   }
 
-  header nav .nav-sections ul {
-    display: flex;
-    gap: 24px;
-    margin: 0;
-  }
-
-  header nav .nav-sections .default-content-wrapper > ul > li {
-    flex: 0 1 auto;
-    position: relative;
-  }
-
-  header nav .nav-sections .default-content-wrapper > ul > li > ul {
+  .header nav .nav-hamburger,
+  .header nav .nav-panel-warnings,
+  .header nav .nav-sections li.nav-panel-profile {
     display: none;
-    position: relative;
   }
 
-  header nav .nav-sections .default-content-wrapper > ul > li > button[aria-expanded='true'] + ul {
+  /* the logo gives up a few pixels when the row is tight (64px at 1280) */
+  .header nav .nav-brand {
+    position: static;
+    flex: 0 1 89px;
+    min-width: 0;
+    transform: none;
+  }
+
+  .header nav .nav-brand img {
+    width: calc(100% - 22px);
+    max-width: 67px;
+    height: auto;
+    aspect-ratio: 67 / 34;
+  }
+
+  .header nav .nav-sections {
     display: block;
-    position: absolute;
-    left: -24px;
-    width: 200px;
-    top: 150%;
-    padding: 16px;
-    background-color: var(--light-color);
-    white-space: initial;
+    flex: 0 1 auto;
+    min-width: 0;
   }
 
-  header nav .nav-sections .default-content-wrapper > ul > li > ul::before {
-    content: '';
-    position: absolute;
-    top: -8px;
-    left: 16px;
-    width: 0;
-    height: 0;
-    border-left: 8px solid transparent;
-    border-right: 8px solid transparent;
-    border-bottom: 8px solid var(--light-color);
+  .header nav .nav-sections ul {
+    flex-wrap: nowrap;
   }
 
-  header nav .nav-sections .default-content-wrapper > ul > li > ul > li {
-    padding: 8px 0;
+  /* links keep a natural width but may shrink (and wrap) down to 80px */
+  .header nav .nav-sections li {
+    flex: 0 1 auto;
+    min-width: 80px;
+    margin-left: 1px;
+  }
+
+  .header nav .nav-sections li a {
+    justify-content: center;
+    width: 100%;
+    height: 75px;
+    padding: 4px 15px 0;
+    font-size: 16px;
+    line-height: 1em;
+  }
+
+  .header nav .nav-sections li.active a,
+  .header nav .nav-sections li a:hover,
+  .header nav .nav-sections li a:focus-visible {
+    background-color: #007853;
+  }
+
+  .header nav .nav-tools {
+    flex: 0 0 auto;
+    padding-left: 77px;
+  }
+
+  .header nav .nav-tools li.nav-notifications {
+    position: relative;
+    top: auto;
+    left: auto;
+    width: 30px;
+    height: 36px;
+    margin-left: 19px;
+  }
+
+  .header nav .nav-tools li.nav-profile {
+    display: flex;
+    margin: 0 8px 0 23px;
   }
 }
 
-/* tools */
-header nav .nav-tools {
-  grid-area: tools;
+/*
+ * 992-1199px: the logo gives way to a 25px gap, as on the source. Unlike the source, the tools
+ * stay on screen: they keep their natural width and the links shrink (and wrap) to make room.
+ */
+@media (width >= 992px) and (width < 1200px) {
+  /* removed rather than hidden, so keyboard users don't land on an invisible link */
+  .header nav .nav-brand {
+    display: none;
+  }
+
+  .header nav .nav-sections {
+    margin-left: 25px;
+  }
+
+  .header nav .nav-tools {
+    padding-left: 20px;
+  }
+}
+
+/* announcement bar */
+.header .nav-announcement {
+  position: relative;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  box-sizing: border-box;
+  height: 50px;
+  padding: 0 44px 0 12px;
+  background-color: var(--brand-orange);
+  color: #fff;
+  font-size: 10.2px;
+  font-weight: 700;
+  line-height: 22px;
+  letter-spacing: 0.04em;
+  text-align: center;
+}
+
+.header .nav-announcement p {
+  margin: 0;
+}
+
+.header .nav-announcement .nav-announcement-content a:any-link {
+  color: #fff;
+  text-decoration: underline;
+}
+
+.header .nav-announcement-close {
+  position: absolute;
+  top: 50%;
+  right: calc(1.3vw + 7px);
+  width: 20px;
+  height: 20px;
+  padding: 0;
+  border: 0;
+  background: transparent;
+  cursor: pointer;
+  transform: translateY(-50%);
+}
+
+.header .nav-announcement-close::before,
+.header .nav-announcement-close::after {
+  content: '';
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  width: 27px;
+  height: 3px;
+  background-color: #fff;
+}
+
+.header .nav-announcement-close::before {
+  transform: translate(-50%, -50%) rotate(45deg);
+}
+
+.header .nav-announcement-close::after {
+  transform: translate(-50%, -50%) rotate(-45deg);
+}
+
+@media (width >= 992px) {
+  .header .nav-announcement {
+    font-size: 14px;
+  }
+}
+
+/* keyboard focus in the open mobile menu (the source shows no highlight there) */
+.header nav[aria-expanded='true'] .nav-sections li a:focus-visible {
+  outline: 2px solid #fff;
+  outline-offset: -4px;
 }
