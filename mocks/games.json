@@ -1,0 +1,62 @@
+{
+  "4": [
+    {
+      "brandId": 2,
+      "engine": "colorflash",
+      "id": 4,
+      "name": "colorflash",
+      "versions": [
+        {
+          "gameId": null,
+          "location": "https://example.com/games/colorflash/index.html?version=mock-cf-0001",
+          "version": "mock-cf-0001",
+          "versionName": "Color Flash"
+        }
+      ]
+    }
+  ],
+  "3": [
+    {
+      "brandId": 2,
+      "engine": "shapedrop",
+      "id": 3,
+      "name": "shapedrop",
+      "versions": [
+        {
+          "gameId": null,
+          "location": "https://example.com/games/shapedrop/index.html?version=mock-sd-0001",
+          "version": "mock-sd-0001",
+          "versionName": "Shape Drop"
+        }
+      ]
+    }
+  ],
+  "2": [
+    {
+      "brandId": 2,
+      "engine": "rhythmbeat",
+      "id": 2,
+      "name": "rhythmbeat",
+      "versions": [
+        {
+          "gameId": null,
+          "location": "https://example.com/games/rhythmbeat/index.html?version=mock-rb-0002",
+          "version": "mock-rb-0002",
+          "versionName": "Song #2"
+        },
+        {
+          "gameId": null,
+          "location": "https://example.com/games/rhythmbeat/index.html?version=mock-rb-0003",
+          "version": "mock-rb-0003",
+          "versionName": "Song #3"
+        },
+        {
+          "gameId": null,
+          "location": "https://example.com/games/rhythmbeat/index.html?version=mock-rb-0001",
+          "version": "mock-rb-0001",
+          "versionName": "Song #1"
+        }
+      ]
+    }
+  ]
+}
