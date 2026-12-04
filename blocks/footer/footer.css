@@ -1,20 +1,338 @@
-footer {
-  background-color: var(--light-color);
-  font-size: var(--body-font-size-xs);
+/*
+ * Footer, measured from www.newport-pleasure.com.
+ * Mobile first (< 768px): strip and band follow the page content, everything stacked and centred.
+ * Tablet and desktop (>= 768px): links, logo and warning in one row, strip and band pinned to the
+ * bottom of the window (unless the window is under 500px tall). The band height follows its content (215px at 768, 172px at 1024, 132px
+ * from 1200), footer.js mirrors it into --footer-height so the page reserves the same space.
+ * The warning image is 205px wide up to 905px and 279px from 906px; from 1200px the logo column
+ * overlaps its neighbours.
+ */
+.footer {
+  position: relative;
+  color: var(--newport-component-footer-color);
+  font-family: var(--body-font-family);
 }
 
-footer .footer > div {
-  margin: auto;
-  max-width: 1200px;
-  padding: 40px 24px 24px;
+/* bright green strip above the band */
+.footer .footer-strip {
+  position: relative;
+  height: 8px;
+  background-color: var(--newport-component-footer-strip-background);
+  box-shadow: var(--newport-component-footer-strip-shadow);
 }
 
-footer .footer p {
+.footer .footer-band {
+  position: relative;
+  box-sizing: border-box;
+  padding: var(--newport-component-footer-band-padding-top) 0 45px;
+  overflow: hidden;
+  background-color: var(--newport-component-footer-band-background);
+}
+
+.footer .footer-bg {
+  position: absolute;
+  inset: 0;
+  overflow: hidden;
+}
+
+.footer .footer-bg img {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  width: 100%;
+  max-width: none;
+  height: 100%;
+  object-fit: cover;
+  transform: translate(-50%, -50%);
+}
+
+.footer .footer-row {
+  position: relative;
+  display: flex;
+  flex-flow: column wrap;
+  align-items: center;
+  justify-content: center;
+  max-width: var(--newport-component-footer-row-max-width);
+}
+
+/* legal links */
+.footer .footer-nav {
+  position: relative;
+  left: 2px;
+  box-sizing: border-box;
+  width: 100%;
+  padding: 0 var(--newport-component-footer-nav-padding-inline);
+}
+
+.footer .footer-nav ul {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: center;
+  margin: 0 0 33px;
+  padding: 0;
+  list-style: none;
+}
+
+.footer .footer-nav li {
   margin: 0;
+  font-size: var(--newport-component-footer-nav-font-size);
+  line-height: var(--newport-component-footer-nav-line-height);
+  letter-spacing: 0.11px;
 }
 
-@media (width >= 900px) {
-  footer .footer > div {
-    padding: 40px 32px 24px;
+.footer .footer-nav li:not(:last-child)::after {
+  content: " | ";
+  margin: 0 4px 0 2px;
+}
+
+.footer .footer-nav a:any-link {
+  padding: 1px 2px;
+  color: var(--newport-component-footer-color);
+  font-weight: var(--newport-component-footer-link-font-weight);
+  line-height: var(--newport-component-footer-link-line-height);
+  text-decoration: none;
+  transition: var(--newport-component-footer-link-transition-duration);
+}
+
+.footer .footer-nav a:hover {
+  color: var(--newport-component-footer-color);
+  text-decoration: underline;
+}
+
+/* brand logo */
+.footer .footer-logo {
+  position: relative;
+  left: 2px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  order: -2;
+  height: 39px;
+  margin: var(--newport-component-footer-logo-margin-top) 0 48px;
+  pointer-events: none;
+}
+
+.footer .footer-logo a:any-link {
+  display: block;
+  pointer-events: auto;
+}
+
+.footer .footer-logo img {
+  display: block;
+  width: 142px;
+  height: 87px;
+}
+
+/* CIGARETTES label + Surgeon General warning */
+.footer .footer-warnings {
+  position: relative;
+  left: 2px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  order: 3;
+}
+
+.footer .footer-warnings-label {
+  margin: 0 var(--newport-component-footer-warnings-label-gap) 5px;
+  font-family: var(--newport-component-footer-warnings-label-font-family);
+  font-size: var(--newport-component-footer-warnings-label-font-size);
+  font-weight: var(--newport-component-footer-warnings-label-font-weight);
+  line-height: 12px;
+  letter-spacing: 2.304px;
+  text-align: right;
+  text-transform: uppercase;
+}
+
+.footer .footer-warnings-images {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+}
+
+.footer .footer-warnings-images img {
+  display: block;
+  max-width: 100%;
+}
+
+.footer .footer-warnings-images .footer-warnings-desktop {
+  display: none;
+}
+
+.footer .footer-warnings-images .footer-warnings-mobile {
+  width: 250px;
+  height: 73px;
+}
+
+/* copyright line */
+.footer .footer-copyright {
+  position: relative;
+  order: 3;
+  box-sizing: border-box;
+  width: 100%;
+  padding: 0 var(--newport-component-footer-copyright-padding-inline);
+  font-size: var(--newport-component-footer-copyright-font-size);
+  line-height: 32px;
+  letter-spacing: 0.48px;
+  text-align: center;
+}
+
+@media (width >= 768px) {
+  .footer .footer-band {
+    padding: var(--newport-component-footer-band-padding-top-desktop) 0 0;
+  }
+
+  .footer .footer-bg img {
+    width: auto;
+  }
+
+  .footer .footer-row {
+    flex-flow: row wrap;
+    justify-content: space-between;
+  }
+
+  .footer .footer-nav {
+    left: 0;
+    flex: 1 1 0;
+    width: auto;
+  }
+
+  .footer .footer-nav ul {
+    justify-content: flex-start;
+    margin: 0;
+  }
+
+  .footer .footer-nav li {
+    margin: 5.008px 0;
+    line-height: var(--newport-component-footer-nav-line-height-desktop);
+  }
+
+  .footer .footer-logo {
+    left: 0;
+    flex: 1 1 0;
+    order: 0;
+  }
+
+  .footer .footer-warnings {
+    left: 0;
+    flex: 0 0 auto;
+    flex-direction: row;
+    order: 0;
+  }
+
+  .footer .footer-warnings-label {
+    margin: 0 var(--newport-component-footer-warnings-label-gap) 0 0;
+  }
+
+  .footer .footer-warnings-images .footer-warnings-desktop {
+    display: block;
+    width: 205px;
+    height: 63px;
+  }
+
+  .footer .footer-warnings-images .footer-warnings-mobile {
+    display: none;
+  }
+
+  .footer .footer-copyright {
+    flex: 0 0 calc(100% - 4px);
+    order: 0;
+    width: auto;
+    margin-right: 4px;
+    line-height: 36px;
+    letter-spacing: var(--newport-component-footer-copyright-letter-spacing-desktop);
+    text-align: left;
+  }
+}
+
+/* pinned to the bottom of the window, except on short screens (landscape phones),
+   where it would cover most of the page; there it follows the content */
+@media (width >= 768px) and (height >= 500px) {
+  .footer {
+    height: var(--footer-height, 132px);
+  }
+
+  .footer .footer-strip {
+    position: fixed;
+    right: 0;
+    bottom: var(--footer-height, 132px);
+    left: 0;
+    z-index: var(--newport-component-footer-strip-layer);
+  }
+
+  .footer .footer-band {
+    position: fixed;
+    right: 0;
+    bottom: 0;
+    left: 0;
+    z-index: var(--newport-component-footer-band-layer);
+  }
+}
+
+@media (width >= 906px) {
+  .footer .footer-warnings-images .footer-warnings-desktop {
+    width: 279px;
+    height: 86px;
+  }
+}
+
+@media (width >= 1200px) {
+  /* the logo column overlaps its neighbours, as on the source */
+  .footer .footer-logo {
+    margin: 0 -229px;
+  }
+}
+
+/*
+ * Secure footer (page metadata footer: /secure-footer): SMS opt-in icon left of the links,
+ * 96px band from 1200px and no copyright line. The first link row (Contact Us … Logout) is
+ * bold; links and icon sit centred in the band. Measured from www.newport-pleasure.com/secure.
+ */
+.footer .footer-sms {
+  display: flex;
+  justify-content: center;
+  margin: 0 0 12px;
+}
+
+.footer .footer-sms a:any-link {
+  display: block;
+  width: 36px;
+  height: 46px;
+  background: url('data:image/svg+xml;utf8,<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 36 46"><g fill="none" stroke="%23fff" stroke-width="3"><rect x="1.5" y="1.5" width="24" height="43" rx="4"/><path d="M1.5 8h24M1.5 34h24"/></g><circle cx="13.5" cy="39.5" r="2" fill="%23fff"/><path fill="%23fff" d="M17 11h17a2 2 0 0 1 2 2v12a2 2 0 0 1-2 2H23l-5 4v-4h-1a2 2 0 0 1-2-2V13a2 2 0 0 1 2-2z"/><g fill="%2300b140"><circle cx="20.5" cy="19" r="1.8"/><circle cx="25.5" cy="19" r="1.8"/><circle cx="30.5" cy="19" r="1.8"/></g></svg>') center / contain no-repeat;
+}
+
+@media (width >= 1200px) {
+  .footer.footer-secure .footer-band {
+    height: 96px;
+  }
+}
+
+@media (width >= 768px) {
+  .footer.footer-secure .footer-row {
+    margin: 0 auto;
+  }
+
+  .footer.footer-secure .footer-sms {
+    flex: 0 0 36px;
+    margin: 0 23px 0 20px;
+  }
+}
+
+/* with two link rows, the first is the bold primary row */
+.footer .footer-nav ul:first-child:not(:only-child) li {
+  font-family: 'Gotham Bold', var(--body-font-family);
+  font-weight: 700;
+  letter-spacing: 0.28px;
+}
+
+.footer .footer-nav ul:first-child:not(:only-child) a:any-link {
+  font-weight: 700;
+}
+
+@media (width >= 768px) {
+  .footer .footer-nav ul:first-child:not(:only-child) {
+    margin-right: 15px;
   }
 }
