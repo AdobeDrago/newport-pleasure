@@ -1,0 +1,49 @@
+main > .section > .subnav-wrapper {
+  max-width: none;
+  padding: 0;
+}
+
+main > .section:has(.subnav-wrapper) {
+  margin: 0;
+}
+
+.subnav ul {
+  display: flex;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.subnav li {
+  box-sizing: border-box;
+  display: flex;
+  flex: 1 1 0;
+  align-items: center;
+  justify-content: center;
+  height: 41px;
+  padding: 10px;
+  background-color: #005920;
+}
+
+.subnav li.active {
+  background-color: #00762b;
+}
+
+.subnav a:any-link {
+  color: #fff;
+  font-size: 12px;
+  font-weight: 400;
+  line-height: 18px;
+  letter-spacing: -0.264px;
+  text-align: center;
+  text-decoration: none;
+  text-transform: uppercase;
+}
+
+@media (width >= 576px) {
+  .subnav a:any-link {
+    font-size: 16px;
+    line-height: 24px;
+    letter-spacing: -0.352px;
+  }
+}

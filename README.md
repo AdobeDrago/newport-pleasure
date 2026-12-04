@@ -25,6 +25,16 @@ npm i
 npm run lint
 ```
 
+## Design tokens
+
+Design tokens live in [design/](design/README.md): `design/tokens.json` is the source and `design/tokens.css` is generated.
+
+```sh
+npm run tokens:build   # regenerate CSS from design/tokens.json
+npm run tokens:check   # validate and verify generated CSS is current
+npm run test:tokens    # token test suite
+```
+
 ## Local development
 
 1. Create a new repository based on the `aem-boilerplate` template

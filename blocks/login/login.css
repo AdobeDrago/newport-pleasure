@@ -1,0 +1,113 @@
+/* login: "Sign in" column of the sign-in panel (measured from www.newport-pleasure.com) */
+.login {
+  box-sizing: border-box;
+  height: 100%;
+  padding-top: var(--newport-component-sign-in-padding-top);
+  color: var(--text-color);
+}
+
+.login h2 {
+  margin: 0;
+  font-size: var(--newport-component-sign-in-title-font-size);
+  line-height: var(--newport-component-sign-in-title-line-height);
+}
+
+.login p {
+  margin: var(--newport-component-sign-in-copy-gap) 0 0;
+  font-size: var(--body-font-size-s);
+  line-height: var(--newport-component-sign-in-copy-line-height);
+  letter-spacing: var(--newport-component-sign-in-letter-spacing);
+}
+
+/* the "Forgot Your Username or Password?" line wraps with taller lines on mobile */
+.login p:has(a:not(.button)) {
+  line-height: 21px;
+}
+
+.login a:any-link:not(.button) {
+  color: var(--link-color);
+  font-weight: var(--newport-component-sign-in-link-font-weight);
+  text-decoration: underline;
+}
+
+.login a:not(.button):hover {
+  text-decoration: none;
+}
+
+.login .login-form {
+  margin: var(--newport-component-form-form-gap) 0 0;
+}
+
+.login .login-field {
+  margin-top: var(--newport-component-form-field-gap);
+}
+
+.login .login-field:first-child {
+  margin-top: 0;
+}
+
+.login .login-field-checkbox {
+  display: flex;
+  align-items: center;
+  gap: var(--newport-component-form-checkbox-gap);
+  margin-top: var(--newport-component-form-checkbox-margin-top);
+}
+
+.login .login-field-checkbox + .login-field {
+  margin-top: var(--newport-component-form-field-gap);
+}
+
+.login .login-field input:not([type="checkbox"]) {
+  box-sizing: border-box;
+  display: block;
+  width: 100%;
+  height: var(--newport-component-form-input-height);
+  margin: 0;
+  border: var(--newport-component-form-input-border-width) solid var(--newport-component-form-input-border-color);
+  border-radius: 0;
+  padding: 0 var(--newport-component-form-input-padding-inline);
+  background: var(--newport-component-form-input-background);
+  color: var(--newport-component-form-input-color);
+  font-family: var(--body-font-family);
+  font-size: var(--newport-component-form-input-font-size);
+  letter-spacing: var(--newport-component-form-input-letter-spacing);
+}
+
+.login .login-field input::placeholder {
+  color: var(--newport-component-form-input-color);
+  opacity: 1;
+}
+
+.login .login-field-checkbox input[type="checkbox"] {
+  appearance: none;
+  box-sizing: border-box;
+  flex: 0 0 var(--newport-component-form-checkbox-size);
+  width: var(--newport-component-form-checkbox-size);
+  height: var(--newport-component-form-checkbox-size);
+  margin: 0;
+  border: var(--newport-component-form-checkbox-border-width) solid var(--newport-component-form-checkbox-border-color);
+  background: var(--newport-component-form-checkbox-background);
+  cursor: pointer;
+}
+
+.login .login-field-checkbox input[type="checkbox"]:checked {
+  background: var(--newport-component-form-checkbox-checked-background);
+  box-shadow: var(--newport-component-form-checkbox-check-shadow);
+}
+
+.login .login-field-checkbox label {
+  font-size: var(--newport-component-form-checkbox-label-font-size);
+  line-height: var(--newport-component-form-checkbox-label-line-height);
+  letter-spacing: var(--newport-component-sign-in-letter-spacing);
+  cursor: pointer;
+}
+
+.login .login-cta {
+  margin: var(--newport-component-sign-in-cta-gap) 0 0;
+}
+
+@media (width >= 900px) {
+  .login p:has(a:not(.button)) {
+    line-height: var(--newport-component-sign-in-copy-line-height);
+  }
+}

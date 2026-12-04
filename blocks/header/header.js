@@ -2,92 +2,202 @@ import { getMetadata } from '../../scripts/aem.js';
 import { loadFragment } from '../fragment/fragment.js';
 
 // media query match that indicates mobile/tablet width
-const isDesktop = window.matchMedia('(min-width: 900px)');
+const isDesktop = window.matchMedia('(min-width: 992px)');
+
+const ANNOUNCEMENT_KEY = 'announcement-closed';
 
 /**
- * Closes the open nav dropdown (desktop) or the nav menu (mobile) on Escape
- * @param {KeyboardEvent} e keydown event
+ * Builds the warning block shown at the foot of the mobile menu panel:
+ * the product label (CIGARETTES) over the Surgeon General's warning image.
+ * @param {string[]} labels Label lines
+ * @param {Element|null} img The warning image
+ * @returns {Element}
  */
-function closeOnEscape(e) {
-  if (e.code === 'Escape') {
-    const nav = document.getElementById('nav');
-    const navSections = nav.querySelector('.nav-sections');
-    if (!navSections) return;
-    const navSectionExpanded = navSections.querySelector('[aria-expanded="true"]');
-    if (navSectionExpanded && isDesktop.matches) {
-      // eslint-disable-next-line no-use-before-define
-      toggleAllNavSections(navSections);
-      navSectionExpanded.focus();
-    } else if (!isDesktop.matches) {
-      // eslint-disable-next-line no-use-before-define
-      toggleMenu(nav, navSections);
-      nav.querySelector('button').focus();
+function buildPanelWarnings(labels, img) {
+  const wrapper = document.createElement('div');
+  wrapper.className = 'nav-panel-warnings';
+  labels.forEach((text) => {
+    const label = document.createElement('div');
+    label.className = 'nav-panel-warnings-label';
+    label.textContent = text;
+    wrapper.append(label);
+  });
+  if (img) {
+    const image = img.cloneNode();
+    image.removeAttribute('class');
+    image.loading = 'eager';
+    wrapper.append(image);
+  }
+  return wrapper;
+}
+
+/**
+ * Fallback when the nav has no warning section of its own: copies the label and the
+ * small-screen warning image from the footer, once. The footer loads after the header,
+ * so this waits for it (for a few seconds at most).
+ * @param {Element} nav The nav element
+ */
+function addPanelWarnings(nav) {
+  const navSections = nav.querySelector('.nav-sections');
+  if (!navSections || navSections.querySelector('.nav-panel-warnings')) return;
+  const warnings = document.querySelector('footer .footer-warnings');
+  if (!warnings) {
+    const footer = document.querySelector('footer');
+    if (!footer || nav.dataset.waitingForFooter) return;
+    nav.dataset.waitingForFooter = 'true';
+    let timer;
+    const observer = new MutationObserver(() => {
+      if (!footer.querySelector('.footer-warnings')) return;
+      observer.disconnect();
+      clearTimeout(timer);
+      delete nav.dataset.waitingForFooter;
+      addPanelWarnings(nav);
+    });
+    observer.observe(footer, { childList: true, subtree: true });
+    // a footer without a warning (or one that fails to load) must not be watched forever
+    timer = setTimeout(() => {
+      observer.disconnect();
+      delete nav.dataset.waitingForFooter;
+    }, 10000);
+    return;
+  }
+  const labels = [...warnings.querySelectorAll('.footer-warnings-label')].map((el) => el.textContent.trim());
+  const img = warnings.querySelector('.footer-warnings-mobile') || warnings.querySelector('img');
+  navSections.append(buildPanelWarnings(labels, img));
+}
+
+/**
+ * Keeps the mobile menu panel directly under the nav bar, wherever the sticky header is.
+ * @param {Element} nav The nav element
+ */
+function placePanel(nav) {
+  nav.style.setProperty('--nav-panel-top', `${Math.round(nav.getBoundingClientRect().bottom)}px`);
+}
+
+/**
+ * Toggles the mobile menu
+ * @param {Element} nav The nav element
+ * @param {Boolean|null} forceExpanded Optional state to force
+ */
+function toggleMenu(nav, forceExpanded = null) {
+  const expanded = forceExpanded !== null ? forceExpanded : nav.getAttribute('aria-expanded') !== 'true';
+  const button = nav.querySelector('.nav-hamburger button');
+  if (isDesktop.matches) {
+    nav.removeAttribute('aria-expanded');
+    document.body.style.overflowY = '';
+  } else {
+    if (expanded) {
+      placePanel(nav);
+      addPanelWarnings(nav);
     }
+    nav.setAttribute('aria-expanded', expanded ? 'true' : 'false');
+    document.body.style.overflowY = expanded ? 'hidden' : '';
+  }
+  button.setAttribute('aria-label', expanded && !isDesktop.matches ? 'Close navigation' : 'Open navigation');
+}
+
+/**
+ * Marks the link that points at the current page as active: an exact match, the
+ * secure homepage (/secure) for the "Home" item, or the section the page sits in.
+ * @param {Element} navSections The nav sections container
+ */
+function markActiveLink(navSections) {
+  // local previews serve pages under /content
+  const strip = (path) => path.replace(/^\/content(?=\/)/, '').replace(/\.html$/, '').replace(/\/$/, '');
+  const current = strip(window.location.pathname);
+  const links = [...navSections.querySelectorAll('a[href]')];
+  const linkPath = (a) => strip(new URL(a.href, window.location).pathname);
+  // a section link also covers the pages below it: /secure/rewards-nav -> /secure/rewards/...
+  const isParent = (a) => {
+    const base = linkPath(a).replace(/-nav$/, '');
+    return base.split('/').length > 2 && current.startsWith(`${base}/`);
+  };
+  // the deepest matching section wins: /secure/rewards/catalog over /secure/rewards
+  const parents = links.filter(isParent)
+    .sort((a, b) => linkPath(b).length - linkPath(a).length);
+  const active = links.find((a) => linkPath(a) === current)
+    || (['', '/secure', '/secure/home'].includes(current) ? links[0] : null)
+    || parents[0];
+  if (active) {
+    const item = active.closest('li');
+    if (item) item.classList.add('active');
+    active.setAttribute('aria-current', 'page');
   }
 }
 
 /**
- * Closes the open nav dropdown (desktop) or the nav menu (mobile) when focus leaves the nav
- * @param {FocusEvent} e focusout event
+ * Turns the authored tools list into the rewards, code, notification and profile controls.
+ * Each item is recognised by its label (then its link), so authors can drop, add or reorder items;
+ * an item that matches nothing takes the first role still free, in the usual order
+ * (rewards, enter code, notifications, profile).
+ * @param {Element} navTools The nav tools container
  */
-function closeOnFocusLost(e) {
-  const nav = e.currentTarget;
-  if (!nav.contains(e.relatedTarget)) {
-    const navSections = nav.querySelector('.nav-sections');
-    if (!navSections) return;
-    const navSectionExpanded = navSections.querySelector('[aria-expanded="true"]');
-    if (navSectionExpanded && isDesktop.matches) {
-      // eslint-disable-next-line no-use-before-define
-      toggleAllNavSections(navSections, false);
-    } else if (!isDesktop.matches) {
-      // eslint-disable-next-line no-use-before-define
-      toggleMenu(nav, navSections, false);
+function decorateTools(navTools) {
+  const roles = [
+    ['notifications', /notification/i],
+    ['profile', /profile|account/i],
+    ['code', /code/i],
+    ['rewards', /reward/i],
+  ];
+  const order = ['rewards', 'code', 'notifications', 'profile'];
+  const used = new Set();
+  // top-level items only: a list nested inside an item is part of that item
+  const items = [...navTools.querySelectorAll('li')].filter((li) => !li.parentElement.closest('li'));
+  const unmatched = [];
+  const findRole = (text) => roles.find(([name, re]) => !used.has(name) && re.test(text));
+  items.forEach((li) => {
+    const link = li.querySelector('a');
+    const label = li.textContent.trim();
+    // the label decides first; the link address only when the label says nothing
+    const role = findRole(label) || (link ? findRole(link.getAttribute('href') || '') : null);
+    if (role) {
+      used.add(role[0]);
+      li.classList.add(`nav-${role[0]}`);
+    } else {
+      unmatched.push(li);
     }
-  }
-}
-
-/**
- * Toggles all nav sections
- * @param {Element} sections The container element
- * @param {Boolean|string} expanded Whether the element should be expanded or collapsed
- */
-function toggleAllNavSections(sections, expanded = false) {
-  if (!sections) return;
-  sections.querySelectorAll('.nav-drop > button').forEach((button) => {
-    button.setAttribute('aria-expanded', expanded);
+    if (link && label) link.setAttribute('aria-label', label);
+  });
+  unmatched.forEach((li) => {
+    const free = order.find((name) => !used.has(name));
+    if (!free) return;
+    used.add(free);
+    li.classList.add(`nav-${free}`);
   });
 }
 
 /**
- * Toggles the entire nav
- * @param {Element} nav The container element
- * @param {Element} navSections The nav sections within the container element
- * @param {*} forceExpanded Optional param to force nav expand behavior when not null
+ * Builds the dismissible announcement bar from the authored section.
+ * @param {Element} section The announcement section
+ * @returns {Element} The announcement element
  */
-function toggleMenu(nav, navSections, forceExpanded = null) {
-  const expanded = forceExpanded !== null ? !forceExpanded : nav.getAttribute('aria-expanded') === 'true';
-  const button = nav.querySelector('.nav-hamburger button');
-  document.body.style.overflowY = (expanded || isDesktop.matches) ? '' : 'hidden';
-  // the desktop nav is always expanded, so aria-expanded only applies to the mobile menu
-  if (isDesktop.matches) nav.removeAttribute('aria-expanded');
-  else nav.setAttribute('aria-expanded', expanded ? 'false' : 'true');
-  toggleAllNavSections(navSections, expanded || isDesktop.matches ? 'false' : 'true');
-  button.setAttribute('aria-label', expanded ? 'Open navigation' : 'Close navigation');
-
-  // enable menu collapse on escape keypress
-  if (!expanded || isDesktop.matches) {
-    // collapse menu on escape press
-    window.addEventListener('keydown', closeOnEscape);
-    // collapse menu on focus lost
-    nav.addEventListener('focusout', closeOnFocusLost);
-  } else {
-    window.removeEventListener('keydown', closeOnEscape);
-    nav.removeEventListener('focusout', closeOnFocusLost);
-  }
+function buildAnnouncement(section) {
+  const bar = document.createElement('div');
+  bar.className = 'nav-announcement';
+  const content = document.createElement('div');
+  content.className = 'nav-announcement-content';
+  content.append(...(section.querySelector('.default-content-wrapper') || section).childNodes);
+  const close = document.createElement('button');
+  close.type = 'button';
+  close.className = 'nav-announcement-close';
+  close.setAttribute('aria-label', 'Close announcement');
+  close.addEventListener('click', () => {
+    bar.remove();
+    document.documentElement.style.setProperty('--announcement-height', '0px');
+    const nav = document.getElementById('nav');
+    if (nav && nav.getAttribute('aria-expanded') === 'true') placePanel(nav);
+    try {
+      sessionStorage.setItem(ANNOUNCEMENT_KEY, 'true');
+    } catch (e) {
+      // do nothing
+    }
+  });
+  bar.append(content, close);
+  return bar;
 }
 
 /**
- * loads and decorates the header, mainly the nav
+ * loads and decorates the header: announcement bar and nav
  * @param {Element} block The header block element
  */
 export default async function decorate(block) {
@@ -95,6 +205,12 @@ export default async function decorate(block) {
   const navMeta = getMetadata('nav');
   const navPath = navMeta ? new URL(navMeta, window.location).pathname : '/nav';
   const fragment = await loadFragment(navPath);
+  if (!fragment) {
+    // no navigation for this page (e.g. the logged-out sign-in page): take no space
+    const header = block.closest('header');
+    if (header) header.classList.add('header-no-nav');
+    return;
+  }
 
   // decorate nav DOM
   block.textContent = '';
@@ -107,54 +223,96 @@ export default async function decorate(block) {
     const section = nav.children[i];
     if (section) section.classList.add(`nav-${c}`);
   });
+  // after the tools, either optional section may come first: a section with an image is the
+  // Surgeon General's warning for the mobile menu, a text-only section is the announcement
+  [...nav.children].slice(classes.length).forEach((section) => {
+    const role = section.querySelector('img') ? 'warnings' : 'announcement';
+    if (!nav.querySelector(`.nav-${role}`)) section.classList.add(`nav-${role}`);
+  });
+
+  let announcement = null;
+  const announcementSection = nav.querySelector('.nav-announcement');
+  // without a bar the sticky header must not keep the bar's 50px offset
+  if (!announcementSection) document.documentElement.style.setProperty('--announcement-height', '0px');
+  if (announcementSection) {
+    let closed = false;
+    try {
+      closed = sessionStorage.getItem(ANNOUNCEMENT_KEY) === 'true';
+    } catch (e) {
+      // do nothing
+    }
+    if (closed) {
+      document.documentElement.style.setProperty('--announcement-height', '0px');
+    } else {
+      announcement = buildAnnouncement(announcementSection);
+    }
+    announcementSection.remove();
+  }
 
   const navBrand = nav.querySelector('.nav-brand');
-  const brandLink = navBrand.querySelector('.button');
+  const brandLink = navBrand && navBrand.querySelector('.button');
   if (brandLink) {
     brandLink.className = '';
-    brandLink.closest('.button-container').className = '';
+    const container = brandLink.closest('.button-container');
+    if (container) container.className = '';
   }
 
   const navSections = nav.querySelector('.nav-sections');
-  if (navSections) {
-    navSections.querySelectorAll(':scope .default-content-wrapper > ul > li').forEach((navSection) => {
-      const subList = navSection.querySelector(':scope > ul');
-      if (!subList) return;
-      navSection.classList.add('nav-drop');
-      // wrap the dropdown label in a button so it is announced as expandable
-      const button = document.createElement('button');
-      button.type = 'button';
-      button.setAttribute('aria-expanded', false);
-      [...navSection.childNodes].forEach((node) => {
-        if (node !== subList) button.append(node);
-      });
-      navSection.prepend(button);
-      button.addEventListener('click', () => {
-        const expanded = button.getAttribute('aria-expanded') === 'true';
-        if (isDesktop.matches) {
-          button.focus();
-          toggleAllNavSections(navSections);
-        }
-        button.setAttribute('aria-expanded', !expanded);
-      });
-    });
+  const navTools = nav.querySelector('.nav-tools');
+  if (navTools) decorateTools(navTools);
+
+  // small screens hide the profile icon, so the menu lists My Profile last
+  const profileLink = navTools && navTools.querySelector('.nav-profile a[href]');
+  const sectionList = navSections && navSections.querySelector('ul');
+  if (profileLink && sectionList) {
+    const item = document.createElement('li');
+    item.className = 'nav-panel-profile';
+    const link = document.createElement('a');
+    link.href = profileLink.href;
+    link.textContent = profileLink.textContent.trim() || 'My Profile';
+    item.append(link);
+    sectionList.append(item);
+  }
+  if (navSections) markActiveLink(navSections);
+
+  // a warning authored in the nav takes precedence over the copy from the footer
+  const warningsSection = nav.querySelector('.nav-warnings');
+  if (warningsSection) {
+    if (navSections) {
+      const labels = [...warningsSection.querySelectorAll('p')]
+        .filter((el) => !el.querySelector('img') && el.textContent.trim())
+        .map((el) => el.textContent.trim());
+      navSections.append(buildPanelWarnings(labels, warningsSection.querySelector('img')));
+    }
+    warningsSection.remove();
   }
 
   // hamburger for mobile
   const hamburger = document.createElement('div');
   hamburger.classList.add('nav-hamburger');
-  hamburger.innerHTML = `<button type="button" aria-controls="nav" aria-label="Open navigation">
-      <span class="nav-hamburger-icon"></span>
-    </button>`;
-  hamburger.addEventListener('click', () => toggleMenu(nav, navSections));
-  nav.prepend(hamburger);
-  nav.setAttribute('aria-expanded', 'false');
-  // prevent mobile nav behavior on window resize
-  toggleMenu(nav, navSections, isDesktop.matches);
-  isDesktop.addEventListener('change', () => toggleMenu(nav, navSections, isDesktop.matches));
+  const button = document.createElement('button');
+  button.type = 'button';
+  button.setAttribute('aria-controls', 'nav');
+  button.setAttribute('aria-label', 'Open navigation');
+  const icon = document.createElement('span');
+  icon.className = 'nav-hamburger-icon';
+  button.append(icon);
+  hamburger.append(button);
+  hamburger.addEventListener('click', () => toggleMenu(nav));
+  nav.append(hamburger);
+  toggleMenu(nav, false);
+  isDesktop.addEventListener('change', () => toggleMenu(nav, false));
+  window.addEventListener('keydown', (e) => {
+    if (e.code === 'Escape' && nav.getAttribute('aria-expanded') === 'true') toggleMenu(nav, false);
+  });
+  // rotation, resizing or scrolling (iOS ignores the scroll lock) moves the nav bar
+  const followNav = () => { if (nav.getAttribute('aria-expanded') === 'true') placePanel(nav); };
+  window.addEventListener('resize', followNav);
+  window.addEventListener('scroll', followNav, { passive: true });
 
   const navWrapper = document.createElement('div');
   navWrapper.className = 'nav-wrapper';
   navWrapper.append(nav);
+  if (announcement) block.append(announcement);
   block.append(navWrapper);
 }

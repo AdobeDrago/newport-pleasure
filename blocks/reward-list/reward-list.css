@@ -1,0 +1,275 @@
+main > .section > .reward-list-wrapper {
+  max-width: none;
+  padding: 0;
+}
+
+.reward-list {
+  text-align: center;
+}
+
+/* "Get rewarded for your points": the balance line under it is personal and left out, its space is kept */
+.reward-list .reward-list-heading {
+  margin: 0 60px;
+  padding: 25px 0 64px;
+  font-size: 40px;
+  line-height: 35px;
+  letter-spacing: -0.88px;
+}
+
+.reward-list .reward-list-featured {
+  padding: 20px;
+  background: url('https://www.newport-pleasure.com/content/dam/updatedbackgrounds/rewardlist-feature-bg_Newport.jpg') center / cover;
+}
+
+.reward-list .reward-list-title {
+  margin: 0;
+  font-family: var(--heading-font-family);
+  font-size: 40px;
+  font-weight: 900;
+  line-height: 40px;
+  letter-spacing: 0.48px;
+  text-transform: uppercase;
+}
+
+.reward-list .reward-list-items {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.reward-list .reward-list-item {
+  margin: 0;
+  text-align: center;
+}
+
+.reward-list .reward-list-image a {
+  display: block;
+}
+
+.reward-list .reward-list-image img {
+  display: block;
+  width: 100%;
+  height: auto;
+  border-radius: 10px;
+}
+
+.reward-list .reward-list-grid .reward-list-image img,
+.reward-list.carousel .reward-list-image img {
+  aspect-ratio: 380 / 242;
+  object-fit: cover;
+}
+
+/* names and point costs are gold text */
+.reward-list .reward-list-name {
+  margin: 0;
+  background: linear-gradient(90deg, #ca9a36 43.48%, #ffe592);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+  font-family: 'Gotham Bold', sans-serif;
+  font-weight: 700;
+  text-transform: uppercase;
+}
+
+.reward-list .reward-list-points {
+  margin: 0;
+  font-family: 'Gotham Bold', sans-serif;
+  font-weight: 700;
+  text-transform: uppercase;
+}
+
+.reward-list .reward-list-points span + span {
+  margin-left: 0.3em;
+}
+
+/* featured reward: larger photo, Druk Wide name */
+.reward-list .reward-list-feature {
+  margin-top: 16px;
+}
+
+.reward-list .reward-list-feature .reward-list-image {
+  width: 223px;
+  margin: 0 auto 16px;
+}
+
+.reward-list .reward-list-feature .reward-list-name {
+  margin-bottom: 10px;
+  font-family: var(--button-font-family);
+  font-size: 18px;
+  font-weight: 400;
+  line-height: 18px;
+}
+
+.reward-list .reward-list-feature .reward-list-points {
+  font-family: var(--button-font-family);
+  font-size: 8px;
+  font-weight: 400;
+  line-height: 16px;
+}
+
+.reward-list .reward-list-feature .reward-list-amount {
+  font-size: 16px;
+}
+
+/* tile grid on the dark panel */
+.reward-list .reward-list-grid {
+  padding: 24px 0;
+  background: url('https://www.newport-pleasure.com/content/dam/updatedbackgrounds/rewardlist-bg-high_NEWPORT.jpg') center / cover;
+}
+
+.reward-list .reward-list-grid .reward-list-items {
+  gap: 25px;
+  margin-top: 16px;
+}
+
+.reward-list .reward-list-grid .reward-list-item {
+  box-sizing: border-box;
+  width: 139px;
+  padding: 5px;
+}
+
+.reward-list .reward-list-grid .reward-list-name {
+  margin-top: 5px;
+  font-size: 10px;
+  line-height: 10px;
+  letter-spacing: -0.2px;
+}
+
+.reward-list .reward-list-grid .reward-list-points {
+  margin-top: 7px;
+  font-size: 8px;
+  line-height: 15px;
+  white-space: nowrap;
+}
+
+.reward-list .reward-list-grid .reward-list-amount {
+  font-size: 12px;
+}
+
+/* carousel variant (home): the rewards sit in a scrolling row */
+.reward-list.carousel .reward-list-featured {
+  padding: 10px 0 30px;
+}
+
+.reward-list.carousel .reward-list-items {
+  flex-wrap: nowrap;
+  justify-content: flex-start;
+  margin-top: 31px;
+  padding: 0 30px;
+  overflow-x: auto;
+  scroll-snap-type: x mandatory;
+  scrollbar-width: none;
+}
+
+.reward-list.carousel .reward-list-items::-webkit-scrollbar {
+  display: none;
+}
+
+.reward-list.carousel .reward-list-item {
+  flex: 0 0 275px;
+  margin: 0 5px;
+  padding-bottom: 8px;
+  scroll-snap-align: center;
+}
+
+.reward-list.carousel .reward-list-name {
+  margin-top: 5px;
+  font-size: 13px;
+  line-height: 18px;
+}
+
+.reward-list.carousel .reward-list-points {
+  font-size: 10px;
+  line-height: 16px;
+}
+
+.reward-list.carousel .reward-list-amount {
+  font-size: 13px;
+}
+
+@media (width >= 768px) {
+  .reward-list .reward-list-heading {
+    padding-bottom: 89px;
+  }
+
+  .reward-list .reward-list-featured {
+    padding: 40px;
+  }
+
+  .reward-list .reward-list-title {
+    font-size: 54px;
+  }
+
+  .reward-list .reward-list-feature {
+    margin-top: 20px;
+  }
+
+  .reward-list .reward-list-feature .reward-list-image {
+    width: 479px;
+    margin-bottom: 21px;
+  }
+
+  .reward-list .reward-list-feature .reward-list-name {
+    margin-bottom: 10px;
+    font-size: 24px;
+    line-height: 22px;
+  }
+
+  .reward-list .reward-list-feature .reward-list-points {
+    font-size: 12px;
+  }
+
+  .reward-list .reward-list-feature .reward-list-amount {
+    font-size: 20px;
+  }
+
+  .reward-list .reward-list-grid {
+    padding: 67px 105px;
+  }
+
+  .reward-list .reward-list-grid .reward-list-items {
+    gap: 30px;
+    margin-top: 0;
+  }
+
+  .reward-list .reward-list-grid .reward-list-item {
+    width: 390px;
+    padding: 0 5px;
+  }
+
+  .reward-list .reward-list-grid .reward-list-name {
+    margin-top: 20px;
+    font-size: 22px;
+    line-height: 18px;
+    letter-spacing: 0.56px;
+  }
+
+  .reward-list .reward-list-grid .reward-list-points {
+    margin-top: 15px;
+    font-size: 10px;
+    line-height: 21px;
+  }
+
+  .reward-list .reward-list-grid .reward-list-amount {
+    font-size: 18px;
+  }
+
+  .reward-list.carousel .reward-list-featured {
+    padding: 40px 0;
+  }
+
+  .reward-list.carousel .reward-list-items {
+    justify-content: center;
+    gap: 30px;
+    margin-top: 35px;
+    padding: 0;
+  }
+
+  .reward-list.carousel .reward-list-item {
+    flex-basis: 380px;
+    margin: 0;
+  }
+}

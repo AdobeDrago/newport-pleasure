@@ -11,6 +11,7 @@ import {
   loadCSS,
   buildBlock,
 } from './aem.js';
+import loadDesignTokens from './design-tokens.js';
 
 if (window.trustedTypes && window.trustedTypes.createPolicy) {
   const innerTT = window.trustedTypes.createPolicy('tt-inner', {
@@ -162,9 +163,12 @@ export function decorateMain(main) {
 async function loadEager(doc) {
   document.documentElement.lang = 'en';
   decorateTemplateAndTheme();
+  // tokens load in parallel with decoration; the page is revealed once they are in
+  const tokensReady = loadDesignTokens().catch(() => {});
   const main = doc.querySelector('main');
   if (main) {
     decorateMain(main);
+    await tokensReady;
     document.body.classList.add('appear');
     await loadSection(main.querySelector('.section'), waitForFirstImage);
   }

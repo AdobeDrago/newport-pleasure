@@ -5,20 +5,20 @@
 
 .hero {
   position: relative;
-  padding: 40px 24px;
+  padding: var(--newport-component-hero-padding-block) var(--newport-component-hero-padding-inline-mobile);
   min-height: 300px;
 }
 
 .hero h1 {
-  max-width: 1200px;
+  max-width: var(--newport-component-hero-max-width);
   margin-left: auto;
   margin-right: auto;
-  color: var(--background-color);
+  color: var(--newport-component-hero-heading-color);
 }
 
 .hero picture {
   position: absolute;
-  z-index: -1;
+  z-index: var(--newport-component-hero-layer);
   inset: 0;
   object-fit: cover;
   box-sizing: border-box;
@@ -32,6 +32,6 @@
 
 @media (width >= 900px) {
   .hero {
-    padding: 40px 32px;
+    padding: var(--newport-component-hero-padding-block) var(--newport-component-hero-padding-inline-desktop);
   }
 }
