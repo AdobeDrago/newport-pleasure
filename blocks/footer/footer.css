@@ -1,16 +1,18 @@
 /*
- * Footer, measured from www.newport-pleasure.com.
- * Mobile first (< 768px): strip and band follow the page content, everything stacked and centred.
- * Tablet and desktop (>= 768px): links, logo and warning in one row, strip and band pinned to the
- * bottom of the window (unless the window is under 500px tall). The band height follows its content (215px at 768, 172px at 1024, 132px
- * from 1200), footer.js mirrors it into --footer-height so the page reserves the same space.
- * The warning image is 205px wide up to 905px and 279px from 906px; from 1200px the logo column
- * overlaps its neighbours.
+ * Footer, measured from www.newport-pleasure.com. Mobile first, on the site breakpoints
+ * (sm 576, md 768, lg 992, xl 1200).
+ *   base:    strip and band follow the page content, everything stacked and centred.
+ *   md 768:  links, logo and warning in one row, strip and band pinned to the bottom of the
+ *            window (unless the window is under 500px tall). The band height follows its content
+ *            (215px at 768, 172px at 1024, 132px from 1200); footer.js mirrors it into
+ *            --footer-height so the page reserves the same space. Warning image 205px wide.
+ *   lg 992:  warning image 279px wide (the source switches at 906px).
+ *   xl 1200: the logo column overlaps its neighbours.
  */
 .footer {
   position: relative;
   color: var(--newport-component-footer-color);
-  font-family: var(--body-font-family);
+  font-family: var(--newport-component-footer-font-family);
 }
 
 /* bright green strip above the band */
@@ -271,7 +273,7 @@
   }
 }
 
-@media (width >= 906px) {
+@media (width >= 992px) {
   .footer .footer-warnings-images .footer-warnings-desktop {
     width: 279px;
     height: 86px;
@@ -294,6 +296,11 @@
   display: flex;
   justify-content: center;
   margin: 0 0 12px;
+}
+
+/* logged-in footer: 10px above the link rows on small screens, as on the source */
+.footer.footer-secure .footer-sms {
+  margin-bottom: 10px;
 }
 
 .footer .footer-sms a:any-link {
@@ -320,19 +327,29 @@
   }
 }
 
-/* with two link rows, the first is the bold primary row */
-.footer .footer-nav ul:first-child:not(:only-child) li {
-  font-family: 'Gotham Bold', var(--body-font-family);
-  font-weight: 700;
+/* with two link rows, the first is the bold primary row (marked by footer.js); on small screens
+   it sits straight on the second row, on 20px lines, as on the source */
+.footer .footer-nav .footer-nav-primary {
+  margin-bottom: 0;
+}
+
+.footer .footer-nav .footer-nav-primary li {
+  font-family: var(--newport-component-footer-nav-primary-font-family);
+  font-weight: var(--newport-component-footer-nav-primary-font-weight);
+  line-height: 20px;
   letter-spacing: 0.28px;
 }
 
-.footer .footer-nav ul:first-child:not(:only-child) a:any-link {
-  font-weight: 700;
+.footer .footer-nav .footer-nav-primary a:any-link {
+  font-weight: var(--newport-component-footer-nav-primary-font-weight);
 }
 
 @media (width >= 768px) {
-  .footer .footer-nav ul:first-child:not(:only-child) {
+  .footer .footer-nav .footer-nav-primary {
     margin-right: 15px;
+  }
+
+  .footer .footer-nav .footer-nav-primary li {
+    line-height: var(--newport-component-footer-nav-line-height-desktop);
   }
 }
