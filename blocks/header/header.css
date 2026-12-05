@@ -1,14 +1,15 @@
 /*
  * Header: orange announcement bar over a green 75px nav bar, matched to the logged-in
- * www.newport-pleasure.com at 375, 768, 1024, 1280 and 1440px.
- * The whole header sticks to the top; the announcement scrolls away first.
+ * www.newport-pleasure.com. Mobile first, on the site breakpoints (sm 576, md 768, lg 992,
+ * xl 1200). The whole header sticks to the top; the announcement scrolls away first.
  *
- * < 992px: menu button and bell on the left, logo centred, Rewards and Enter Code on the right.
- *          The menu opens a 263px green panel from the left, under the nav bar, with the
- *          Surgeon General's warning (copied from the footer) at its foot.
- * >= 992px: logo, links and tools in one row. Links shrink and wrap before the tools move;
- *          from 992 to 1199px the logo collapses, as on the source, but the tools stay on
- *          screen (the source lets them run off the right edge).
+ * base:     menu button and bell on the left, logo centred, Rewards and Enter Code on the right.
+ *           The menu opens a 263px green panel from the left, under the nav bar, with the
+ *           Surgeon General's warning (copied from the footer) at its foot.
+ * lg 992:   announcement text grows to 14px.
+ * xl 1200:  logo, links and tools in one row; links shrink and wrap before the tools move.
+ *           The source switches at 992px and runs out of room up to 1199px (the logo collapses
+ *           and the tools are cut off), so the menu button layout is kept up to 1199px here.
  *
  * The <header> element holds the block, so the two rules below sit outside .header.
  * header.js sets --announcement-height to 0 on the page once the bar is closed, or when
@@ -26,10 +27,11 @@ header.header-no-nav {
   min-height: 0;
 }
 
-/* nav bar */
+/* nav bar; it also anchors the Rewards menu */
 .header .nav-wrapper {
+  position: relative;
   width: 100%;
-  background-color: var(--brand-green);
+  background-color: var(--newport-component-header-bar-background);
 }
 
 .header nav {
@@ -41,7 +43,7 @@ header.header-no-nav {
   height: 75px;
   margin: auto;
   padding: 0 12px 0 16px;
-  font-family: var(--body-font-family);
+  font-family: var(--newport-component-header-text-font-family);
 }
 
 .header nav p {
@@ -49,7 +51,7 @@ header.header-no-nav {
 }
 
 .header nav a:any-link {
-  color: #fff;
+  color: var(--newport-component-header-text-color);
   text-decoration: none;
 }
 
@@ -94,8 +96,8 @@ header.header-no-nav {
   display: flex;
   align-items: center;
   box-sizing: border-box;
-  font-family: 'Gotham Bold', var(--body-font-family);
-  font-weight: 700;
+  font-family: var(--newport-component-header-link-font-family);
+  font-weight: var(--newport-component-header-strong-font-weight);
   letter-spacing: 0.32px;
   text-transform: capitalize;
 }
@@ -122,8 +124,9 @@ header.header-no-nav {
   white-space: nowrap;
 }
 
-.header nav .nav-tools li.nav-rewards a {
-  font-family: 'GT America Black', var(--body-font-family);
+.header nav .nav-tools li.nav-rewards a,
+.header nav .nav-tools .nav-rewards-label {
+  font-family: var(--newport-component-header-rewards-font-family);
   font-size: 12px;
   font-weight: 400;
   letter-spacing: -0.2px;
@@ -139,22 +142,111 @@ header.header-no-nav {
   letter-spacing: 0;
 }
 
-.header nav .nav-tools li.nav-rewards a::after {
+.header nav .nav-tools li.nav-rewards a:not(.nav-rewards-join)::after,
+.header nav .nav-tools .nav-rewards-label::after {
   content: '';
   display: inline-block;
   width: 5px;
   height: 5px;
   margin: 0 0 3px 4px;
-  border-right: 2px solid #fff;
-  border-bottom: 2px solid #fff;
+  border-right: 2px solid var(--newport-component-header-icon-border-color);
+  border-bottom: 2px solid var(--newport-component-header-icon-border-color);
   transform: rotate(45deg);
+}
+
+/* members: Rewards and the points balance under it, a button that opens the Rewards menu */
+.header nav .nav-tools .nav-rewards-button {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  margin: 0;
+  padding: 0;
+  border: 0;
+  background: none;
+  color: var(--newport-component-header-text-color);
+  font: inherit;
+  letter-spacing: inherit;
+  text-transform: inherit;
+  cursor: pointer;
+}
+
+.header nav .nav-tools .nav-rewards-points {
+  margin-top: 2px;
+  padding-top: 5px;
+  font-family: var(--newport-component-header-rewards-points-font-family);
+  font-size: 8px;
+  line-height: 10px;
+  letter-spacing: -0.4px;
+}
+
+/* open: dark on the gold card, as on the source */
+.header nav .nav-tools .nav-rewards-button[aria-expanded='true'] {
+  color: var(--newport-component-header-rewards-open-color);
+}
+
+.header nav .nav-tools .nav-rewards-button[aria-expanded='true'] .nav-rewards-label::after {
+  border-color: var(--newport-component-header-rewards-open-color);
+}
+
+/* with the points line (members) or as Join Rewards (non-members), it no longer needs the lift */
+.header nav .nav-tools li.nav-rewards-member,
+.header nav .nav-tools li.nav-rewards-guest {
+  top: 0;
+}
+
+.header nav .nav-tools li.nav-code[hidden] {
+  display: none;
+}
+
+.header nav .nav-tools li.nav-rewards-guest {
+  margin-right: -4px;
+}
+
+.header nav .nav-tools a.nav-rewards-join:any-link {
+  display: flex;
+  align-items: center;
+  box-sizing: border-box;
+  height: 31px;
+  padding: 5px 4px 6px;
+  border: 5px solid transparent;
+  border-radius: 10px;
+  background: var(--newport-component-header-join-background) border-box;
+  color: var(--newport-component-header-text-color);
+  font-family: var(--newport-component-header-join-font-family);
+  font-size: 9px;
+  font-weight: var(--newport-component-header-strong-font-weight);
+  line-height: normal;
+  letter-spacing: var(--newport-component-header-join-letter-spacing);
+}
+
+.header nav .nav-tools a.nav-rewards-join:hover,
+.header nav .nav-tools a.nav-rewards-join:focus-visible {
+  border-color: var(--newport-component-header-join-border-hover);
+  background: var(--newport-component-header-join-background-hover) padding-box;
+}
+
+/* the Rewards menu: across the window under the nav bar, 375px under the button from lg */
+.header .nav-rewards-panel {
+  position: absolute;
+  top: calc(100% - 3px);
+  right: 0;
+  left: 0;
+  z-index: 1;
+}
+
+.header .nav-rewards-panel[hidden] {
+  display: none;
+}
+
+.header .nav-rewards-panel .rewards-status-close {
+  display: block;
 }
 
 .header nav .nav-tools li.nav-code::before {
   content: '[··· ···]';
   margin-bottom: 4px;
   font-size: 12px;
-  font-weight: 700;
+  font-weight: var(--newport-component-header-strong-font-weight);
   line-height: 14px;
   letter-spacing: 0;
 }
@@ -219,7 +311,7 @@ header.header-no-nav {
   width: 40px;
   height: 4px;
   border-radius: 2px;
-  background-color: #fff;
+  background-color: var(--newport-component-header-icon-color);
   content: '';
 }
 
@@ -257,7 +349,7 @@ header.header-no-nav {
 /* menu panel (small screens): 263px from the left, from the nav bar to the bottom of the window */
 .header nav[aria-expanded='true'] {
   z-index: 2;
-  box-shadow: rgb(0 0 0 / 30%) 0 4px 10px 0;
+  box-shadow: var(--newport-component-header-panel-shadow);
 }
 
 .header nav[aria-expanded='true'] .nav-sections {
@@ -265,13 +357,13 @@ header.header-no-nav {
   top: var(--nav-panel-top, 125px);
   bottom: 0;
   left: 0;
-  z-index: -1;
+  z-index: var(--newport-component-header-panel-layer);
   display: flex;
   flex-direction: column;
   box-sizing: border-box;
   width: 263px;
   overflow-y: auto;
-  background-color: var(--brand-green);
+  background-color: var(--newport-component-header-bar-background);
 }
 
 .header nav[aria-expanded='true'] .nav-sections ul {
@@ -295,7 +387,7 @@ header.header-no-nav {
   left: 0;
   width: 100%;
   height: 1px;
-  background-color: rgb(0 0 0 / 20%);
+  background-color: var(--newport-component-header-panel-divider);
 }
 
 .header nav[aria-expanded='true'] .nav-sections li a {
@@ -319,10 +411,10 @@ header.header-no-nav {
 
 .header nav .nav-panel-warnings-label {
   margin: 0;
-  color: #fff;
-  font-family: var(--newport-system-typography-utility-font-family);
+  color: var(--newport-component-header-text-color);
+  font-family: var(--newport-component-header-warnings-label-font-family);
   font-size: 12px;
-  font-weight: 700;
+  font-weight: var(--newport-component-header-strong-font-weight);
   line-height: 12px;
   letter-spacing: 2.304px;
   text-transform: uppercase;
@@ -337,7 +429,12 @@ header.header-no-nav {
   height: 73px;
 }
 
-@media (width >= 992px) {
+@media (width >= 1200px) {
+  /* 7px from the bell, as on the source */
+  .header nav .nav-tools li.nav-rewards-guest {
+    margin-right: -18px;
+  }
+
   .header nav {
     padding: 0 16px;
   }
@@ -392,7 +489,7 @@ header.header-no-nav {
   .header nav .nav-sections li.active a,
   .header nav .nav-sections li a:hover,
   .header nav .nav-sections li a:focus-visible {
-    background-color: #007853;
+    background-color: var(--newport-component-header-link-active-background);
   }
 
   .header nav .nav-tools {
@@ -415,25 +512,6 @@ header.header-no-nav {
   }
 }
 
-/*
- * 992-1199px: the logo gives way to a 25px gap, as on the source. Unlike the source, the tools
- * stay on screen: they keep their natural width and the links shrink (and wrap) to make room.
- */
-@media (width >= 992px) and (width < 1200px) {
-  /* removed rather than hidden, so keyboard users don't land on an invisible link */
-  .header nav .nav-brand {
-    display: none;
-  }
-
-  .header nav .nav-sections {
-    margin-left: 25px;
-  }
-
-  .header nav .nav-tools {
-    padding-left: 20px;
-  }
-}
-
 /* announcement bar */
 .header .nav-announcement {
   position: relative;
@@ -443,10 +521,10 @@ header.header-no-nav {
   box-sizing: border-box;
   height: 50px;
   padding: 0 44px 0 12px;
-  background-color: var(--brand-orange);
-  color: #fff;
+  background-color: var(--newport-component-header-announcement-background);
+  color: var(--newport-component-header-text-color);
   font-size: 10.2px;
-  font-weight: 700;
+  font-weight: var(--newport-component-header-strong-font-weight);
   line-height: 22px;
   letter-spacing: 0.04em;
   text-align: center;
@@ -457,7 +535,7 @@ header.header-no-nav {
 }
 
 .header .nav-announcement .nav-announcement-content a:any-link {
-  color: #fff;
+  color: var(--newport-component-header-text-color);
   text-decoration: underline;
 }
 
@@ -482,7 +560,7 @@ header.header-no-nav {
   left: 50%;
   width: 27px;
   height: 3px;
-  background-color: #fff;
+  background-color: var(--newport-component-header-icon-color);
 }
 
 .header .nav-announcement-close::before {
@@ -494,6 +572,18 @@ header.header-no-nav {
 }
 
 @media (width >= 992px) {
+  .header .nav-rewards-panel {
+    top: 100%;
+    right: var(--nav-rewards-right, 0);
+    left: auto;
+    width: 375px;
+  }
+
+  .header nav .nav-tools a.nav-rewards-join:any-link {
+    height: 41px;
+    font-size: 14px;
+  }
+
   .header .nav-announcement {
     font-size: 14px;
   }
@@ -501,6 +591,6 @@ header.header-no-nav {
 
 /* keyboard focus in the open mobile menu (the source shows no highlight there) */
 .header nav[aria-expanded='true'] .nav-sections li a:focus-visible {
-  outline: 2px solid #fff;
+  outline: 2px solid var(--newport-component-header-focus-color);
   outline-offset: -4px;
 }
