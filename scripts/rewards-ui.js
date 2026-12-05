@@ -121,7 +121,8 @@ export function safeRichText(html) {
       }
       const href = child.tagName === 'A' ? child.getAttribute('href') : null;
       [...child.attributes].forEach((attr) => child.removeAttribute(attr.name));
-      if (href && /^(https?:|\/|#|mailto:)/i.test(href.trim())) child.setAttribute('href', href.trim());
+      // site paths, but not protocol-relative "//host" (or "/\host") addresses to other sites
+      if (href && /^(https?:|\/(?![/\\])|#|mailto:)/i.test(href.trim())) child.setAttribute('href', href.trim());
       clean(child);
     });
   };

@@ -109,7 +109,9 @@ function buildNav(section) {
     a.rel = 'noreferrer noopener';
   });
   // each authored list is its own row of links; with two or more, the first is the bold row
-  const lists = [...section.querySelectorAll('ul, ol')];
+  // top-level lists only: a sub-list stays inside its parent's item
+  const lists = [...section.querySelectorAll('ul, ol')]
+    .filter((list) => !list.parentElement.closest('ul, ol'));
   if (lists.length > 1) lists[0].classList.add('footer-nav-primary');
   nav.append(...lists);
   return nav;
