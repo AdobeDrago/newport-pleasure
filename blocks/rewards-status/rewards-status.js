@@ -50,8 +50,10 @@ function readRows(block) {
 function activeTab(links) {
   const current = pagePath(window.location.href);
   const matches = links.filter((a) => {
+    // a tab to another site, or to the site root, never marks a page as its own
+    if (new URL(a.href, window.location).origin !== window.location.origin) return false;
     const path = pagePath(a.href);
-    return path === current || current.startsWith(`${path}/`);
+    return path && (path === current || current.startsWith(`${path}/`));
   });
   return matches.sort((a, b) => pagePath(b.href).length - pagePath(a.href).length)[0];
 }
@@ -80,6 +82,8 @@ export default function decorate(block) {
   close.setAttribute('aria-label', 'Close');
 
   const balance = el('div', `${PREFIX}-balance`);
+  // shown once the balance is known, so the card never flashes an empty "PTS" line
+  balance.hidden = true;
   const title = el('h2', `${PREFIX}-title`, content.heading ? content.heading.textContent.trim() : 'Balance');
   const points = el('p', `${PREFIX}-points`);
   const number = el('span', `${PREFIX}-number`);

@@ -62,10 +62,13 @@ async function loadMock(file) {
 
 async function callLive(path, options = {}) {
   const base = getMetadata('rewards-api-base') || window.location.origin;
+  const { headers = {}, ...rest } = options;
+  // like the live site's client, a request without a body sends no Content-Type, so a GET
+  // stays a simple cross-origin request; caller headers are added, not swapped in
   const resp = await fetch(new URL(path, `${base.replace(/\/$/, '')}/`), {
     credentials: 'include',
-    headers: { 'Content-Type': 'application/json' },
-    ...options,
+    ...rest,
+    headers: { ...(rest.body ? { 'Content-Type': 'application/json' } : {}), ...headers },
   });
   if (!resp.ok) throw new Error(`${path} ${resp.status}`);
   return resp.json();
@@ -96,7 +99,9 @@ async function readMembership() {
     loadMock('rewards-profile.json'),
   ]);
   const forcedPoints = previewParam('points');
-  let points = forcedPoints !== null && Number.isFinite(Number(forcedPoints))
+  // an empty ?points= keeps the mock file's balance (Number('') would be 0)
+  let points = forcedPoints !== null && forcedPoints.trim() !== ''
+    && Number.isFinite(Number(forcedPoints))
     ? Number(forcedPoints) : balanceOf(profile);
   try {
     // a mock redeem is remembered for the browser session, like a mock sign-up
