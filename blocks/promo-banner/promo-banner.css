@@ -19,7 +19,10 @@ main > .section:has(> div > .promo-banner) > div {
   display: flex;
   align-items: flex-end;
   justify-content: center;
+  width: 100%;
   aspect-ratio: 325 / 640;
+  min-height: 480px;
+  max-height: 720px;
   padding: 32px 24px 48px;
   overflow: hidden;
   background: #002610;
@@ -130,6 +133,8 @@ main > .section:has(> div > .promo-banner) > div {
     align-items: center;
     justify-content: flex-end;
     aspect-ratio: 1360 / 560;
+    min-height: 0;
+    max-height: none;
     padding: 48px 64px;
   }
 

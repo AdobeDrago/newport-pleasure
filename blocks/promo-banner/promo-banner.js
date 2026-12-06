@@ -17,8 +17,44 @@ function el(tag, cls) {
   return node;
 }
 
+const DESKTOP_QUERY = '(min-width: 768px)';
+
+// Pictures inside the row whose first cell is `label` (e.g. "Background"), if such a row exists.
+function labeledPictures(block, label) {
+  const row = [...block.children].find((r) => r.children.length > 1
+    && r.firstElementChild.textContent.trim().toLowerCase() === label);
+  return row ? [...row.querySelectorAll('picture')] : null;
+}
+
+// Two authored images (desktop first, mobile second) become one art-directed <picture>.
+function buildBackground([desktop, mobile]) {
+  if (!desktop || !mobile) return desktop;
+  const deskImg = desktop.querySelector('img');
+  const mobImg = mobile.querySelector('img');
+  if (!deskImg || !mobImg) return desktop;
+  const deskSrc = desktop.querySelector('source[media]')?.getAttribute('srcset') || deskImg.src;
+  const mobSrc = mobile.querySelector('source:not([media])')?.getAttribute('srcset');
+
+  const picture = document.createElement('picture');
+  const deskSource = document.createElement('source');
+  deskSource.media = DESKTOP_QUERY;
+  deskSource.srcset = deskSrc;
+  picture.append(deskSource);
+  if (mobSrc) {
+    const mobSource = document.createElement('source');
+    mobSource.srcset = mobSrc;
+    picture.append(mobSource);
+  }
+  picture.append(mobImg);
+  return picture;
+}
+
 export default function decorate(block) {
-  const [bg, logo] = [...block.querySelectorAll('picture')];
+  const pictures = [...block.querySelectorAll('picture')];
+  const bgPictures = labeledPictures(block, 'background');
+  const logoPictures = labeledPictures(block, 'logo');
+  const bg = bgPictures ? buildBackground(bgPictures) : pictures[0];
+  const logo = logoPictures ? logoPictures[0] : (!bgPictures && pictures[1]) || undefined;
   const link = block.querySelector('a');
 
   let heading = block.querySelector('h1, h2, h3, h4, h5, h6');
