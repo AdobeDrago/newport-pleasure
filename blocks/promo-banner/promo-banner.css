@@ -1,0 +1,163 @@
+/* promo-banner: values measured from the live www.newport-pleasure.com rewards banner */
+main > .section:has(> div > .promo-banner) {
+  margin: 0;
+}
+
+main > .section:has(> div > .promo-banner) > div {
+  max-width: none;
+  padding: 0;
+}
+
+.promo-banner {
+  --pb-text: #fff;
+  --pb-gold-start: #ca9a36;
+  --pb-gold-end: #ffe592;
+  --pb-cta-text: #00302e;
+
+  position: relative;
+  box-sizing: border-box;
+  display: flex;
+  align-items: flex-end;
+  justify-content: center;
+  aspect-ratio: 325 / 640;
+  padding: 32px 24px 48px;
+  overflow: hidden;
+  background: #002610;
+  color: var(--pb-text);
+}
+
+.promo-banner-bg {
+  position: absolute;
+  inset: 0;
+  z-index: 0;
+}
+
+.promo-banner-bg picture,
+.promo-banner-bg img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: 30% center;
+}
+
+/* keeps white text legible over any photo */
+.promo-banner::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  z-index: 1;
+  background: linear-gradient(180deg, rgb(0 0 0 / 0%) 35%, rgb(0 0 0 / 65%));
+  pointer-events: none;
+}
+
+.promo-banner-content {
+  position: relative;
+  z-index: 2;
+  box-sizing: border-box;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  width: 100%;
+  max-width: 366px;
+  text-align: center;
+}
+
+.promo-banner-logo img {
+  display: block;
+  width: auto;
+  max-width: 100%;
+  height: auto;
+  max-height: 180px;
+}
+
+.promo-banner .promo-banner-heading {
+  margin: 16px 0 24px;
+  color: var(--pb-text);
+  font-family: var(--heading-font-family);
+  font-size: 40px;
+  font-style: italic;
+  font-weight: 900;
+  line-height: 1;
+  text-transform: uppercase;
+  text-shadow: 0 2px 8px rgb(0 0 0 / 35%);
+}
+
+.promo-banner-actions {
+  margin: 0;
+}
+
+.promo-banner .promo-banner-cta {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  box-sizing: border-box;
+  min-width: 265px;
+  height: 60px;
+  padding: 0 25px;
+  border: 0;
+  border-radius: 10px;
+  background: linear-gradient(90deg, var(--pb-gold-start) 43.48%, var(--pb-gold-end));
+  color: var(--pb-cta-text);
+  font-family: var(--heading-font-family);
+  font-size: 18px;
+  font-style: normal;
+  font-weight: 900;
+  letter-spacing: 0.02em;
+  text-decoration: none;
+  text-transform: uppercase;
+}
+
+.promo-banner .promo-banner-cta:hover,
+.promo-banner .promo-banner-cta:focus-visible {
+  background: linear-gradient(90deg, #a56a17 43%, #d09d3d);
+  color: var(--pb-text);
+  text-decoration: none;
+}
+
+.promo-banner .promo-banner-cta:focus-visible {
+  outline: 3px solid var(--pb-text);
+  outline-offset: 3px;
+}
+
+.promo-banner.no-image {
+  aspect-ratio: auto;
+  min-height: 320px;
+}
+
+@media (width >= 768px) {
+  .promo-banner {
+    align-items: center;
+    justify-content: flex-end;
+    aspect-ratio: 1360 / 560;
+    padding: 48px 64px;
+  }
+
+  .promo-banner::after {
+    background: linear-gradient(90deg, rgb(0 0 0 / 0%) 45%, rgb(0 0 0 / 35%));
+  }
+
+  .promo-banner-content {
+    align-items: flex-end;
+    max-width: 480px;
+    text-align: right;
+  }
+
+  .promo-banner-logo img {
+    max-height: 220px;
+  }
+
+  .promo-banner .promo-banner-heading {
+    font-size: 56px;
+  }
+}
+
+@media (width >= 1200px) {
+  .promo-banner {
+    padding-right: 160px;
+  }
+
+  .promo-banner-content {
+    max-width: 560px;
+  }
+}
