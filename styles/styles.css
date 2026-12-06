@@ -238,6 +238,24 @@ main img {
   width: 100%;
 }
 
+/* like and comment icons on Lounge articles, drawn in the text colour */
+.ugc-icon {
+  display: inline-block;
+  flex: none;
+  width: 1em;
+  height: 1em;
+  background-color: currentcolor;
+  mask: var(--ugc-icon) center / contain no-repeat;
+}
+
+.ugc-icon-like {
+  --ugc-icon: url("/icons/like.svg");
+}
+
+.ugc-icon-comment {
+  --ugc-icon: url("/icons/comment.svg");
+}
+
 /* sections */
 
 /* sections left empty once their content is lifted out (e.g. page metadata) take no space */
@@ -388,7 +406,8 @@ main > .section.login-panel > .registration-wizard-wrapper {
  * Green felt background tile from the source page; sections sit on top of it.
  */
 body.secure {
-  background-image: url('https://www.newport-pleasure.com/content/dam/newport/website/2025-refresh/backgrounds/green_bg_nogradient_d.jpg');
+  /* served from the repo: newport-pleasure.com blocks hotlinked requests (Imperva) */
+  background-image: url("images/green-felt.jpg");
 }
 
 /* The Lounge intro (Section Metadata style: lounge): centered logo and strapline */

@@ -1,0 +1,32 @@
+{
+  "_note": "Mock related articles for local and preview pages, in the shape of an EDS sheet or query index. Titles, copy and images are from the live teasers on /secure/lounge/2026/11/sale-battle.",
+  "data": [
+    {
+      "path": "/secure/lounge/2026/12/holiday-hot-takes",
+      "title": "Holiday Hot Takes",
+      "description": "It's time to settle some of the season's biggest debates.",
+      "image": "https://www.newport-pleasure.com/content/dam/newport/website/rewards-program/polls/respectfully-disagree-holiday-hot-takes/Newport_Lounge_RespectfullyDisagree_Thumbnail.png",
+      "date": "December 03, 2026",
+      "category": "Polls",
+      "cta": "Take a side"
+    },
+    {
+      "path": "/secure/lounge/2026/11/tradition-with-a-twist",
+      "title": "TRADITION WITH A TWIST",
+      "description": "Put a fresh spin on some of your holiday favorites.",
+      "image": "https://www.newport-pleasure.com/content/dam/newport/website/rewards-program/polls/good-eats-tradition/Newport_Lounge_GoodEats_Thumbnail.png",
+      "date": "November 19, 2026",
+      "category": "Polls",
+      "cta": "Dish it up"
+    },
+    {
+      "path": "/secure/lounge/2026/11/the-vault",
+      "title": "THE VAULT",
+      "description": "What's got a forever spot in your closet?",
+      "image": "https://www.newport-pleasure.com/content/dam/newport/website/rewards-program/polls/style-files-the-vault/Newport_Lounge_StyleFiles_Thumbnail.png",
+      "date": "November 12, 2026",
+      "category": "Polls",
+      "cta": "Share it"
+    }
+  ]
+}

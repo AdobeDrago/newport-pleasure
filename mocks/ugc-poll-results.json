@@ -1,0 +1,8 @@
+{
+  "_note": "Mock poll results for local and preview pages. Same shape as /ugc/poll-action-count; `choices` is the question's answers, lower case, each followed by |. Sample numbers.",
+  "data": [
+    { "choices": "black friday|buy nothing day|", "pollResults": { "black friday": 64, "buy nothing day": 36 }, "totalVote": 1874 },
+    { "choices": "cyber monday|in person only|", "pollResults": { "cyber monday": 71, "in person only": 29 }, "totalVote": 1802 },
+    { "choices": "small businesses|big-box stores|", "pollResults": { "small businesses": 58, "big-box stores": 42 }, "totalVote": 1765 }
+  ]
+}

@@ -1,0 +1,9 @@
+{
+  "_note": "Mock like and comment counts for local and preview pages. Same fields as /ugc/like-count, /ugc/comment-count and the article-list counts. Sample numbers.",
+  "data": [
+    { "resourcePath": "/content/newport/en/secure/lounge/2026/11/sale-battle", "likes": 128, "comments": 22 },
+    { "resourcePath": "/content/newport/en/secure/lounge/2026/12/holiday-hot-takes", "likes": 96, "comments": 41 },
+    { "resourcePath": "/content/newport/en/secure/lounge/2026/11/tradition-with-a-twist", "likes": 74, "comments": 35 },
+    { "resourcePath": "/content/newport/en/secure/lounge/2026/11/the-vault", "likes": 152, "comments": 63 }
+  ]
+}
