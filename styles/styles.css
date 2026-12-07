@@ -441,8 +441,7 @@ main > .section.rewards-notice > .default-content-wrapper {
   padding: 0;
 }
 
-/* stylelint-disable-next-line no-descending-specificity -- different sections / exclusive inputs never match the same element */
-main > .section.rewards-notice p {
+main > .section.rewards-notice > .default-content-wrapper p {
   margin: 0;
   font-size: 15px;
   line-height: 18px;
@@ -481,18 +480,14 @@ main > .section.rewards-panel > .default-content-wrapper p {
   line-height: 18px;
 }
 
-main > .section.rewards-panel > .default-content-wrapper p:first-child {
-  margin-top: 0;
-}
-
 /* gap above the legal copy, and below it before the panel ends */
-main > .section.rewards-panel > div + .default-content-wrapper {
+main > .section.rewards-panel > :where(div) + .default-content-wrapper {
   margin-top: 53px;
   padding-bottom: 30px;
 }
 
 /* the button row keeps the plain tile spacing */
-main > .section.rewards-panel > div + .default-content-wrapper:has(.button-wrapper) {
+main > .section.rewards-panel > :where(div) + .default-content-wrapper:where(:has(.button-wrapper)) {
   margin-top: 30px;
   padding-bottom: 0;
 }
@@ -534,7 +529,7 @@ main > .section.rewards-panel > .default-content-wrapper p.button-wrapper {
     margin-top: 0;
   }
 
-  main > .section.rewards-notice p,
+  main > .section.rewards-notice > .default-content-wrapper p,
   main > .section.rewards-panel > .default-content-wrapper p {
     font-size: 18px;
     line-height: normal;
@@ -550,12 +545,12 @@ main > .section.rewards-panel > .default-content-wrapper p.button-wrapper {
     line-height: 78.5px;
   }
 
-  main > .section.rewards-panel > div + .default-content-wrapper {
+  main > .section.rewards-panel > :where(div) + .default-content-wrapper {
     margin-top: 99px;
     padding-bottom: 75px;
   }
 
-  main > .section.rewards-panel > div + .default-content-wrapper:has(.button-wrapper) {
+  main > .section.rewards-panel > :where(div) + .default-content-wrapper:where(:has(.button-wrapper)) {
     margin-top: 75px;
     padding-bottom: 0;
   }
@@ -602,11 +597,17 @@ main > .section.lounge-comments h1 {
   letter-spacing: 0.48px;
 }
 
-/* stylelint-disable-next-line no-descending-specificity -- different sections / exclusive inputs never match the same element */
-main > .section.lounge-comments p {
+main > .section.lounge-comments > .default-content-wrapper p {
   margin: 12px 0 0;
   font-size: 15px;
   line-height: 18px;
+}
+
+/* no gap above the first paragraph (the button row keeps its own). In the editor every
+   paragraph is the first child of its own wrapper, so the twin tests the wrapper's position. */
+main > .section.rewards-panel > .default-content-wrapper > p:first-child:not(.button-wrapper),
+main > .section.rewards-panel > .default-content-wrapper > .prosemirror-editor:first-child p:not(.button-wrapper) {
+  margin-top: 0;
 }
 
 @media (width >= 576px) {
@@ -620,7 +621,7 @@ main > .section.lounge-comments p {
     font-size: 90px;
   }
 
-  main > .section.lounge-comments p {
+  main > .section.lounge-comments > .default-content-wrapper p {
     font-size: 18px;
     line-height: normal;
   }
