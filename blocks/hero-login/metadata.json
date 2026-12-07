@@ -1,0 +1,22 @@
+{
+  "variantName": "hero-login",
+  "baseBlock": "hero",
+  "canonicalModel": "standalone",
+  "visualCharacteristics": {
+    "purpose": "full-bleed photo background with the centered brand wordmark; the photo covers the whole section so the sign-in panel that follows sits on it",
+    "description": "Full-bleed green photo background plus the centered Newport wordmark logo.",
+    "layout": "background image layer covering the section; centered content row"
+  },
+  "contentPattern": {
+    "structure": "row 1: background image (picture only); row 2: content, here the brand wordmark image (heading, text or CTA optional)",
+    "rows": [
+      { "row": 1, "cells": ["Background image"] },
+      { "row": 2, "cells": ["Content: wordmark image and optional text"] }
+    ],
+    "notes": "If only one row is authored it is treated as content with no background."
+  },
+  "options": [],
+  "memberVariantIds": [],
+  "usage": "Top band of the logged-out sign-in page. Place it first in the section, followed by the Find Your Pleasure logo and the login and registration-wizard blocks, so the panel sits on the photo.",
+  "reuseGuidance": "Reuse for any photo band whose background should extend behind the following blocks of the same section. For a self-contained hero with a heading, use hero."
+}

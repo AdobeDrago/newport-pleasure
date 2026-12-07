@@ -1,0 +1,75 @@
+.poll {
+  text-align: center;
+}
+
+/* points message: gold text on the left */
+.poll .poll-points {
+  margin: 0;
+  padding: 20px 9px 24px;
+  background: linear-gradient(90deg, #ca9a36 43.48%, #ffe592);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+  font-size: 20px;
+  font-weight: 700;
+  line-height: 22.4px;
+  text-align: left;
+}
+
+.poll .poll-question {
+  margin: 40px 0;
+}
+
+.poll .poll-question-text {
+  margin: 0;
+  padding: 0 15px 13px;
+  font-size: 28px;
+  line-height: 32px;
+  text-align: center;
+}
+
+.poll .poll-options {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  margin: 0 -15px 15px;
+}
+
+.poll .poll-option {
+  position: relative;
+  box-sizing: border-box;
+  display: block;
+  width: 177px;
+  margin: 5px 0;
+  padding: 0 5px;
+  cursor: pointer;
+  line-height: 0;
+}
+
+.poll .poll-option input {
+  position: absolute;
+  opacity: 0;
+}
+
+.poll .poll-option picture,
+.poll .poll-option img {
+  display: block;
+  width: 100%;
+  height: auto;
+}
+
+.poll .poll-option:focus-within img {
+  outline: 2px solid #fff;
+}
+
+@media (width >= 576px) {
+  .poll .poll-question-text {
+    line-height: 36px;
+  }
+
+  .poll .poll-option {
+    width: 211px;
+    margin: 10px 0;
+    padding: 0 10px;
+  }
+}

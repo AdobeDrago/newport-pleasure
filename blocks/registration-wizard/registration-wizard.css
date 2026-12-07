@@ -1,0 +1,81 @@
+/* registration-wizard: "Unlock More" column of the sign-in panel (measured from www.newport-pleasure.com) */
+.registration-wizard {
+  box-sizing: border-box;
+  height: 100%;
+  padding-top: var(--newport-component-sign-in-padding-top);
+  color: var(--text-color);
+}
+
+.registration-wizard h2 {
+  margin: 0;
+  font-size: var(--newport-component-sign-in-title-font-size);
+  line-height: var(--newport-component-sign-in-title-line-height);
+}
+
+.registration-wizard p {
+  margin: var(--newport-component-sign-in-copy-gap) 0 0;
+  font-size: var(--body-font-size-s);
+  line-height: var(--newport-component-sign-in-copy-line-height);
+  letter-spacing: var(--newport-component-sign-in-letter-spacing);
+}
+
+.registration-wizard .registration-wizard-form {
+  margin: 29px 0 0;
+}
+
+.registration-wizard .registration-wizard-field + .registration-wizard-field {
+  margin-top: var(--newport-component-form-field-gap);
+}
+
+.registration-wizard .registration-wizard-field input {
+  box-sizing: border-box;
+  display: block;
+  width: 100%;
+  height: var(--newport-component-form-input-height);
+  margin: 0;
+  border: var(--newport-component-form-input-border-width) solid var(--newport-component-form-input-border-color);
+  border-radius: 0;
+  padding: 0 var(--newport-component-form-input-padding-inline);
+  background: var(--newport-component-form-input-background);
+  color: var(--newport-component-form-input-color);
+  font-family: var(--body-font-family);
+  font-size: var(--newport-component-form-input-font-size);
+  letter-spacing: var(--newport-component-form-input-letter-spacing);
+}
+
+.registration-wizard .registration-wizard-field input::placeholder {
+  color: var(--newport-component-form-input-color);
+  opacity: 1;
+}
+
+.registration-wizard .registration-wizard-cta {
+  margin: 47px 0 0;
+}
+
+.registration-wizard .registration-wizard-legal {
+  display: flex;
+  flex-direction: column;
+  gap: var(--newport-component-sign-in-legal-gap);
+  margin-top: 26px;
+}
+
+.registration-wizard .registration-wizard-legal p {
+  margin: 0;
+  font-size: var(--body-font-size-xs);
+  line-height: var(--newport-component-sign-in-legal-line-height);
+  letter-spacing: normal;
+}
+
+@media (width >= 900px) {
+  .registration-wizard .registration-wizard-form {
+    margin-top: var(--newport-component-form-form-gap);
+  }
+
+  .registration-wizard .registration-wizard-cta {
+    margin-top: 37px;
+  }
+
+  .registration-wizard .registration-wizard-legal {
+    margin-top: 35px;
+  }
+}
