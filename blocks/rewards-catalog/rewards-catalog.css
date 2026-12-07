@@ -75,6 +75,13 @@
   padding: 20px;
 }
 
+/* while the rewards load: the height of the band with a featured reward (measured, by
+   breakpoint), so the page does not shift when it arrives */
+.rewards-catalog.rewards-catalog-loading .rewards-catalog-featured {
+  box-sizing: border-box;
+  min-height: 317px;
+}
+
 .rewards-catalog .rewards-catalog-featured-title {
   margin: 0;
   font-family: var(--newport-component-rewards-catalog-heading-font-family);
@@ -280,5 +287,23 @@
 @media (width >= 992px) {
   .rewards-catalog .rewards-catalog-feature-image img {
     height: 300px;
+  }
+}
+
+@media (width >= 576px) {
+  .rewards-catalog.rewards-catalog-loading .rewards-catalog-featured {
+    min-height: 299px;
+  }
+}
+
+@media (width >= 768px) {
+  .rewards-catalog.rewards-catalog-loading .rewards-catalog-featured {
+    min-height: 463px;
+  }
+}
+
+@media (width >= 992px) {
+  .rewards-catalog.rewards-catalog-loading .rewards-catalog-featured {
+    min-height: 513px;
   }
 }

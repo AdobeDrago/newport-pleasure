@@ -25,11 +25,15 @@ import {
 
 const PREFIX = 'rewards-catalog';
 
-function imageLink(item, className) {
+function imageLink(item, className, { eager = false } = {}) {
   const link = el('a', className);
   link.href = redeemLink(item);
-  if (item.image) link.append(rewardImage(item.image, item.title));
-  else link.setAttribute('aria-label', item.title);
+  if (item.image) {
+    const img = rewardImage(item.image, item.title, { eager });
+    // the featured reward sits near the top of the page: fetch it straight away
+    if (eager) img.fetchPriority = 'high';
+    link.append(img);
+  } else link.setAttribute('aria-label', item.title);
   return link;
 }
 
@@ -48,7 +52,7 @@ function featuredReward(item, locked) {
   const feature = el('div', 'rewards-catalog-feature');
   feature.classList.toggle('locked', locked);
   feature.append(
-    imageLink(item, 'rewards-catalog-feature-image'),
+    imageLink(item, 'rewards-catalog-feature-image', { eager: true }),
     el('p', 'rewards-catalog-feature-name', item.title),
     pointsLine(item, { prefix: PREFIX, className: 'rewards-catalog-feature-points' }),
   );
@@ -172,5 +176,10 @@ export default function decorate(block) {
 
   // not awaited: the rest of the page carries on loading while the rewards are fetched
   // a network or HTTP failure says nothing a member should read: only the service's message shows
-  loadRewards(block).catch((e) => showError(block, e.userMessage || DEFAULT_ERROR));
+  // while the rewards load, the Featured Item band keeps the room a featured reward takes, so the
+  // page does not jump when it arrives
+  block.classList.add('rewards-catalog-loading');
+  loadRewards(block)
+    .catch((e) => showError(block, e.userMessage || DEFAULT_ERROR))
+    .finally(() => block.classList.remove('rewards-catalog-loading'));
 }
