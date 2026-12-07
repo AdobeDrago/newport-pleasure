@@ -1,0 +1,156 @@
+/* content-toolbar: values measured from the live www.newport-pleasure.com content toolbar */
+
+/* sits directly under the article header image, at the same width */
+main > .section > .content-toolbar-wrapper {
+  box-sizing: border-box;
+  width: 850px;
+  max-width: 100%;
+  margin: 0 auto;
+  padding: 0;
+}
+
+.content-toolbar .content-toolbar-bar {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0 8%;
+  box-sizing: border-box;
+  height: 60px;
+  padding: 0 15px;
+}
+
+/* small screens: previous, like, comments, next, all centred */
+.content-toolbar .content-toolbar-previous {
+  order: 1;
+}
+
+.content-toolbar .content-toolbar-comments {
+  order: 3;
+}
+
+.content-toolbar .content-toolbar-views {
+  order: 4;
+}
+
+.content-toolbar .content-toolbar-arrow,
+.content-toolbar .content-toolbar-count {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  border: 0;
+  padding: 0;
+  background: none;
+  color: #fff;
+  font-family: inherit;
+  font-size: 20px;
+  font-weight: 400;
+  line-height: 20px;
+  text-decoration: none;
+  text-transform: uppercase;
+  white-space: nowrap;
+}
+
+.content-toolbar .content-toolbar-count[hidden] {
+  display: none;
+}
+
+.content-toolbar button.content-toolbar-count {
+  cursor: pointer;
+}
+
+.content-toolbar .content-toolbar-arrow[aria-disabled='true'] {
+  color: #bababa;
+  pointer-events: none;
+}
+
+/* the arrow labels show from 768px; below that only the chevrons */
+.content-toolbar .content-toolbar-text {
+  display: none;
+}
+
+.content-toolbar .content-toolbar-next {
+  order: 5;
+  flex-direction: row-reverse;
+}
+
+/* chevron arrows */
+.content-toolbar .content-toolbar-arrow::before {
+  width: 11px;
+  height: 11px;
+  border: solid currentcolor;
+  border-width: 0 0 2px 2px;
+  content: '';
+  transform: rotate(45deg);
+}
+
+.content-toolbar .content-toolbar-next::before {
+  transform: rotate(-135deg);
+}
+
+.content-toolbar .content-toolbar-count .ugc-icon {
+  position: relative;
+  z-index: 1;
+  font-size: 36px;
+}
+
+/* liked: green circle behind the icon */
+.content-toolbar .content-toolbar-like {
+  position: relative;
+  order: 2;
+}
+
+.content-toolbar .content-toolbar-like::before {
+  position: absolute;
+  top: 50%;
+  left: 18px;
+  width: 37px;
+  height: 37px;
+  border-radius: 50%;
+  background-color: var(--brand-green);
+  content: '';
+  transform: translate(-50%, -50%) scale(0);
+  transition: transform 0.4s ease;
+}
+
+.content-toolbar .content-toolbar-like[aria-pressed='true']::before {
+  transform: translate(-50%, -50%) scale(1);
+}
+
+.content-toolbar .content-toolbar-arrow:focus-visible,
+.content-toolbar .content-toolbar-count:focus-visible {
+  outline: 2px solid #fff;
+  outline-offset: 4px;
+}
+
+/* from 768px: black bar, previous / next at the ends with their labels */
+@media (width >= 768px) {
+  .content-toolbar .content-toolbar-bar {
+    justify-content: space-between;
+    gap: 0;
+    background-color: #000;
+  }
+
+  .content-toolbar .content-toolbar-text {
+    display: inline;
+  }
+
+  .content-toolbar .content-toolbar-previous {
+    margin-right: auto;
+  }
+
+  .content-toolbar .content-toolbar-next {
+    order: 4;
+    margin-left: auto;
+  }
+
+  .content-toolbar .content-toolbar-views,
+  .content-toolbar .content-toolbar-comments {
+    order: 2;
+    margin: 0 20px;
+  }
+
+  .content-toolbar .content-toolbar-like {
+    order: 3;
+    margin: 0 20px;
+  }
+}
