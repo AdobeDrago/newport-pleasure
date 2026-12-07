@@ -31,10 +31,20 @@ const DEFAULTS = {
 };
 
 const TABLES = [
-  { key: 'leaderboardAlltimes', title: 'All Time High Score', col: 'Score', value: 'score', empty: 'No all-time scores available' },
-  { key: 'leaderboardThisWeek', title: 'This Week’s High Scores', col: 'Score', value: 'score', empty: 'No weekly scores available' },
-  { key: 'leaderboardTopPlayers', title: 'Top Loyal Players', col: 'Plays', value: 'numberOfPlays', empty: 'No loyal players data available' },
+  {
+    key: 'leaderboardAlltimes', title: 'All Time High Score', col: 'Score', value: 'score', empty: 'No all-time scores available',
+  },
+  {
+    key: 'leaderboardThisWeek', title: 'This Week’s High Scores', col: 'Score', value: 'score', empty: 'No weekly scores available',
+  },
+  {
+    key: 'leaderboardTopPlayers', title: 'Top Loyal Players', col: 'Plays', value: 'numberOfPlays', empty: 'No loyal players data available',
+  },
 ];
+
+const API_ORIGIN = new URL(DEFAULTS.api).origin;
+const IS_DEV = ['localhost', '127.0.0.1'].includes(window.location.hostname)
+  || window.location.hostname.endsWith('.aem.page');
 
 function readConfig(block) {
   const cfg = { ...DEFAULTS };
@@ -42,6 +52,26 @@ function readConfig(block) {
     const [k, v] = [...row.children].map((c) => c.textContent.trim());
     if (k) cfg[k.toLowerCase()] = v;
   });
+
+  // Credentialed requests: only talk to the known API origin (any host in dev).
+  // Mock mode is for local/preview only; the site key is not author-controlled.
+  try {
+    const { origin } = new URL(cfg.api, window.location.href);
+    if (origin !== API_ORIGIN && !IS_DEV) cfg.api = DEFAULTS.api;
+  } catch (e) { cfg.api = DEFAULTS.api; }
+  // Local/preview hosts default to the mock JSON; author `mode | live` to hit the real API.
+  const authoredMode = [...block.children].some(
+    (row) => row.firstElementChild?.textContent.trim().toLowerCase() === 'mode',
+  );
+  if (IS_DEV && !authoredMode) cfg.mode = 'mock';
+  if (cfg.mode === 'mock' && !IS_DEV) cfg.mode = 'live';
+  if (!IS_DEV) cfg['site-key'] = DEFAULTS['site-key'];
+
+  // Only same-site paths or http(s) URLs; blocks javascript: and friends.
+  try {
+    const link = new URL(cfg['play-link'], window.location.href);
+    if (!['http:', 'https:'].includes(link.protocol)) cfg['play-link'] = DEFAULTS['play-link'];
+  } catch (e) { cfg['play-link'] = DEFAULTS['play-link']; }
   return cfg;
 }
 
@@ -118,6 +148,102 @@ function bindScrollbar(scroll, bar, thumb) {
   return update;
 }
 
+let selectCount = 0;
+
+// Custom dropdown (matches the live page): the native <select> stays as the source of truth
+// (hidden), a button + listbox renders the green option list that native popups can't style.
+function enhanceSelect(select, label) {
+  selectCount += 1;
+  const id = `leaderboard-select-${selectCount}`;
+  const wrap = el('div', 'leaderboard-select');
+  const trigger = el('button', 'leaderboard-select-trigger');
+  trigger.type = 'button';
+  trigger.setAttribute('aria-haspopup', 'listbox');
+  trigger.setAttribute('aria-expanded', 'false');
+  trigger.setAttribute('aria-label', label);
+  const value = el('span', 'leaderboard-select-value');
+  trigger.append(value);
+  const list = el('ul', 'leaderboard-select-options');
+  list.id = id;
+  list.setAttribute('role', 'listbox');
+  list.setAttribute('aria-label', label);
+  list.hidden = true;
+  trigger.setAttribute('aria-controls', id);
+  select.classList.add('leaderboard-select-native');
+  select.tabIndex = -1;
+  select.setAttribute('aria-hidden', 'true');
+  wrap.append(select, trigger, list);
+
+  let active = 0;
+  const items = () => [...list.children];
+  const isOpen = () => !list.hidden;
+
+  function setActive(i) {
+    const all = items();
+    if (!all.length) return;
+    active = Math.max(0, Math.min(i, all.length - 1));
+    all.forEach((li, n) => li.classList.toggle('is-active', n === active));
+    trigger.setAttribute('aria-activedescendant', all[active].id);
+    all[active].scrollIntoView({ block: 'nearest' });
+  }
+
+  function close() {
+    list.hidden = true;
+    trigger.setAttribute('aria-expanded', 'false');
+    trigger.removeAttribute('aria-activedescendant');
+  }
+
+  function open() {
+    if (!items().length) return;
+    list.hidden = false;
+    trigger.setAttribute('aria-expanded', 'true');
+    setActive(select.selectedIndex);
+  }
+
+  function refresh() {
+    list.replaceChildren(...[...select.options].map((o, n) => {
+      const li = el('li', '', o.text);
+      li.id = `${id}-${n}`;
+      li.setAttribute('role', 'option');
+      li.setAttribute('aria-selected', String(n === select.selectedIndex));
+      return li;
+    }));
+    value.textContent = select.selectedOptions[0]?.text || '';
+  }
+
+  function choose(i) {
+    if (i < 0 || i >= select.options.length) return;
+    const changed = select.selectedIndex !== i;
+    select.selectedIndex = i;
+    refresh();
+    close();
+    trigger.focus();
+    if (changed) select.dispatchEvent(new Event('change', { bubbles: true }));
+  }
+
+  trigger.addEventListener('click', () => (isOpen() ? close() : open()));
+  trigger.addEventListener('keydown', (e) => {
+    if (e.key === 'ArrowDown' || e.key === 'ArrowUp') {
+      e.preventDefault();
+      if (!isOpen()) open();
+      else setActive(active + (e.key === 'ArrowDown' ? 1 : -1));
+    } else if (e.key === 'Enter' || e.key === ' ') {
+      e.preventDefault();
+      if (isOpen()) choose(active); else open();
+    } else if (e.key === 'Escape' || e.key === 'Tab') {
+      close();
+    }
+  });
+  list.addEventListener('click', (e) => {
+    const li = e.target.closest('li');
+    if (li) choose(items().indexOf(li));
+  });
+  document.addEventListener('click', (e) => { if (!wrap.contains(e.target)) close(); });
+
+  refresh();
+  return { wrap, refresh };
+}
+
 function buildSection(def) {
   const section = el('section', 'leaderboard-table');
   const head = document.createElement('table');
@@ -128,7 +254,7 @@ function buildSection(def) {
   const scroll = el('div', 'leaderboard-scroll');
   const body = document.createElement('table');
   body.setAttribute('aria-label', `${def.title} leaderboard`);
-  body.innerHTML = '<colgroup><col class="c-name"><col class="c-value"></colgroup>';
+  body.innerHTML = `<colgroup><col class="c-name"><col class="c-value"></colgroup><thead class="leaderboard-sr-only"><tr><th scope="col">Name</th><th scope="col">${def.col}</th></tr></thead>`;
   const tbody = document.createElement('tbody');
   body.append(tbody);
   scroll.append(body);
@@ -173,17 +299,18 @@ export default async function decorate(block) {
   block.textContent = '';
   const selector = el('div', 'leaderboard-selector');
   const gameSelect = el('select');
-  gameSelect.setAttribute('aria-label', 'Select leaderboard game');
-  selector.append(gameSelect);
+  const gameDropdown = enhanceSelect(gameSelect, 'Select leaderboard game');
+  selector.append(gameDropdown.wrap);
 
   const header = el('div', 'leaderboard-header');
   header.append(el('h2', '', cfg.title), el('p', '', cfg.description));
 
   const panel = el('div', 'leaderboard-panel');
-  const versionWrap = el('label', 'leaderboard-version', 'Game Version ');
+  const versionWrap = el('div', 'leaderboard-version');
   versionWrap.hidden = true;
   const select = el('select');
-  versionWrap.append(select);
+  const versionDropdown = enhanceSelect(select, 'Game version');
+  versionWrap.append(versionDropdown.wrap);
 
   const stats = el('div', 'leaderboard-stats');
   const best = el('span', 'leaderboard-stat-value', '--');
@@ -210,44 +337,64 @@ export default async function decorate(block) {
   block.append(selector, header, content, play);
 
   let profileLabel = '';
-  try { profileLabel = playerLabel(await api.profile()); } catch (e) { /* signed out: no (YOU) row */ }
+  let lastData = null;
+  let gameReq = 0;
+  let versionReq = 0;
 
   function render(data) {
+    lastData = data;
     best.textContent = data?.maxScore ?? '--';
     plays.textContent = data?.gameWins ?? '--';
     built.forEach((b) => { fillRows(b.tbody, b.def, data, profileLabel, limit); b.update(); });
   }
 
   async function showVersion(version) {
+    versionReq += 1;
+    const req = versionReq;
     status.textContent = 'Loading…';
     try {
       const data = await api.leaderboard(version);
+      if (req !== versionReq) return; // a newer selection superseded this one
       render(data);
       status.textContent = data ? '' : 'No leaderboard data available';
     } catch (e) {
+      if (req !== versionReq) return;
       render(null);
       status.textContent = 'Leaderboard is unavailable right now.';
     }
   }
 
   async function showGame(game) {
+    gameReq += 1;
+    versionReq += 1; // invalidate any in-flight version request for the old game
+    const req = gameReq;
     status.textContent = 'Loading…';
     try {
       const list = await api.versions(game.id);
-      const versions = list.flatMap((g) => g.versions || []).filter((v) => v.version && v.versionName);
+      if (req !== gameReq) return;
+      const versions = list
+        .flatMap((g) => g.versions || [])
+        .filter((v) => v.version && v.versionName);
       select.replaceChildren(...versions.map((v) => new Option(v.versionName, v.version)));
+      versionDropdown.refresh();
       versionWrap.hidden = versions.length < 2; // single version: picker stays hidden
       if (versions.length) await showVersion(versions[0].version);
       else { render(null); status.textContent = 'No game versions found'; }
     } catch (e) {
+      if (req !== gameReq) return;
       render(null);
       status.textContent = 'Leaderboard is unavailable right now.';
     }
   }
 
   render(null);
+  // Profile only adds the "(YOU)" row: never block the leaderboard on it.
+  api.profile()
+    .then((p) => { profileLabel = playerLabel(p); render(lastData); })
+    .catch(() => { /* signed out: no (YOU) row */ });
   select.addEventListener('change', () => showVersion(select.value));
   games.forEach((g) => gameSelect.append(new Option(g.name, g.id)));
+  gameDropdown.refresh();
   gameSelect.addEventListener('change', () => showGame(games.find((g) => g.id === gameSelect.value)));
   if (games.length) showGame(games[0]);
 }

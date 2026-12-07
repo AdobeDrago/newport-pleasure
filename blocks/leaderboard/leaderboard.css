@@ -1,20 +1,41 @@
 /* leaderboard: values measured from the live www.newport-pleasure.com game leaderboard */
-main > .section.leaderboard-container {
+main > .section:has(> div > .leaderboard) {
   margin: 0;
 }
 
-main > .section.leaderboard-container > div {
+main > .section:has(> div > .leaderboard) > div {
   max-width: none;
   padding: 0;
 }
 
+.leaderboard-sr-only {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  margin: -1px;
+  padding: 0;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+}
+
 .leaderboard {
+  --lb-text: #fff;
+
+  /* brand values read from the live www.newport-pleasure.com leaderboard */
+  --brand-orange: #ff5000;
+  --brand-orange-hover: #a56a17;
+  --brand-orange-hover-ring: rgb(165 106 23 / 70%);
+  --brand-green: #00b140;
+  --button-radius: 10px;
+  --button-font-family: 'Druk Wide Bold 400', roboto-condensed, roboto-condensed-fallback, sans-serif;
+
   box-sizing: border-box;
   width: 100%;
   min-height: 100vh;
   padding: 24px 0 32px;
   background: url('./bg-mobile.webp') center / cover no-repeat, #002610 url('./bg-green.jpg') center / cover no-repeat;
-  color: var(--text-color);
+  color: var(--lb-text);
 }
 
 .leaderboard-selector {
@@ -23,29 +44,84 @@ main > .section.leaderboard-container > div {
   padding: 24px 16px 0;
 }
 
-.leaderboard-selector select,
-.leaderboard-version select {
-  appearance: none;
-  box-sizing: border-box;
+.leaderboard-select {
+  position: relative;
   width: 100%;
   max-width: 315px;
+  margin: 0 auto;
+}
+
+.leaderboard-select-native {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  opacity: 0;
+  pointer-events: none;
+}
+
+.leaderboard-select-trigger {
+  appearance: none;
+  box-sizing: border-box;
+  display: flex;
+  align-items: center;
+  width: 100%;
   height: 60px;
   padding: 0 58px 0 32px;
   border: 0;
   border-radius: var(--button-radius);
   background: var(--brand-orange) url('./dropdown-arrow.svg') right 32px center / 14px 17px no-repeat;
-  color: var(--text-color);
+  color: var(--lb-text);
   font-family: var(--button-font-family);
   font-size: 20px;
   letter-spacing: 0.02em;
+  text-align: left;
   text-transform: uppercase;
   cursor: pointer;
 }
 
-.leaderboard-selector option,
-.leaderboard-version option {
+.leaderboard-select-value {
+  min-width: 0;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.leaderboard-select-options {
+  position: absolute;
+  top: 100%;
+  left: 0;
+  z-index: 10;
+  box-sizing: border-box;
+  width: 100%;
+  max-height: 260px;
+  margin: 0;
+  padding: 0;
+  overflow: hidden auto;
+  border-radius: 0 0 var(--button-radius) var(--button-radius);
   background: #006e28;
+  list-style: none;
+}
+
+.leaderboard-select-options[hidden] {
+  display: none;
+}
+
+.leaderboard-select-options li {
+  display: flex;
+  align-items: center;
+  min-height: 44px;
+  margin: 0;
+  padding: 0 16px;
+  color: var(--lb-text);
   font-family: var(--body-font-family);
+  font-size: 16px;
+  cursor: pointer;
+}
+
+.leaderboard-select-options li:hover,
+.leaderboard-select-options li.is-active,
+.leaderboard-select-options li[aria-selected='true'] {
+  background: var(--brand-green);
 }
 
 .leaderboard-header {
@@ -91,7 +167,6 @@ main > .section.leaderboard-container > div {
   display: block;
   margin: 0 auto 24px;
   text-align: center;
-  font-size: 0;
 }
 
 .leaderboard-version[hidden] {
@@ -233,9 +308,6 @@ main > .section.leaderboard-container > div {
   text-transform: uppercase;
 }
 
-.leaderboard-table tbody tr:nth-child(odd) td { background: #011e0e; }
-.leaderboard-table tbody tr:nth-child(even) td { background: #0f0f0f; }
-
 .leaderboard-table th:first-child,
 .leaderboard-table td:first-child {
   text-align: left;
@@ -246,13 +318,16 @@ main > .section.leaderboard-container > div {
   text-align: center;
 }
 
-.leaderboard-table tr.is-you td {
+.leaderboard-table tbody tr.is-you td {
   position: sticky;
   top: 0;
   z-index: 1;
   background: #011e0e;
   color: var(--brand-green);
 }
+
+.leaderboard-table tbody tr:nth-child(odd) td { background: #011e0e; }
+.leaderboard-table tbody tr:nth-child(even) td { background: #0f0f0f; }
 
 .leaderboard-status {
   margin: 16px 0 0;
@@ -281,7 +356,7 @@ main > .section.leaderboard-container > div {
   border: 5px solid transparent;
   border-radius: var(--button-radius);
   background: var(--brand-orange);
-  color: var(--text-color);
+  color: var(--lb-text);
   font-family: var(--button-font-family);
   font-size: 21px;
   line-height: 21px;
@@ -291,11 +366,17 @@ main > .section.leaderboard-container > div {
   text-decoration: none;
 }
 
+.leaderboard-select-trigger:focus-visible,
+.leaderboard-play-cta:focus-visible {
+  outline: 3px solid var(--lb-text);
+  outline-offset: 3px;
+}
+
 .leaderboard-play-cta:hover {
   background-clip: padding-box;
   background-color: var(--brand-orange-hover);
   border-color: var(--brand-orange-hover-ring);
-  color: var(--text-color);
+  color: var(--lb-text);
   text-decoration: none;
 }
 
@@ -339,7 +420,7 @@ main > .section.leaderboard-container > div {
     flex: 1;
     max-width: none;
     position: relative;
-    padding: 0 20px;
+    padding: 0 32px;
     border-bottom: 0;
   }
 
@@ -361,6 +442,7 @@ main > .section.leaderboard-container > div {
   .leaderboard-stat-label {
     margin-top: 17px;
     font-size: 25px;
+    line-height: 30px;
     letter-spacing: 0.08em;
   }
 
