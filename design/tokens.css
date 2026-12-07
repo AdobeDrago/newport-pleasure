@@ -9,9 +9,12 @@
   --newport-reference-color-neutral-grey-dark: #898989;
   --newport-reference-color-neutral-grey-light: #dadada;
   --newport-reference-color-neutral-grey-warm: #b3b4b1;
+  --newport-reference-color-neutral-grey-label: #565656;
+  --newport-reference-color-neutral-grey-label-active: #393939;
   --newport-reference-color-alpha-black-38: #00000061;
   --newport-reference-color-alpha-black-35: #00000059;
   --newport-reference-color-alpha-orange-deep-50: #cb360080;
+  --newport-reference-color-status-red: #ed1c24;
   --newport-reference-typography-family-gotham-book: "Gotham Book", gotham-book-fallback, sans-serif;
   --newport-reference-typography-family-gt-america-compressed: "GT America Compressed Italic", gt-america-fallback, sans-serif;
   --newport-reference-typography-family-druk-wide: "Druk Wide Bold", druk-wide-fallback, sans-serif;
@@ -85,11 +88,15 @@
   --newport-system-color-text-inverse: var(--newport-reference-color-neutral-black);
   --newport-system-color-text-link-default: var(--newport-reference-color-neutral-white);
   --newport-system-color-text-link-hover: var(--newport-reference-color-neutral-white);
+  --newport-system-color-text-error: var(--newport-reference-color-status-red);
+  --newport-system-color-text-label: var(--newport-reference-color-neutral-grey-label);
+  --newport-system-color-text-label-active: var(--newport-reference-color-neutral-grey-label-active);
   --newport-system-color-brand-primary: var(--newport-reference-color-brand-orange);
   --newport-system-color-brand-secondary: var(--newport-reference-color-brand-green);
   --newport-system-color-border-input: var(--newport-reference-color-neutral-grey-dark);
   --newport-system-color-border-divider: var(--newport-reference-color-neutral-grey-warm);
   --newport-system-color-border-card: var(--newport-reference-color-neutral-grey-light);
+  --newport-system-color-border-error: var(--newport-reference-color-status-red);
   --newport-system-color-action-primary-background-default: var(--newport-system-color-brand-primary);
   --newport-system-color-action-primary-background-hover: var(--newport-reference-color-brand-orange-deep);
   --newport-system-color-action-primary-ring: var(--newport-reference-color-alpha-orange-deep-50);
@@ -278,6 +285,7 @@
   --newport-component-form-input-color: var(--newport-system-color-text-inverse);
   --newport-component-form-input-font-size: var(--newport-system-typography-input-font-size);
   --newport-component-form-input-letter-spacing: var(--newport-system-typography-body-letter-spacing);
+  --newport-component-form-input-error-border-color: var(--newport-system-color-border-error);
   --newport-component-form-checkbox-size: var(--newport-system-size-control-checkbox);
   --newport-component-form-checkbox-border-width: var(--newport-system-border-width-default);
   --newport-component-form-checkbox-border-color: var(--newport-system-color-brand-secondary);
@@ -288,4 +296,7 @@
   --newport-component-form-checkbox-margin-top: var(--newport-system-spacing-gap-snug);
   --newport-component-form-checkbox-label-font-size: var(--newport-system-typography-label-font-size);
   --newport-component-form-checkbox-label-line-height: var(--newport-system-typography-label-line-height);
+  --newport-component-form-error-color: var(--newport-system-color-text-error);
+  --newport-component-form-label-color: var(--newport-system-color-text-label);
+  --newport-component-form-label-active-color: var(--newport-system-color-text-label-active);
 }
