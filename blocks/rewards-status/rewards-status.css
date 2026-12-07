@@ -76,7 +76,7 @@
 .rewards-status .rewards-status-tier-current {
   display: flex;
   flex-direction: column;
-  font-size: 15px;
+  font-size: var(--newport-component-rewards-status-tier-font-size);
   line-height: 15px;
 }
 
@@ -118,7 +118,7 @@
   display: flex;
   flex-direction: column;
   margin-left: 3px;
-  font-size: 8px;
+  font-size: var(--newport-component-rewards-status-tier-time-font-size);
   line-height: normal;
 }
 
@@ -128,7 +128,7 @@
 
 .rewards-status .rewards-status-tier-days {
   align-self: flex-end;
-  font-size: 12px;
+  font-size: var(--newport-component-rewards-status-tier-days-font-size);
   font-weight: 700;
 }
 

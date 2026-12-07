@@ -47,8 +47,10 @@
   --newport-reference-typography-weight-medium: 500;
   --newport-reference-typography-weight-bold: 700;
   --newport-reference-typography-weight-black: 900;
+  --newport-reference-typography-size-8: 8px;
   --newport-reference-typography-size-12: 12px;
   --newport-reference-typography-size-14: 14px;
+  --newport-reference-typography-size-15: 15px;
   --newport-reference-typography-size-16: 16px;
   --newport-reference-typography-size-18: 18px;
   --newport-reference-typography-size-20: 20px;
@@ -196,6 +198,8 @@
   --newport-system-typography-copy-font-family: var(--newport-reference-typography-family-gotham-book-desktop);
   --newport-system-typography-display-font-family: var(--newport-reference-typography-family-gt-america-black);
   --newport-system-typography-strong-font-family: var(--newport-reference-typography-family-gotham-bold-desktop);
+  --newport-system-typography-status-font-size: var(--newport-reference-typography-size-15);
+  --newport-system-typography-micro-font-size: var(--newport-reference-typography-size-8);
   --newport-system-spacing-inset-field: var(--newport-reference-spacing-15);
   --newport-system-spacing-inset-compact: var(--newport-reference-spacing-16);
   --newport-system-spacing-inset-default: var(--newport-reference-spacing-24);
@@ -414,6 +418,9 @@
   --newport-component-rewards-status-tier-font-family: var(--newport-system-typography-strong-font-family);
   --newport-component-rewards-status-tier-accent-start: var(--newport-system-color-action-reward-background-start);
   --newport-component-rewards-status-tier-accent-end: var(--newport-system-color-action-reward-background-end);
+  --newport-component-rewards-status-tier-font-size: var(--newport-system-typography-status-font-size);
+  --newport-component-rewards-status-tier-time-font-size: var(--newport-system-typography-micro-font-size);
+  --newport-component-rewards-status-tier-days-font-size: var(--newport-system-typography-caption-font-size);
   --newport-component-rewards-enroll-color: var(--newport-system-color-text-primary);
   --newport-component-rewards-enroll-title-font-family: var(--newport-system-typography-heading-font-family);
   --newport-component-rewards-enroll-text-font-family: var(--newport-system-typography-copy-font-family);

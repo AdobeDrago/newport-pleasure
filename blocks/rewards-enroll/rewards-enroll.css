@@ -12,16 +12,6 @@
  * inside a 320px window.
  */
 
-/* full-bleed band, directly under the header, as on the source (same reset as leaderboard) */
-main > .section.rewards-enroll-container {
-  margin: 0;
-}
-
-main > .section.rewards-enroll-container > div {
-  max-width: none;
-  padding: 0;
-}
-
 .rewards-enroll {
   position: relative;
   overflow: hidden;
