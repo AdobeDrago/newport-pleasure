@@ -16,9 +16,17 @@ main > .section > .reward-list-wrapper {
   letter-spacing: -0.88px;
 }
 
+/* phones get a 1200px WebP copy of the source's 1946px band (16KB instead of 173KB, the same at
+   phone resolution); from md the source's own file */
 .reward-list .reward-list-featured {
   padding: 20px;
-  background: url('https://www.newport-pleasure.com/content/dam/updatedbackgrounds/rewardlist-feature-bg_Newport.jpg') center / cover;
+  background: url('./featured-background-mobile.webp') center / cover;
+}
+
+@media (width >= 768px) {
+  .reward-list .reward-list-featured {
+    background-image: url('https://www.newport-pleasure.com/content/dam/updatedbackgrounds/rewardlist-feature-bg_Newport.jpg');
+  }
 }
 
 .reward-list .reward-list-title {

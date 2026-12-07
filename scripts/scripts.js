@@ -179,7 +179,7 @@ function preloadPanelBackground(main) {
   const link = document.createElement('link');
   link.rel = 'preload';
   link.as = 'image';
-  link.href = `${window.hlx.codeBasePath}/styles/images/rewards-panel-background-mobile.jpg`;
+  link.href = `${window.hlx.codeBasePath}/styles/images/rewards-panel-background-mobile.webp`;
   link.fetchPriority = 'high';
   document.head.append(link);
 }
