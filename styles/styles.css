@@ -425,9 +425,17 @@ main > .section.lounge > .default-content-wrapper p {
 /*
  * Rewards pages (home, catalog).
  * Home sets page metadata template: rewards for the dark green tile behind the panel.
+ * Phones get an 828px-wide copy of the source's 2000px texture (206KB instead of 697KB, the same
+ * at phone resolution); from md the source's own file.
  */
 body.rewards {
-  background-image: url('https://www.newport-pleasure.com/content/dam/newport/website/rewards-program/Newport-Reskin-DarkGreenBackground-D.jpg');
+  background-image: url('./images/rewards-panel-background-mobile.jpg');
+}
+
+@media (width >= 768px) {
+  body.rewards {
+    background-image: url('https://www.newport-pleasure.com/content/dam/newport/website/rewards-program/Newport-Reskin-DarkGreenBackground-D.jpg');
+  }
 }
 
 /* single centered line above the panel (Section Metadata style: rewards-notice) */
@@ -453,7 +461,15 @@ main > .section.rewards-panel {
   max-width: 1920px;
   margin: 0 auto;
   padding: 30px 0;
-  background: url('https://www.newport-pleasure.com/content/dam/newport/website/rewards-program/Newport-Reskin-DarkGreenBackground-D.jpg') center / cover;
+
+  /* the phone copy of the texture, as body.rewards above; the source's file from md */
+  background: url('./images/rewards-panel-background-mobile.jpg') center / cover;
+}
+
+@media (width >= 768px) {
+  main > .section.rewards-panel {
+    background-image: url('https://www.newport-pleasure.com/content/dam/newport/website/rewards-program/Newport-Reskin-DarkGreenBackground-D.jpg');
+  }
 }
 
 main > .section.rewards-panel > .default-content-wrapper {

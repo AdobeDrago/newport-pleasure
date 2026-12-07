@@ -157,6 +157,31 @@ export function decorateMain(main) {
 }
 
 /**
+ * On phones the rewards panel background is the largest thing on screen when the panel opens the
+ * page (under the sub-navigation, as on the catalog), but the browser only finds it once the
+ * stylesheet applies: ask for it straight away. Lower down the page it would hold up what is.
+ * @param {Element} main
+ */
+function preloadPanelBackground(main) {
+  if (window.matchMedia('(width >= 768px)').matches) return;
+  const first = [...main.querySelectorAll(':scope > .section')]
+    .find((section) => ![...section.children].every((child) => child.classList.contains('subnav-wrapper')));
+  if (!first) return;
+  // published pages carry the section's style class already; where a section-metadata block is
+  // still in the markup, it adds the class only when the section loads, so read its Style row
+  const isPanel = (row) => /^style$/i.test(row.children[0]?.textContent.trim() || '')
+    && /\brewards[\s-]panel\b/i.test(row.children[1]?.textContent || '');
+  if (!first.classList.contains('rewards-panel')
+    && ![...first.querySelectorAll('.section-metadata > div')].some(isPanel)) return;
+  const link = document.createElement('link');
+  link.rel = 'preload';
+  link.as = 'image';
+  link.href = `${window.hlx.codeBasePath}/styles/images/rewards-panel-background-mobile.jpg`;
+  link.fetchPriority = 'high';
+  document.head.append(link);
+}
+
+/**
  * Loads everything needed to get to LCP.
  * @param {Element} doc The container element
  */
@@ -168,6 +193,7 @@ async function loadEager(doc) {
   const main = doc.querySelector('main');
   if (main) {
     decorateMain(main);
+    preloadPanelBackground(main);
     await tokensReady;
     document.body.classList.add('appear');
     await loadSection(main.querySelector('.section'), waitForFirstImage);

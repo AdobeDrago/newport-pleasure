@@ -13,8 +13,9 @@ const REDEEM_PAGES = { rjr_coupon: '/secure/rewards/catalog/mobile-coupon' };
 const DIGITAL_ITEM_PAGE = '/secure/rewards/catalog/digital-item';
 export const CATALOG_PAGE = '/secure/rewards/catalog';
 
-// Scene7 rendition the live site uses for reward images
-const IMAGE_RENDITION = 'fmt=png-alpha&wid=600&hei=376';
+// Scene7 rendition for reward images: the live site's 600x376 size, as WebP at quality 90 (the
+// live site's PNG weighs about 6x more and looks the same; PSNR 31-40 dB)
+const IMAGE_RENDITION = 'fmt=webp-alpha&wid=600&hei=376&qlt=90';
 
 /**
  * @param {string} tag

@@ -84,15 +84,26 @@ function buildResponsivePicture(pictures, className) {
   picture.className = className;
   const desktop = firstImg(pictures[0]);
   const mobile = firstImg(pictures[1]);
+  const addSource = (srcset, { media, type } = {}) => {
+    if (!srcset) return;
+    const source = document.createElement('source');
+    if (media) source.media = media;
+    if (type) source.type = type;
+    source.srcset = srcset;
+    picture.append(source);
+  };
+  // the WebP renditions of an authored picture: the wide one (it has a media query) or the small
+  const webp = (el, wide) => el?.querySelector(`source[type="image/webp"]${wide ? '[media]' : ':not([media])'}`)
+    ?.srcset;
   // the small-screen image is the default; the desktop one is a source from sm up
   if (desktop && mobile) {
-    const source = document.createElement('source');
-    source.media = DESKTOP_QUERY;
-    source.srcset = desktop.src;
-    picture.append(source);
+    addSource(webp(pictures[0], true), { media: DESKTOP_QUERY, type: 'image/webp' });
+    addSource(desktop.src, { media: DESKTOP_QUERY });
   }
   const base = mobile || desktop;
   if (base) {
+    // the same size as the image itself, as WebP
+    addSource(webp(mobile ? pictures[1] : pictures[0], false), { type: 'image/webp' });
     const img = base.cloneNode();
     img.loading = 'lazy';
     picture.append(img);
