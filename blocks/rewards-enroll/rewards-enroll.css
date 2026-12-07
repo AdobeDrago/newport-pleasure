@@ -174,11 +174,13 @@
   cursor: default;
 }
 
-/* error under the button */
+/* error under the button, as on the live site: text only (its icon rule never draws, having no
+   content) and sitting low in a 32px line, 36px from md; measured one-off offsets */
 .rewards-enroll .rewards-enroll-error {
-  display: flex;
-  align-items: center;
+  display: block;
   margin: 27px 0 25px;
+  padding: 13px 0 5px;
+  letter-spacing: 0.48px;
   text-align: left;
 }
 
@@ -187,21 +189,10 @@
 }
 
 .rewards-enroll .rewards-enroll-error p {
-  display: inline-flex;
-  align-items: center;
   margin: 0;
   font-size: 12px;
   font-weight: 300;
   line-height: 14px;
-}
-
-.rewards-enroll .rewards-enroll-error p::before {
-  content: '';
-  flex: 0 0 20px;
-  height: 20px;
-  margin-right: 10px;
-  background-color: var(--newport-component-rewards-enroll-error-icon-color);
-  mask: url('./error.svg') center / contain no-repeat;
 }
 
 /* member view: the button follows the logo on small screens */
@@ -242,6 +233,8 @@
 
   .rewards-enroll .rewards-enroll-error {
     margin-top: 13px;
+    padding: 17px 0 5px;
+    letter-spacing: 0.56px;
   }
 }
 
@@ -343,6 +336,10 @@
     margin-top: 21px;
   }
 
+  .rewards-enroll .rewards-enroll-error {
+    padding: 15px 0 4px;
+  }
+
   .rewards-enroll .rewards-enroll-error p {
     font-size: var(--newport-component-rewards-enroll-text-font-size);
     line-height: 17px;
@@ -364,10 +361,10 @@
   font-family: var(--newport-component-rewards-enroll-text-font-family);
 }
 
+/* small screens, as on the live site: the overlay is a plain block over the whole page and the
+   320px panel sits 3% from its top (the live script only positions it from 768px) */
 .rewards-enroll .rewards-enroll-dialog[open] {
-  display: flex;
-  align-items: center;
-  justify-content: center;
+  display: block;
 }
 
 /* the dialog fills the viewport, so it carries the scrim itself (custom properties only reach
@@ -401,6 +398,8 @@
 }
 
 .rewards-enroll .rewards-enroll-overview {
+  /* the scroll area's height cap includes its padding, as on the live site */
+  box-sizing: border-box;
   padding: 23px 24px 24px;
   overflow-y: auto;
   border-radius: 10px 10px 0 0;
@@ -495,7 +494,9 @@
 
 @media (width >= 768px) {
   .rewards-enroll .rewards-enroll-dialog[open] {
+    display: flex;
     align-items: flex-start;
+    justify-content: center;
   }
 
   .rewards-enroll .rewards-enroll-modal {

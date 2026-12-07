@@ -435,7 +435,6 @@
   --newport-component-rewards-enroll-button-color: var(--newport-system-color-action-reward-foreground);
   --newport-component-rewards-enroll-button-color-disabled: var(--newport-system-color-text-on-gold);
   --newport-component-rewards-enroll-button-border-radius: var(--newport-system-shape-radius-control);
-  --newport-component-rewards-enroll-error-icon-color: var(--newport-system-color-brand-primary);
   --newport-component-rewards-enroll-dialog-scrim: var(--newport-system-color-surface-scrim);
   --newport-component-rewards-enroll-dialog-panel-start: var(--newport-system-color-surface-reward-panel-start);
   --newport-component-rewards-enroll-dialog-panel-end: var(--newport-system-color-surface-reward-panel-end);

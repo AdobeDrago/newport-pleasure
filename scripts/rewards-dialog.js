@@ -72,12 +72,16 @@ export default function createRewardsDialog({
   const place = () => {
     if (!dialog.open) return;
     if (DESKTOP.matches) {
+      // as the live site's enrollment script: the panel starts 10px under the header, and its
+      // scroll area ends `bottomGap` above the page footer's height (the page footer, not the copy)
       const header = document.querySelector('header nav');
-      const top = Math.max(0, Math.round(header ? header.getBoundingClientRect().bottom : 0)) + 10;
-      const footer = modal.querySelector('.footer-band');
+      const bottom = header ? header.getBoundingClientRect().bottom : 0;
+      const headerBottom = Math.max(0, Math.round(bottom));
+      const footer = document.querySelector('footer .footer-band')
+        || modal.querySelector('.footer-band');
       const footerHeight = footer ? footer.getBoundingClientRect().height : 0;
-      modal.style.marginTop = `${top}px`;
-      scroller.style.maxHeight = `${Math.max(240, window.innerHeight - top - footerHeight - bottomGap)}px`;
+      modal.style.marginTop = `${headerBottom + 10}px`;
+      scroller.style.maxHeight = `${Math.max(240, window.innerHeight - headerBottom - footerHeight - bottomGap)}px`;
     } else {
       modal.style.marginTop = '';
       scroller.style.maxHeight = '';
