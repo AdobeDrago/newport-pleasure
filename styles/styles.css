@@ -460,6 +460,12 @@ main > .section.rewards-enroll-container > div {
   padding: 0;
 }
 
+/* the rewards catalog block spans its section, as on the source */
+main > .section > .rewards-catalog-wrapper {
+  max-width: none;
+  padding: 0;
+}
+
 /* single centered line above the panel (Section Metadata style: rewards-notice) */
 main > .section.rewards-notice {
   margin: 0;
