@@ -1,12 +1,23 @@
 import { addFloatingLabel, buildForm } from '../../scripts/form-fields.js';
 import renderWizard from './wizard.js';
+import { verifyEmail } from './api.js';
 
 const EMAIL_RE = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
 
-const INVALID_EMAIL = 'Please enter a valid email address.';
+// Wording for the middleware's answers. It sends technical text of its own, so the wizard maps
+// the code to copy instead of showing that text.
+const TEXT = {
+  invalid: 'Please enter a valid email address.',
+  refused: 'This is not an active email address. Please provide an active email address.', // live
+  duplicate: 'An account already exists for this email address.', // ours
+};
+const CODE_TEXT = {
+  // the email's domain does not exist
+  SOA_Tech_505: TEXT.refused,
+};
 
 /**
- * Wires the REGISTER button: it checks the email format, then goes to the registration page with
+ * Wires the REGISTER button: it checks the email, then goes to the registration page with
  * ?email= so the flow there starts with the address already filled in.
  */
 function wireRegister(form, target) {
@@ -24,15 +35,39 @@ function wireRegister(form, target) {
     if (input) input.setAttribute('aria-invalid', message ? 'true' : 'false');
   };
 
-  const register = (e) => {
+  let busy = false;
+  const register = async (e) => {
     e.preventDefault();
+    if (busy) return;
     const email = input ? input.value.trim() : '';
     if (email && !EMAIL_RE.test(email)) {
-      showError(INVALID_EMAIL);
+      showError(TEXT.invalid);
       input.focus();
       return;
     }
     showError('');
+
+    if (email) {
+      busy = true;
+      cta.setAttribute('aria-disabled', 'true');
+      try {
+        const result = await verifyEmail(email);
+        if (result.duplicateUser || !result.ok) {
+          const known = CODE_TEXT[result.code] || TEXT.refused;
+          showError(result.duplicateUser ? TEXT.duplicate : known);
+          input.focus();
+          return;
+        }
+      } catch (err) {
+        // The check is a convenience: when the service is unreachable the flow still starts, and
+        // the middleware checks the email again when the registration is submitted.
+        // eslint-disable-next-line no-console
+        console.warn('Email check unavailable, continuing', err);
+      } finally {
+        busy = false;
+        cta.removeAttribute('aria-disabled');
+      }
+    }
 
     const url = new URL(target);
     if (email) url.searchParams.set('email', email);
