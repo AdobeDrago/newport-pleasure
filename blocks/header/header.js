@@ -292,13 +292,25 @@ async function decorateRewardsStatus(nav, navWrapper) {
   const code = nav.querySelector('.nav-tools .nav-code');
   const source = getMetadata('rewards-status') || REWARDS_STATUS_PATH;
   const path = new URL(source, window.location).pathname;
+  // listen before waiting: a sign-up can finish while the menu and balance are still loading,
+  // and the membership read before it would otherwise show Join Rewards to a new member
+  let ready = null;
+  let signedUp = null;
+  window.addEventListener(MEMBERSHIP_EVENT, (event) => {
+    if (!event.detail?.member) return;
+    if (ready) ready(event.detail);
+    else signedUp = event.detail;
+  });
+  window.addEventListener(BALANCE_EVENT, () => { if (ready) ready(null); });
+
   item.setAttribute('aria-busy', 'true');
-  const [fragment, member] = await Promise.all([
+  const [fragment, loaded] = await Promise.all([
     loadFragment(path).catch(() => null),
     membership().catch(() => null),
   ]);
   item.removeAttribute('aria-busy');
   const status = fragment && fragment.querySelector('.rewards-status');
+  const member = signedUp || loaded;
   if (!status || !member) return;
 
   let menu = null;
@@ -321,20 +333,22 @@ async function decorateRewardsStatus(nav, navWrapper) {
     item.classList.add('nav-rewards-guest');
     if (code) code.hidden = true;
   };
+  // the current balance, read again (after a sign-up or a redeem)
+  const refresh = () => membership()
+    .then((latest) => {
+      if (latest.member) showMember(latest.points);
+    })
+    .catch(() => {});
   if (member.member) showMember(member.points);
   else showGuest();
+  if (signedUp) refresh();
 
-  // a sign-up: the member button straight away with the sign-up's points, then the real balance
-  window.addEventListener(MEMBERSHIP_EVENT, (event) => {
-    if (event.detail?.member) showMember(event.detail.points);
-    membership()
-      .then((latest) => { if (latest.member) showMember(latest.points); })
-      .catch(() => {});
-  });
-  // the balance changes after a redeem
-  window.addEventListener(BALANCE_EVENT, () => {
-    membership().then((latest) => { if (menu) menu.setPoints(latest.points); }).catch(() => {});
-  });
+  // a sign-up shows the member button straight away with the sign-up's points, then the real
+  // balance; a redeem (no detail) only refreshes the balance of a member
+  ready = (detail) => {
+    if (detail) showMember(detail.points);
+    if (detail || menu) refresh();
+  };
 }
 
 /**

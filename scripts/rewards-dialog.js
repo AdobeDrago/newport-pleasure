@@ -93,6 +93,10 @@ export default function createRewardsDialog({
       if (footer && !modal.querySelector('.footer')) {
         const copy = footer.cloneNode(true);
         copy.querySelectorAll('img').forEach((img) => { img.loading = 'eager'; });
+        // the page footer stays on the page: its ids (and references to them) must stay unique
+        [copy, ...copy.querySelectorAll('*')].forEach((node) => {
+          ['id', 'aria-controls', 'aria-labelledby', 'aria-describedby'].forEach((attr) => node.removeAttribute(attr));
+        });
         const wrapper = document.createElement('div');
         wrapper.className = `${prefix}-footer`;
         wrapper.append(copy);

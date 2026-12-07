@@ -32,10 +32,20 @@ import { isLabelParagraph as isLabel, isLinkParagraph as isLinkOnly } from '../.
 
 let uid = 0;
 
+// the sign-up row's terms line reads like "Yes, I accept the [terms and conditions](...)"
+const TERMS_TEXT = /\b(accept|agree|terms|conditions)\b/i;
+
+/** A paragraph with a link that is the terms line: its words or its link say so. */
+function isTermsParagraph(p) {
+  const link = p.querySelector('a[href]');
+  return Boolean(link) && (TERMS_TEXT.test(p.textContent) || /terms/i.test(link.getAttribute('href')));
+}
+
 /**
- * Splits one authored row into its parts. Only the last bold paragraph is the button label;
- * the sign-up row's last paragraph with a link is the terms line, and the member row's last
- * link-only paragraph is its button. Everything else stays as text, links included.
+ * Splits one authored row into its parts. In the sign-up row and the welcome steps the last bold
+ * paragraph is the button label; the sign-up row's terms line is its last paragraph with a link
+ * that talks about the terms; the member row's last link-only paragraph is its button. Everything
+ * else stays as text, links and bold lines included.
  * @param {Element} row
  * @param {'signup'|'member'|'slide'} kind
  */
@@ -49,8 +59,10 @@ function readRow(row, kind) {
   if (!textCell) return parts;
   const children = [...textCell.children];
   const ps = children.filter((child) => child.tagName === 'P');
-  const label = [...ps].reverse().find(isLabel);
-  const terms = kind === 'signup' ? [...ps].reverse().find((p) => p !== label && p.querySelector('a')) : null;
+  // the member row has no button label: a bold line there is copy
+  const label = kind === 'member' ? null : [...ps].reverse().find(isLabel);
+  const terms = kind === 'signup'
+    ? [...ps].reverse().find((p) => p !== label && isTermsParagraph(p)) : null;
   const button = kind === 'member' ? [...ps].reverse().find(isLinkOnly) : null;
   children.forEach((child) => {
     if (/^H[1-6]$/.test(child.tagName)) parts.headings.push(child);
@@ -246,13 +258,18 @@ export default function decorate(block) {
   };
   showView(false);
 
+  // where a new member goes next: the gated page they came from, else the member view's link
+  const next = () => back || (member && member.link ? member.link.href : null);
   let welcome = null;
   if (slideParts.length) {
     welcome = buildDialog(slideParts, () => {
-      if (member && member.link) window.location.href = member.link.href;
+      const target = next();
+      if (target) window.location.href = target;
     });
     block.append(welcome.dialog);
   }
+  // once a sign-up succeeds, the membership read at load (possibly still on its way) is stale
+  let signedUp = false;
 
   if (signup) {
     signup.button.addEventListener('click', async () => {
@@ -267,9 +284,13 @@ export default function decorate(block) {
       }
       signup.button.removeAttribute('aria-busy');
       if (result.success) {
+        signedUp = true;
         showView(true);
         if (welcome) welcome.open();
-        else {
+        else if (back && !(member && member.link)) {
+          // nothing to click on the way back: go straight to the page the visitor asked for
+          window.location.assign(back);
+        } else {
           // the sign-up view is gone: keep keyboard focus on the page, at the member view
           const target = member && (member.link || member.view.querySelector('.rewards-enroll-title'));
           if (target) {
@@ -287,7 +308,7 @@ export default function decorate(block) {
 
   // not awaited: the page carries on loading, and the view switches once membership is known
   membership()
-    .then(({ member: isMember }) => showView(isMember))
+    .then(({ member: isMember }) => { if (!signedUp) showView(isMember); })
     .catch(() => {
       // membership unknown: keep the sign-up view
     });
