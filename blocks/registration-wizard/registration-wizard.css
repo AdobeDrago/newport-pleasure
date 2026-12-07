@@ -23,6 +23,10 @@
   margin: 29px 0 0;
 }
 
+.registration-wizard .registration-wizard-field {
+  position: relative;
+}
+
 .registration-wizard .registration-wizard-field + .registration-wizard-field {
   margin-top: var(--newport-component-form-field-gap);
 }
@@ -46,6 +50,37 @@
 .registration-wizard .registration-wizard-field input::placeholder {
   color: var(--newport-component-form-input-color);
   opacity: 1;
+}
+
+/* floating label: rests inside the field, rises onto the top border on focus or when filled */
+.registration-wizard .registration-wizard-label {
+  position: absolute;
+  top: calc(var(--newport-component-form-input-height) / 2);
+  left: var(--newport-component-form-label-offset-inline);
+  box-sizing: border-box;
+  padding: 0 var(--newport-component-form-label-padding-inline);
+  background: transparent;
+  color: var(--newport-component-form-input-color);
+  font-size: var(--newport-component-form-input-font-size);
+  line-height: var(--newport-component-form-label-line-height);
+  letter-spacing: var(--newport-component-form-input-letter-spacing);
+  transform: translateY(-50%);
+  pointer-events: none;
+}
+
+.registration-wizard .registration-wizard-field input:focus + .registration-wizard-label,
+.registration-wizard .registration-wizard-field input:not(:placeholder-shown) + .registration-wizard-label,
+.registration-wizard .registration-wizard-field input:-webkit-autofill + .registration-wizard-label {
+  top: calc(var(--newport-component-form-label-rise) * -1);
+  background: var(--newport-component-form-label-background);
+  color: var(--newport-component-form-label-color);
+  font-size: var(--newport-component-form-label-font-size);
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .registration-wizard .registration-wizard-label {
+    transition: top var(--newport-component-form-label-transition-duration) var(--newport-component-form-easing), font-size var(--newport-component-form-label-transition-duration) var(--newport-component-form-easing), color var(--newport-component-form-label-transition-duration) var(--newport-component-form-easing), background-color var(--newport-component-form-label-transition-duration) var(--newport-component-form-easing);
+  }
 }
 
 .registration-wizard .registration-wizard-cta {
@@ -308,9 +343,10 @@
 /*
  * Sign-in page chrome: the photo and wordmark come from a hero-login block authored above this
  * one on the page. This block only drops the section wrapper's width limit and padding so the
- * black panel can sit centered on the photo.
+ * black panel can sit centered on the photo. The login-panel section is excluded: it sets its own
+ * column padding (styles.css) and this rule would otherwise zero it on mobile.
  */
-main > .section.hero-login-section > .registration-wizard-wrapper {
+main > .section.hero-login-section:not(.login-panel) > .registration-wizard-wrapper {
   max-width: none;
   padding: 0;
 }

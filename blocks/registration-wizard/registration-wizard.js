@@ -1,4 +1,4 @@
-import { buildForm } from '../../scripts/form-fields.js';
+import { addFloatingLabel, buildForm } from '../../scripts/form-fields.js';
 import renderWizard from './wizard.js';
 import { verifyEmail } from './api.js';
 
@@ -74,6 +74,15 @@ function wireRegister(form, target) {
     window.location.assign(url);
   };
 
+  // REGISTER is grey until the email looks valid, then turns orange (as on the live site)
+  const syncCta = () => {
+    const ready = !input || EMAIL_RE.test(input.value.trim());
+    cta.classList.toggle('primary', ready);
+    cta.classList.toggle('secondary', !ready);
+  };
+  syncCta();
+  if (input) input.addEventListener('input', syncCta);
+
   cta.addEventListener('click', register);
   form.addEventListener('submit', register);
 }
@@ -97,6 +106,9 @@ export default function decorate(block) {
   }
 
   cell.classList.add('registration-wizard-content');
+  form.querySelectorAll('.registration-wizard-field').forEach((field) => {
+    addFloatingLabel(field, 'registration-wizard');
+  });
   let next = form.nextElementSibling;
   if (next) {
     const legal = document.createElement('div');

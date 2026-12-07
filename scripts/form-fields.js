@@ -113,3 +113,21 @@ export function buildForm(cell, prefix, buttonStyle) {
   }
   return form;
 }
+
+/**
+ * Floating label for a text input: the authored label text moves from inside the field
+ * to the top border (CSS, driven by :focus and :placeholder-shown).
+ * @param {Element} field The `<prefix>-field` wrapper
+ * @param {string} prefix Class prefix (block name)
+ */
+export function addFloatingLabel(field, prefix) {
+  const input = field.querySelector('input');
+  const label = document.createElement('label');
+  label.className = `${prefix}-label`;
+  label.htmlFor = input.id;
+  label.textContent = input.placeholder;
+  // a single space keeps :placeholder-shown working while the label does the "placeholder" job
+  input.placeholder = ' ';
+  input.removeAttribute('aria-label');
+  input.after(label);
+}
