@@ -646,6 +646,13 @@ main > .section.lounge-comments {
   text-align: center;
 }
 
+/* Lounge articles show the comments on the page's felt background, not the black panel
+   the comments block draws elsewhere (the dropdown menus keep theirs) */
+main > .section.lounge-comments .comments,
+main > .section.lounge-comments .comments .comments-toggle {
+  background: transparent;
+}
+
 /* stylelint-disable-next-line no-descending-specificity -- different sections / exclusive inputs never match the same element */
 main > .section.lounge-comments > .default-content-wrapper {
   max-width: 925px;
