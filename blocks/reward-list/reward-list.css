@@ -66,6 +66,7 @@ main > .section > .reward-list-wrapper {
 .reward-list .reward-list-name {
   margin: 0;
   background: linear-gradient(90deg, #ca9a36 43.48%, #ffe592);
+  /* stylelint-disable-next-line property-no-vendor-prefix -- Safari still needs it for text */
   -webkit-background-clip: text;
   background-clip: text;
   color: transparent;

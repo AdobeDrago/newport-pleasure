@@ -144,9 +144,6 @@ main > .section > .activity-tiles-wrapper {
   .activity-tiles .activity-tiles-tile {
     width: 520px;
     max-width: 100%;
-  }
-
-  .activity-tiles .activity-tiles-tile {
     padding-top: 20px;
   }
 
