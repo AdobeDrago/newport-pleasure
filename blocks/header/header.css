@@ -20,7 +20,10 @@ header {
   top: calc(-1 * var(--announcement-height, 50px));
   z-index: 100;
   height: auto;
-  min-height: 75px;
+
+  /* the same space styles/styles.css holds before the block loads: the nav bar, plus the
+     announcement bar on pages with their own nav (--header-announcement-space) */
+  min-height: calc(75px + var(--header-announcement-space, 0px));
 }
 
 header.header-no-nav {

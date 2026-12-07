@@ -48,8 +48,16 @@ body.appear {
   display: block;
 }
 
+/* the header's space is held before the header block loads, so the page never jumps: the 75px
+   nav bar, plus the 50px announcement bar on pages with their own nav (the secure pages).
+   header.js sets --announcement-height to 0 when the bar is closed or the nav has none. */
 header {
   height: var(--nav-height);
+  min-height: calc(75px + var(--header-announcement-space, 0px));
+}
+
+html:has(meta[name="nav"]) {
+  --header-announcement-space: var(--announcement-height, 50px);
 }
 
 header .header,
