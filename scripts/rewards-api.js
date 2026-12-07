@@ -188,7 +188,12 @@ export async function catalog() {
     data = await loadMock(previewParam('catalog') === 'error' ? 'rewards-catalog-error.json' : 'rewards-catalog.json');
   }
   const result = data?.lookupResult;
-  if (!result?.success) throw new Error(result?.errorMessage || DEFAULT_ERROR);
+  if (!result?.success) {
+    // the service's own message is fit to show (as on the live site); anything else is not
+    const error = new Error(result?.errorMessage || DEFAULT_ERROR);
+    error.userMessage = result?.errorMessage || DEFAULT_ERROR;
+    throw error;
+  }
   return (result.data || [])
     .filter((item) => String(item?.content?.item_variant ?? '').trim())
     .map((item) => ({

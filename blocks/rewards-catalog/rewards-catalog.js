@@ -68,16 +68,20 @@ function background(picture, { lazy = true } = {}) {
 }
 
 /**
- * Reads the authored rows: picture-only rows hold the band images, text rows the heading and the
- * Featured Item label (a single text row is the label).
+ * Reads the authored rows: rows with pictures hold the band images (any caption beside them is
+ * left out), text rows the heading and the Featured Item label (a single text row is the label).
  */
 function readContent(block) {
   const pictures = [];
   const texts = [];
   [...block.children].forEach((row) => {
+    const rowPictures = row.querySelectorAll('picture');
+    if (rowPictures.length) {
+      pictures.push(...rowPictures);
+      return;
+    }
     const text = row.textContent.trim();
     if (text) texts.push(text);
-    else pictures.push(...row.querySelectorAll('picture'));
   });
   return {
     heading: texts.length > 1 ? texts[0] : '',
@@ -144,14 +148,14 @@ export default function decorate(block) {
   const content = readContent(block);
   const parts = [];
 
-  if (content.heading) {
-    const header = el('div', 'rewards-catalog-header');
-    const balance = el('p', 'rewards-catalog-balance');
-    // filled in once the balance is known
-    balance.append(el('span', 'rewards-catalog-points'), el('span', 'rewards-catalog-points-label', ` ${POINTS_LABEL}`));
-    header.append(el('h2', 'rewards-catalog-heading', content.heading), balance);
-    parts.push(header);
-  }
+  // the member's balance always shows, as on the live site, even when the heading is left out
+  const header = el('div', 'rewards-catalog-header');
+  if (content.heading) header.append(el('h2', 'rewards-catalog-heading', content.heading));
+  const balance = el('p', 'rewards-catalog-balance');
+  // filled in once the balance is known
+  balance.append(el('span', 'rewards-catalog-points'), el('span', 'rewards-catalog-points-label', ` ${POINTS_LABEL}`));
+  header.append(balance);
+  parts.push(header);
 
   const featured = el('div', 'rewards-catalog-featured');
   const featuredBackground = background(content.featuredBackground, { lazy: false });
@@ -167,5 +171,6 @@ export default function decorate(block) {
   block.replaceChildren(...parts);
 
   // not awaited: the rest of the page carries on loading while the rewards are fetched
-  loadRewards(block).catch((e) => showError(block, e.message || DEFAULT_ERROR));
+  // a network or HTTP failure says nothing a member should read: only the service's message shows
+  loadRewards(block).catch((e) => showError(block, e.userMessage || DEFAULT_ERROR));
 }

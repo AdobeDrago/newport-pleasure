@@ -18,6 +18,8 @@
 .rewards-catalog .rewards-catalog-feature-name,
 .rewards-catalog .rewards-catalog-name {
   background: linear-gradient(90deg, var(--newport-component-rewards-catalog-gold-start) 43.48%, var(--newport-component-rewards-catalog-gold-end));
+  /* stylelint-disable-next-line property-no-vendor-prefix -- Safari still needs it for text */
+  -webkit-background-clip: text;
   background-clip: text;
   -webkit-text-fill-color: transparent;
 }
