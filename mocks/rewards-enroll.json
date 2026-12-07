@@ -1,0 +1,9 @@
+{
+  "loyaltyResult": {
+    "success": true,
+    "points": 0,
+    "external_customer_id": "MOCK-0001",
+    "errorCode": "",
+    "errorMessage": ""
+  }
+}

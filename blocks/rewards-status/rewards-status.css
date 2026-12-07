@@ -58,6 +58,80 @@
   display: none;
 }
 
+/* tier row (Current Tier, then the days left), measured from the live rewardstatus tier row.
+   Newport has one tier, so the live site always hides it; the `tier` option shows it. */
+.rewards-status .rewards-status-tier {
+  display: none;
+}
+
+.rewards-status.tier .rewards-status-tier:not([hidden]) {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin: 20px 0 10px;
+  font-family: var(--newport-component-rewards-status-tier-font-family);
+  font-weight: 400;
+}
+
+.rewards-status .rewards-status-tier-current {
+  display: flex;
+  flex-direction: column;
+  font-size: 15px;
+  line-height: 15px;
+}
+
+.rewards-status .rewards-status-tier-label {
+  line-height: 150%;
+}
+
+/* gold text, as the live tier name and time */
+.rewards-status .rewards-status-tier-name,
+.rewards-status .rewards-status-tier-time {
+  background: linear-gradient(90deg, var(--newport-component-rewards-status-tier-accent-start) 43.48%, var(--newport-component-rewards-status-tier-accent-end));
+  /* stylelint-disable-next-line property-no-vendor-prefix -- Safari still needs it for text */
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+}
+
+.rewards-status .rewards-status-tier-name {
+  line-height: 100%;
+  text-transform: uppercase;
+}
+
+.rewards-status .rewards-status-tier-expiry {
+  display: flex;
+  align-items: center;
+}
+
+.rewards-status .rewards-status-tier-expiry[hidden] {
+  display: none;
+}
+
+.rewards-status .rewards-status-tier-icon {
+  width: 25px;
+  height: 25px;
+  background: url('./clock.svg') center no-repeat;
+}
+
+.rewards-status .rewards-status-tier-time {
+  display: flex;
+  flex-direction: column;
+  margin-left: 3px;
+  font-size: 8px;
+  line-height: normal;
+}
+
+.rewards-status .rewards-status-tier-text {
+  font-style: italic;
+}
+
+.rewards-status .rewards-status-tier-days {
+  align-self: flex-end;
+  font-size: 12px;
+  font-weight: 700;
+}
+
 .rewards-status .rewards-status-title {
   align-self: center;
   margin: 0 0 21px;

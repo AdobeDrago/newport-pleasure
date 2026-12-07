@@ -1,0 +1,569 @@
+/*
+ * Rewards Enroll, measured from www.newport-pleasure.com/secure/rewards-enroll.html
+ * at 375, 768, 1024, 1280 and 1440px. Mobile first, on the site breakpoints
+ * (sm 576, md 768, lg 992, xl 1200):
+ *   base     logo, terms and button stacked and centred on the mobile green texture
+ *   md 768   left aligned on the desktop texture; logo 475px wide; content 70px from the
+ *            edges, growing to 128px by 1440px, at most 1184px wide and kept on the left beyond
+ *   lg 992   title and intro on the left, logo on the right, band at least 480px tall
+ *            (the source switches at 1024px)
+ *   xl 1200  larger title, tighter spacing (the source switches at 1100px)
+ * The welcome popup is a 325px (680px from 768px) green panel; on small screens it scrolls
+ * inside a 320px window.
+ */
+
+/* full-bleed band, directly under the header, as on the source (same reset as leaderboard) */
+main > .section.rewards-enroll-container {
+  margin: 0;
+}
+
+main > .section.rewards-enroll-container > div {
+  max-width: none;
+  padding: 0;
+}
+
+.rewards-enroll {
+  position: relative;
+  overflow: hidden;
+  color: var(--newport-component-rewards-enroll-color);
+  font-family: var(--newport-component-rewards-enroll-text-font-family);
+}
+
+/* authored band background, covering the band behind the content */
+.rewards-enroll .rewards-enroll-background {
+  position: absolute;
+  inset: 0;
+  overflow: hidden;
+}
+
+.rewards-enroll .rewards-enroll-background img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: center top;
+}
+
+.rewards-enroll .rewards-enroll-view[hidden] {
+  display: none;
+}
+
+.rewards-enroll .rewards-enroll-content {
+  position: relative;
+  box-sizing: border-box;
+  margin: 0 26px 0 31px;
+  padding: 30px 0;
+  text-align: center;
+}
+
+/* logo */
+.rewards-enroll .rewards-enroll-logo img {
+  display: block;
+  width: 283px;
+  max-width: 100%;
+  height: auto;
+  margin: 0 auto;
+}
+
+/* title and intro only show from lg (992px); the source shows them from 1024px */
+.rewards-enroll .rewards-enroll-title,
+.rewards-enroll .rewards-enroll-text {
+  display: none;
+}
+
+.rewards-enroll .rewards-enroll-text p {
+  margin: 0;
+}
+
+.rewards-enroll .rewards-enroll-text a:any-link {
+  color: inherit;
+}
+
+/* terms checkbox */
+.rewards-enroll .rewards-enroll-terms {
+  position: relative;
+  display: flex;
+  justify-content: center;
+  margin-left: 3px;
+}
+
+.rewards-enroll .rewards-enroll-checkbox {
+  position: absolute;
+  top: 50%;
+  left: 0;
+  z-index: 1;
+  width: 22px;
+  height: 22px;
+  margin: 0;
+  opacity: 0;
+  cursor: pointer;
+  transform: translateY(-50%);
+}
+
+.rewards-enroll .rewards-enroll-terms-label {
+  display: block;
+  padding-left: 32px;
+  background: url('./checkbox.svg') left center / 22px 22px no-repeat;
+  font-size: 14px;
+  font-weight: 325;
+  line-height: 18px;
+  text-align: left;
+  cursor: pointer;
+}
+
+.rewards-enroll .rewards-enroll-checkbox:checked + .rewards-enroll-terms-label {
+  background-image: url('./checkbox-checked.svg');
+}
+
+.rewards-enroll .rewards-enroll-checkbox:focus-visible + .rewards-enroll-terms-label {
+  outline: 2px solid currentcolor;
+  outline-offset: 2px;
+}
+
+.rewards-enroll .rewards-enroll-terms-label a:any-link {
+  color: inherit;
+  font-family: var(--newport-component-rewards-enroll-link-font-family);
+  font-size: 14px;
+  font-weight: 400;
+  line-height: 18px;
+  text-decoration: underline 2px;
+  text-underline-offset: 2px;
+}
+
+/* gold button (sign up, keep earning, welcome steps) */
+.rewards-enroll .rewards-enroll-actions {
+  margin-top: 30px;
+}
+
+.rewards-enroll .rewards-enroll-button {
+  display: inline-flex;
+  align-items: center;
+  justify-content: space-around;
+  box-sizing: border-box;
+  max-width: 325px;
+  min-height: 48px;
+  margin: 0;
+  padding: 6px var(--newport-component-rewards-enroll-button-padding-inline);
+  border: 5px solid transparent;
+  border-radius: var(--newport-component-rewards-enroll-button-border-radius);
+  background: linear-gradient(90deg, var(--newport-component-rewards-enroll-button-background-start) 43.48%, var(--newport-component-rewards-enroll-button-background-end)) border-box;
+  color: var(--newport-component-rewards-enroll-button-color);
+  font-family: var(--newport-component-rewards-enroll-button-font-family);
+  font-size: var(--newport-component-rewards-enroll-button-font-size);
+  font-weight: var(--newport-component-rewards-enroll-button-font-weight);
+  line-height: normal;
+  letter-spacing: 0.32px;
+  text-align: center;
+  text-decoration: none;
+  text-transform: uppercase;
+  white-space: normal;
+  cursor: pointer;
+  transition: background-color 0.2s, border-color 0.2s;
+}
+
+.rewards-enroll .rewards-enroll-signup .rewards-enroll-button {
+  min-width: 250px;
+}
+
+.rewards-enroll .rewards-enroll-button:any-link {
+  color: var(--newport-component-rewards-enroll-button-color);
+}
+
+.rewards-enroll .rewards-enroll-button:hover,
+.rewards-enroll .rewards-enroll-button:focus-visible {
+  background:
+    linear-gradient(90deg, var(--newport-component-rewards-enroll-button-background-hover-start) 43%, var(--newport-component-rewards-enroll-button-background-hover-end)) padding-box,
+    linear-gradient(90deg, var(--newport-component-rewards-enroll-button-border-hover-start) 43%, var(--newport-component-rewards-enroll-button-border-hover-end)) border-box;
+  color: var(--newport-component-rewards-enroll-button-color);
+}
+
+.rewards-enroll .rewards-enroll-button:disabled {
+  background: linear-gradient(54deg, var(--newport-component-rewards-enroll-button-background-start) 40.79%, var(--newport-component-rewards-enroll-button-background-end) 62.31%);
+  color: var(--newport-component-rewards-enroll-button-color-disabled);
+  opacity: 0.4;
+  cursor: default;
+}
+
+/* error under the button */
+.rewards-enroll .rewards-enroll-error {
+  display: flex;
+  align-items: center;
+  margin: 27px 0 25px;
+  text-align: left;
+}
+
+.rewards-enroll .rewards-enroll-error[hidden] {
+  display: none;
+}
+
+.rewards-enroll .rewards-enroll-error p {
+  display: inline-flex;
+  align-items: center;
+  margin: 0;
+  font-size: 12px;
+  font-weight: 300;
+  line-height: 14px;
+}
+
+.rewards-enroll .rewards-enroll-error p::before {
+  content: '';
+  flex: 0 0 20px;
+  height: 20px;
+  margin-right: 10px;
+  background-color: var(--newport-component-rewards-enroll-error-icon-color);
+  mask: url('./error.svg') center / contain no-repeat;
+}
+
+/* member view: the button follows the logo on small screens */
+.rewards-enroll .rewards-enroll-member .rewards-enroll-actions {
+  margin: 0 0 28px;
+}
+
+@media (width >= 768px) {
+  /* 70px from the edges, growing to 128px by 1440px; content at most 1184px wide and kept on
+     the left on wider screens, as on the source (which steps from 70px to 128px at 1400px) */
+  .rewards-enroll .rewards-enroll-content {
+    max-width: 1184px;
+    margin: 0 clamp(70px, calc((100% - 1184px) / 2), 128px);
+    text-align: left;
+  }
+
+  .rewards-enroll .rewards-enroll-logo img {
+    width: 475px;
+  }
+
+  .rewards-enroll .rewards-enroll-terms {
+    align-items: center;
+    justify-content: flex-start;
+    min-height: 20px;
+    margin-left: 2px;
+  }
+
+  .rewards-enroll .rewards-enroll-checkbox {
+    width: 20px;
+    height: 20px;
+  }
+
+  .rewards-enroll .rewards-enroll-terms-label {
+    min-height: 20px;
+    padding-left: 38px;
+    background-size: 20px 20px;
+  }
+
+  .rewards-enroll .rewards-enroll-error {
+    margin-top: 13px;
+  }
+}
+
+@media (width >= 992px) {
+  .rewards-enroll {
+    min-height: 480px;
+  }
+
+  .rewards-enroll .rewards-enroll-background img {
+    object-position: 50% center;
+  }
+
+  .rewards-enroll .rewards-enroll-content {
+    padding: 75px 0;
+  }
+
+  /* beside the 409px text column: 475px from 1024px, a little smaller just above 992px */
+  .rewards-enroll .rewards-enroll-logo {
+    position: absolute;
+    top: 75px;
+    right: 0;
+    width: min(475px, calc(100% - 409px));
+  }
+
+  .rewards-enroll .rewards-enroll-logo img {
+    width: 100%;
+  }
+
+  .rewards-enroll .rewards-enroll-title {
+    display: block;
+    max-width: 409px;
+    margin: 0 0 24px;
+    font-family: var(--newport-component-rewards-enroll-title-font-family);
+    font-size: 40px;
+    font-weight: var(--newport-component-rewards-enroll-title-font-weight);
+    line-height: 36px;
+    letter-spacing: var(--newport-component-rewards-enroll-title-letter-spacing);
+    text-transform: uppercase;
+  }
+
+  /* the source keeps a blank line between paragraphs ("... fresh content." / "Rewards are
+     waiting."); a gap also holds in the editor, where each paragraph is wrapped */
+  .rewards-enroll .rewards-enroll-text {
+    display: flex;
+    flex-direction: column;
+    gap: 1.2em;
+    max-width: 409px;
+    margin: 0 0 18px;
+    font-size: var(--newport-component-rewards-enroll-text-font-size);
+    font-weight: 325;
+    line-height: 19px;
+    letter-spacing: -0.352px;
+  }
+
+  .rewards-enroll .rewards-enroll-member .rewards-enroll-text {
+    line-height: 19.2px;
+  }
+
+  .rewards-enroll .rewards-enroll-terms {
+    max-width: 409px;
+  }
+
+  .rewards-enroll .rewards-enroll-error {
+    max-width: 395px;
+  }
+
+  .rewards-enroll .rewards-enroll-member .rewards-enroll-actions {
+    margin: 0;
+  }
+}
+
+@media (width >= 1200px) {
+  .rewards-enroll .rewards-enroll-title {
+    margin-bottom: 21px;
+    font-size: 52px;
+    font-weight: var(--newport-component-rewards-enroll-title-font-weight-large);
+    line-height: 44px;
+  }
+
+  .rewards-enroll .rewards-enroll-member .rewards-enroll-title {
+    max-width: 362px;
+  }
+
+  .rewards-enroll .rewards-enroll-text {
+    margin-bottom: 21px;
+  }
+
+  .rewards-enroll .rewards-enroll-terms-label,
+  .rewards-enroll .rewards-enroll-terms-label a:any-link {
+    font-size: var(--newport-component-rewards-enroll-text-font-size);
+    line-height: 19px;
+  }
+
+  .rewards-enroll .rewards-enroll-terms-label {
+    letter-spacing: -0.264px;
+  }
+
+  .rewards-enroll .rewards-enroll-actions {
+    margin-top: 21px;
+  }
+
+  .rewards-enroll .rewards-enroll-error p {
+    font-size: var(--newport-component-rewards-enroll-text-font-size);
+    line-height: 17px;
+  }
+}
+
+/* welcome popup */
+.rewards-enroll .rewards-enroll-dialog {
+  box-sizing: border-box;
+  width: 100%;
+  max-width: none;
+  height: 100%;
+  max-height: none;
+  margin: 0;
+  padding: 0;
+  border: 0;
+  background: var(--newport-component-rewards-enroll-dialog-scrim);
+  color: var(--newport-component-rewards-enroll-color);
+  font-family: var(--newport-component-rewards-enroll-text-font-family);
+}
+
+.rewards-enroll .rewards-enroll-dialog[open] {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+/* the dialog fills the viewport, so it carries the scrim itself (custom properties only reach
+   ::backdrop in recent browsers) */
+.rewards-enroll .rewards-enroll-dialog::backdrop {
+  background-color: transparent;
+}
+
+.rewards-enroll .rewards-enroll-modal {
+  position: relative;
+  top: 3%;
+  width: 100%;
+  max-width: 325px;
+  max-height: 320px;
+  margin: auto;
+  overflow-y: auto;
+}
+
+.rewards-enroll .rewards-enroll-close {
+  position: absolute;
+  top: 8px;
+  right: 7px;
+  z-index: 1;
+  width: 15px;
+  height: 15px;
+  padding: 0;
+  border: 0;
+  background-color: var(--newport-component-rewards-enroll-color);
+  cursor: pointer;
+  mask: url('/icons/close.svg') center / 100% 100% no-repeat;
+}
+
+.rewards-enroll .rewards-enroll-overview {
+  padding: 23px 24px 24px;
+  overflow-y: auto;
+  border-radius: 10px 10px 0 0;
+  background: linear-gradient(var(--newport-component-rewards-enroll-dialog-panel-start), var(--newport-component-rewards-enroll-dialog-panel-end));
+  scrollbar-width: thin;
+  text-align: center;
+}
+
+.rewards-enroll .rewards-enroll-slide[hidden] {
+  display: none;
+}
+
+.rewards-enroll .rewards-enroll-slide-heading {
+  margin: 9px 0 23px;
+  padding: 5px 25px 6px;
+  font-family: var(--newport-component-rewards-enroll-dialog-heading-font-family);
+  font-size: 36px;
+  font-style: italic;
+  font-weight: var(--newport-component-rewards-enroll-title-font-weight-large);
+  line-height: 30px;
+  text-transform: uppercase;
+}
+
+.rewards-enroll .rewards-enroll-slide-picture img {
+  display: block;
+  width: 100%;
+  height: auto;
+  margin: 0 0 24px;
+  border-radius: 10px;
+}
+
+.rewards-enroll .rewards-enroll-slide-title {
+  margin: 0 0 23px;
+  padding: 0;
+  font-family: var(--newport-component-rewards-enroll-button-font-family);
+  font-size: 20px;
+  font-weight: var(--newport-component-rewards-enroll-title-font-weight);
+  line-height: 22px;
+  letter-spacing: 0.48px;
+  text-transform: uppercase;
+}
+
+.rewards-enroll .rewards-enroll-slide-text {
+  margin: 0 0 23px;
+}
+
+.rewards-enroll .rewards-enroll-slide-text p {
+  margin: 0;
+  font-size: 13px;
+  font-weight: 300;
+  line-height: 18px;
+  letter-spacing: 0;
+}
+
+.rewards-enroll .rewards-enroll-slide-text a:any-link {
+  color: inherit;
+}
+
+.rewards-enroll .rewards-enroll-slide-button {
+  min-width: 240px;
+  margin: 0 0 23px;
+  padding: 5px var(--newport-component-rewards-enroll-button-padding-inline);
+  letter-spacing: var(--newport-component-rewards-enroll-step-button-letter-spacing);
+}
+
+.rewards-enroll .rewards-enroll-dots {
+  display: flex;
+  align-items: flex-start;
+  justify-content: center;
+  box-sizing: border-box;
+  height: 32px;
+  padding-top: 9px;
+}
+
+.rewards-enroll .rewards-enroll-dot {
+  width: 15px;
+  height: 15px;
+  margin: 0 12.75px;
+  border-radius: 50%;
+  background: var(--newport-component-rewards-enroll-dot-color);
+}
+
+.rewards-enroll .rewards-enroll-dot.active {
+  background: linear-gradient(90deg, var(--newport-component-rewards-enroll-button-background-start) 43.48%, var(--newport-component-rewards-enroll-button-background-end));
+}
+
+/* the footer copy: under the panel on small screens, pinned to the window from 768px */
+.rewards-enroll .rewards-enroll-footer .footer {
+  overflow: hidden;
+  border-radius: 0 0 10px 10px;
+}
+
+@media (width >= 768px) {
+  .rewards-enroll .rewards-enroll-dialog[open] {
+    align-items: flex-start;
+  }
+
+  .rewards-enroll .rewards-enroll-modal {
+    top: auto;
+    max-width: 680px;
+    max-height: none;
+    overflow: visible;
+  }
+
+  .rewards-enroll .rewards-enroll-close {
+    top: 10px;
+    right: 10px;
+    width: 25px;
+    height: 25px;
+  }
+
+  .rewards-enroll .rewards-enroll-overview {
+    padding: 38px 0 24px;
+    border-radius: 10px;
+  }
+
+  .rewards-enroll .rewards-enroll-slide {
+    max-width: 375px;
+    margin: 0 auto;
+  }
+
+  .rewards-enroll .rewards-enroll-slide-heading {
+    margin: 0 0 24px;
+    font-size: 42px;
+    line-height: 35px;
+  }
+
+  .rewards-enroll .rewards-enroll-slide-title {
+    margin-bottom: 24px;
+    padding: 5px 25px;
+    font-size: 22px;
+    letter-spacing: var(--newport-component-rewards-enroll-title-letter-spacing);
+  }
+
+  .rewards-enroll .rewards-enroll-slide-text {
+    margin-bottom: 24px;
+    padding: 5px 25px;
+  }
+
+  .rewards-enroll .rewards-enroll-slide-text p {
+    font-size: var(--newport-component-rewards-enroll-text-font-size);
+  }
+
+  .rewards-enroll .rewards-enroll-slide-button {
+    margin-bottom: 24px;
+  }
+
+  .rewards-enroll .rewards-enroll-dots {
+    height: 36px;
+    padding-top: 13px;
+  }
+
+  .rewards-enroll .rewards-enroll-footer .footer {
+    border-radius: 0;
+  }
+}
