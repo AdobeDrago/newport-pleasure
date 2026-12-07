@@ -257,6 +257,22 @@ main > .section:first-of-type {
   }
 }
 
+/* standalone image block: full-bleed banner, not boxed in the content column */
+main > .section.image-container {
+  margin-bottom: 0;
+}
+
+main > .section.image-container > .image-wrapper {
+  max-width: none;
+  padding: 0;
+}
+
+main > .section.image-container .image img {
+  display: block;
+  width: 100%;
+  height: auto;
+}
+
 /* section metadata */
 main .section.light,
 main .section.highlight {
