@@ -39,6 +39,7 @@
 }
 
 .login .login-field {
+  position: relative;
   margin-top: var(--newport-component-form-field-gap);
 }
 
@@ -73,9 +74,58 @@
   letter-spacing: var(--newport-component-form-input-letter-spacing);
 }
 
-.login .login-field input::placeholder {
+/* floating label: rests inside the field, rises onto the top border on focus or when filled */
+.login .login-label {
+  position: absolute;
+  top: calc(var(--newport-component-form-input-height) / 2);
+  left: var(--newport-component-form-label-offset-inline);
+  box-sizing: border-box;
+  padding: 0 var(--newport-component-form-label-padding-inline);
+  background: transparent;
   color: var(--newport-component-form-input-color);
-  opacity: 1;
+  font-size: var(--newport-component-form-input-font-size);
+  line-height: var(--newport-component-form-label-line-height);
+  letter-spacing: var(--newport-component-form-input-letter-spacing);
+  transform: translateY(-50%);
+  pointer-events: none;
+}
+
+.login .login-field input:focus + .login-label,
+.login .login-field input:not(:placeholder-shown) + .login-label,
+.login .login-field input:-webkit-autofill + .login-label {
+  top: calc(var(--newport-component-form-label-rise) * -1);
+  background: var(--newport-component-form-label-background);
+  color: var(--newport-component-form-label-color);
+  font-size: var(--newport-component-form-label-font-size);
+}
+
+/* invalid email: red hairline border, message under the field, fill fades back in */
+.login .login-field-invalid input:not([type="checkbox"]) {
+  border: var(--newport-component-form-input-border-width-invalid) solid var(--newport-component-form-input-border-color-invalid);
+}
+
+.login .login-error {
+  margin: 0;
+  color: var(--newport-component-form-error-color);
+  font-size: var(--newport-component-form-error-font-size);
+  font-weight: var(--newport-component-form-error-font-weight);
+  line-height: var(--newport-component-form-error-line-height);
+}
+
+@keyframes login-field-flash {
+  from {
+    background-color: transparent;
+  }
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .login .login-label {
+    transition: top var(--newport-component-form-label-transition-duration) var(--newport-component-form-easing), font-size var(--newport-component-form-label-transition-duration) var(--newport-component-form-easing), color var(--newport-component-form-label-transition-duration) var(--newport-component-form-easing), background-color var(--newport-component-form-label-transition-duration) var(--newport-component-form-easing);
+  }
+
+  .login .login-field-flash input:not([type="checkbox"]) {
+    animation: login-field-flash var(--newport-component-form-input-flash-duration) var(--newport-component-form-easing);
+  }
 }
 
 .login .login-field-checkbox input[type="checkbox"] {
@@ -92,7 +142,10 @@
 
 .login .login-field-checkbox input[type="checkbox"]:checked {
   background: var(--newport-component-form-checkbox-checked-background);
-  box-shadow: var(--newport-component-form-checkbox-check-shadow);
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 20 20'%3E%3Cpath d='M4.5 10.5l3.5 3.5 7.5-8' fill='none' stroke='white' stroke-width='2.6' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E");
+  background-position: center;
+  background-size: 100% 100%;
+  background-repeat: no-repeat;
 }
 
 .login .login-field-checkbox label {
@@ -104,6 +157,13 @@
 
 .login .login-cta {
   margin: var(--newport-component-sign-in-cta-gap) 0 0;
+}
+
+.login .login-cta a.button.primary[aria-disabled="true"] {
+  border-color: var(--newport-component-button-secondary-background);
+  background-color: var(--newport-component-button-secondary-background);
+  color: var(--newport-component-button-secondary-foreground);
+  opacity: 1;
 }
 
 @media (width >= 900px) {

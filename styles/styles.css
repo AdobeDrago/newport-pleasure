@@ -338,9 +338,15 @@ main > .section.login-panel > .registration-wizard-wrapper {
   padding: 0 var(--newport-component-section-panel-padding-inline) var(--newport-component-section-block-spacing);
 }
 
-@media (width >= 900px) {
+/*
+ * Two columns from 768px, as on the live site (checked at 375, 768 and ~2160px wide).
+ * Panel width is a linear fit through the live widths (661px at 768, 1122px at 1280), capped at
+ * about 1448px; each column's content is at most 391px wide
+ * and sits next to the divider, so a wider panel adds empty space instead of stretching the fields.
+ */
+@media (width >= 768px) {
   main > .section.login-panel {
-    grid-template-columns: repeat(2, minmax(0, min(561px, calc((100% - 158px) / 2))));
+    grid-template-columns: repeat(2, minmax(0, min(calc(44.9% - 14px), 724px)));
   }
 
   main > .section.login-panel > .default-content-wrapper {
@@ -348,18 +354,22 @@ main > .section.login-panel > .registration-wizard-wrapper {
   }
 
   main > .section.login-panel > .login-wrapper {
-    padding: 0 0 0 70px;
+    padding: 0 0 0 51px;
   }
 
   main > .section.login-panel > .login-wrapper .login {
-    padding-inline: var(--newport-component-section-panel-column-padding-inline);
+    max-width: 441px;
+    margin-left: auto;
+    padding-inline: 0 var(--newport-component-section-panel-column-padding-inline);
   }
 
   main > .section.login-panel > .registration-wizard-wrapper {
-    padding: 0 69px var(--newport-component-section-block-spacing) 0;
+    padding: 0 0 var(--newport-component-section-block-spacing);
   }
 
   main > .section.login-panel > .registration-wizard-wrapper .registration-wizard {
+    box-sizing: border-box;
+    max-width: 492px;
     padding-inline: var(--newport-component-section-panel-column-padding-inline);
     border-left: var(--newport-component-section-divider-width) solid var(--newport-component-section-divider-color);
   }
@@ -423,6 +433,7 @@ main > .section.rewards-notice > .default-content-wrapper {
   padding: 0;
 }
 
+/* stylelint-disable-next-line no-descending-specificity -- different sections / exclusive inputs never match the same element */
 main > .section.rewards-notice p {
   margin: 0;
   font-size: 15px;
@@ -555,6 +566,7 @@ main > .section.lounge-article > div {
   padding: 0;
 }
 
+/* stylelint-disable-next-line no-descending-specificity -- different sections / exclusive inputs never match the same element */
 main > .section.lounge-article > .default-content-wrapper p {
   margin: 0;
   font-size: 19.2px;
@@ -568,6 +580,7 @@ main > .section.lounge-comments {
   text-align: center;
 }
 
+/* stylelint-disable-next-line no-descending-specificity -- different sections / exclusive inputs never match the same element */
 main > .section.lounge-comments > .default-content-wrapper {
   max-width: 925px;
   padding: 0 15px;
@@ -581,6 +594,7 @@ main > .section.lounge-comments h1 {
   letter-spacing: 0.48px;
 }
 
+/* stylelint-disable-next-line no-descending-specificity -- different sections / exclusive inputs never match the same element */
 main > .section.lounge-comments p {
   margin: 12px 0 0;
   font-size: 15px;
