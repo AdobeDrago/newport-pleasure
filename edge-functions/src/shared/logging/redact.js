@@ -10,9 +10,18 @@ OF ANY KIND, either express or implied. See the License for the specific languag
 governing permissions and limitations under the License.
 */
 
-/// <reference types="@fastly/js-compute" />
+// Query parameters whose values are credentials or personal data and must not be logged.
+const SENSITIVE_PARAMS = ["j_username", "j_password", "regEmail", "regFirstName"];
 
-const notFound = () => new Response("Not Found!", { status: 404 });
-const error = () => new Response("Internal Server Error", { status: 500 });
+// Returns the URL with sensitive query parameter values replaced by "REDACTED".
+function redactUrl(rawUrl) {
+  const url = new URL(rawUrl);
+  for (const name of SENSITIVE_PARAMS) {
+    if (url.searchParams.has(name)) {
+      url.searchParams.set(name, "REDACTED");
+    }
+  }
+  return url.toString();
+}
 
-export { notFound, error };
+export { redactUrl };

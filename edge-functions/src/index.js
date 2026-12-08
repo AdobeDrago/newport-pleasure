@@ -12,29 +12,31 @@ governing permissions and limitations under the License.
 
 /// <reference types="@fastly/js-compute" />
 
-import * as response from './lib/response.js';
-import { log } from './lib/log.js';
-import { weatherHandler } from "./weather.js";
+import * as response from "./shared/response/response.js";
+import { log } from "./shared/logging/log.js";
+import { routes as loginRoutes } from "./modules/login/index.js";
+import { routes as registrationRoutes } from "./modules/registration/index.js";
+
+// Every path listed here also needs an originSelectors rule in config/cdn.yaml.
+const routes = [
+  ...loginRoutes,
+  ...registrationRoutes,
+];
+
+function findRoute(routeTable, method, pathname) {
+  return routeTable.find((route) => route.method === method && route.path === pathname);
+}
 
 addEventListener("fetch", (event) => event.respondWith(handleRequest(event)));
 
 async function handleRequest(event) {
   const req = event.request;
-  const url = new URL(req.url);
+  const route = findRoute(routes, req.method, new URL(req.url).pathname);
 
   let finalResponse;
 
   try {
-    // Route matching
-    if (url.pathname === "/" && req.method === "GET") {
-      finalResponse = new Response("Hello World from the edge!", { status: 200 });
-    } else if (url.pathname === "/hello-world" && req.method === "GET") {
-      finalResponse = new Response("Hello World from the edge!", { status: 200 });
-    } else if (url.pathname === "/weather" && req.method === "GET") {
-      finalResponse = await weatherHandler(req, event.client);
-    } else {
-      finalResponse = response.notFound();
-    }
+    finalResponse = route ? await route.handler(req, event.client) : response.notFound();
   } catch (err) {
     console.log(err);
     finalResponse = response.error();
