@@ -9,8 +9,10 @@ import { isLoggedIn } from './login-api.js';
 
 const SECURE_PATH = '/secure';
 const LOGIN_PAGE = '/';
-// no edge function answers on the preview and origin hosts, so a login is not possible there
-const UNGUARDED_HOSTS = /\.aem\.(page|live)$/;
+// A login is not possible on the preview and origin hosts (no edge function answers there), and
+// authors must be able to open secure pages in them: the Document Authoring editor shows a page
+// in an iframe on *.preview.da.live.
+const UNGUARDED_HOSTS = /\.(aem\.(page|live)|hlx\.(page|live)|da\.live)$/;
 
 /**
  * Whether the path is a secure page.
