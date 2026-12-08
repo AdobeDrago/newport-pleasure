@@ -1,5 +1,6 @@
 /*
- * Rewards API for the rewards blocks (rewards-enroll, rewards-catalog, rewards-redeem).
+ * Rewards API for the header, the rewards gate and the rewards blocks (rewards-status,
+ * rewards-enroll, rewards-catalog, rewards-redeem).
  *
  * Two modes, picked by the page metadata `rewards-api` (mock on local and *.aem.page previews,
  * live everywhere else, when the setting is missing):
@@ -15,7 +16,8 @@
  *   GET  profile/profile-info                                  -> { accountId, rewards: {
  *        enrolled } }
  *   GET  rewards/customer/profile?include=member_attributes   -> { lookupResult: { data: {
- *        balance, member_attributes } } } (members only)
+ *        balance, top_tier_name, top_tier_expiration_date, member_attributes } } }
+ *        (members only)
  *   POST rewards/customer/enroll                               -> { loyaltyResult: { success,
  *        points, external_customer_id, errorCode, errorMessage } }
  *   GET  rewards/data/reward/detail?catalogSuffixId=<id>       -> { lookupResult: { success,
@@ -37,6 +39,11 @@ const MOCK_MEMBER_KEY = 'rewards-mock-member';
 const MOCK_POINTS_KEY = 'rewards-mock-points';
 // fired on window after the balance changes (a redeem), so every balance on the page can refresh
 export const BALANCE_EVENT = 'rewards:balance';
+// fired on window when the visitor becomes a member (a sign-up). `detail` holds the new
+// { member, points } at once, so the header and the balance can switch before the profile reloads.
+export const MEMBERSHIP_EVENT = 'rewards:membership';
+// the sign-up page, where rewards pages send visitors who are not members yet
+export const ENROLL_PAGE = '/secure/rewards-enroll';
 export const DEFAULT_ERROR = 'Something went wrong. Please try again later.';
 
 // Mock data is only the default on local and preview hosts; a published page without the
@@ -78,11 +85,24 @@ function previewParam(name) {
   return new URLSearchParams(window.location.search).get(name);
 }
 
-// the balance, from the rewards profile (lookupResult.data.balance, as the live site reads it)
-function balanceOf(profile) {
+// the rewards profile's data (lookupResult.data, as the live site reads it)
+function profileData(profile) {
   const result = (profile?.data || profile)?.lookupResult;
   if (!result?.data) throw new Error(result?.errorMessage || DEFAULT_ERROR);
-  return toPoints(result.data.balance);
+  return result.data;
+}
+
+// the member's tier, as the live site reads it (top_tier_name, top_tier_expiration_date)
+function tierOf(data) {
+  const name = String(data.top_tier_name ?? '').trim();
+  const expires = data.top_tier_expiration_date ? new Date(data.top_tier_expiration_date) : null;
+  if (!name) return null;
+  return { name, expires: expires && !Number.isNaN(expires.getTime()) ? expires : null };
+}
+
+function memberOf(profile) {
+  const data = profileData(profile);
+  return { member: true, points: toPoints(data.balance), tier: tierOf(data) };
 }
 
 async function readMembership() {
@@ -90,19 +110,19 @@ async function readMembership() {
     // as on the live site: the account profile says whether the visitor is enrolled, and only
     // members have a rewards profile with a balance
     const info = await callLive('profile/profile-info');
-    if (!(info?.data || info)?.rewards?.enrolled) return { member: false, points: 0 };
-    const profile = await callLive('rewards/customer/profile?include=member_attributes');
-    return { member: true, points: balanceOf(profile) };
+    if (!(info?.data || info)?.rewards?.enrolled) return { member: false, points: 0, tier: null };
+    return memberOf(await callLive('rewards/customer/profile?include=member_attributes'));
   }
   const [info, profile] = await Promise.all([
     loadMock('rewards-profile-info.json'),
     loadMock('rewards-profile.json'),
   ]);
+  const mock = memberOf(profile);
   const forcedPoints = previewParam('points');
   // an empty ?points= keeps the mock file's balance (Number('') would be 0)
   let points = forcedPoints !== null && forcedPoints.trim() !== ''
     && Number.isFinite(Number(forcedPoints))
-    ? Number(forcedPoints) : balanceOf(profile);
+    ? Number(forcedPoints) : mock.points;
   try {
     // a mock redeem is remembered for the browser session, like a mock sign-up
     const spent = Number(sessionStorage.getItem(MOCK_POINTS_KEY)) || 0;
@@ -110,18 +130,23 @@ async function readMembership() {
   } catch (e) {
     // storage unavailable: the balance resets on reload
   }
-  const forced = previewParam('member');
-  if (forced === 'true' || forced === 'false') return { member: forced === 'true', points };
   let remembered = false;
   try {
     remembered = sessionStorage.getItem(MOCK_MEMBER_KEY) === 'true';
   } catch (e) {
     // storage unavailable: fall back to the mock file
   }
+  const result = (member) => ({
+    member, points: member ? points : 0, tier: member ? mock.tier : null,
+  });
+  // a mock sign-up wins over ?member=false, so the gate's way back never loops to the sign-up page
+  if (remembered) return result(true);
+  const forced = previewParam('member');
+  if (forced === 'true' || forced === 'false') return result(forced === 'true');
   // Non-members only reach the enroll page on the live site, so previews show the sign-up view
   // there (as the mock file says) and a member everywhere else.
   const onEnrollPage = /\/rewards-enroll(\.html|\/)?$/.test(window.location.pathname);
-  return { member: remembered || Boolean(info?.rewards?.enrolled) || !onEnrollPage, points };
+  return result(Boolean(info?.rewards?.enrolled) || !onEnrollPage);
 }
 
 // The header, the balance dropdown and the page's blocks all ask; they share one request,
@@ -133,8 +158,9 @@ function forgetMembership() {
 }
 
 /**
- * Whether the signed-in visitor is already a Rewards member, and their points balance.
- * @returns {Promise<{member: boolean, points: number}>}
+ * Whether the signed-in visitor is already a Rewards member, their points balance and tier.
+ * @returns {Promise<{member: boolean, points: number,
+ *   tier: {name: string, expires: Date|null}|null}>}
  */
 export function membership() {
   if (!membershipRequest) {
@@ -192,7 +218,6 @@ export async function enroll() {
   }
   const result = (data && data.loyaltyResult) || {};
   const success = Boolean(result.success);
-  if (success) forgetMembership();
   if (success && mode() === 'mock') {
     try {
       sessionStorage.setItem(MOCK_MEMBER_KEY, 'true');
@@ -200,12 +225,41 @@ export async function enroll() {
       // storage unavailable: the member view only lasts until reload
     }
   }
+  if (success) {
+    // the session's membership is read again on the next ask; until then the sign-up's points
+    // stand in for the balance, as on the live site (loyaltyResult.points)
+    forgetMembership();
+    const points = toPoints(result.points);
+    window.dispatchEvent(new CustomEvent(MEMBERSHIP_EVENT, { detail: { member: true, points } }));
+  }
   return {
     success,
     points: toPoints(result.points),
     memberId: result.external_customer_id || '',
     errorMessage: success ? '' : (result.errorMessage || DEFAULT_ERROR),
   };
+}
+
+/**
+ * A page of this site to come back to after signing up: a same-origin /secure/ path from the
+ * gate's `?return=`, never the sign-up page itself. Preview-only parameters (`member`) are
+ * dropped so the way back cannot send a new member to the sign-up page again.
+ * @param {string|null} value
+ * @returns {string|null} path, search and hash, or null when the address is not safe
+ */
+export function returnPath(value) {
+  if (!value) return null;
+  let url;
+  try {
+    url = new URL(value, window.location.origin);
+  } catch (e) {
+    return null;
+  }
+  const path = url.pathname.replace(/^\/content(?=\/)/, '');
+  if (url.origin !== window.location.origin || !/^\/secure(\/|$)/.test(path)
+    || path.replace(/\.html$/, '').replace(/\/$/, '') === ENROLL_PAGE) return null;
+  url.searchParams.delete('member');
+  return `${url.pathname}${url.search}${url.hash}`;
 }
 
 /** Whether the blocks use the mock data (local and preview hosts, or `rewards-api: mock`). */

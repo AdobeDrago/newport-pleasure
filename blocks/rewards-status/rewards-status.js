@@ -10,13 +10,57 @@
  *   2. balance      ### Balance, [Earn More Points](/secure/rewards/earn)
  *   3. tabs         [Rewards Home](...), [Catalog](...), [Activity Log](...)
  *   4. join         [Join Rewards](/secure/rewards-enroll)   shown by the header to non-members
+ *
+ * Tier: like the live site, the card also carries the member's tier ("Current Tier: Base Tier",
+ * "Maintain Base Tier for 389 Days", from top_tier_name and top_tier_expiration_date). Newport has
+ * a single tier, so the live site keeps it hidden, and so does this block; the `tier` option
+ * (Rewards Status (tier)) shows it.
+ *
+ * Loading: the card is marked busy until the balance is in. A sign-up (MEMBERSHIP_EVENT) shows
+ * the sign-up's points at once, before the profile is read again.
  */
 
-import { membership, BALANCE_EVENT } from '../../scripts/rewards-api.js';
+import { membership, BALANCE_EVENT, MEMBERSHIP_EVENT } from '../../scripts/rewards-api.js';
 import { el, formatPoints, POINTS_LABEL } from '../../scripts/rewards-ui.js';
 
 const PREFIX = 'rewards-status';
 const BALANCE_ERROR = 'There was an error retrieving your point balance. Please try again later.';
+// the live site's tier labels; with one tier the next tier is the current one, so it says Maintain
+const TIER_LABEL = 'Current Tier:';
+const NEXT_TIER_TEXT = 'Time to Achieve {{tier}}';
+const MAINTAIN_TIER_TEXT = 'Maintain {{tier}} for';
+const DAYS_TEXT = '{{date}} Days';
+const DAY_MS = 86400000;
+
+/** The tier row: current tier, then the time left to keep it (whole days, never below 0). */
+function buildTier() {
+  const row = el('div', `${PREFIX}-tier`);
+  const name = el('span', `${PREFIX}-tier-name`);
+  const current = el('p', `${PREFIX}-tier-current`);
+  current.append(el('span', `${PREFIX}-tier-label`, TIER_LABEL), name);
+  const text = el('span', `${PREFIX}-tier-text`);
+  const days = el('span', `${PREFIX}-tier-days`);
+  const expiry = el('p', `${PREFIX}-tier-expiry`);
+  const icon = el('span', `${PREFIX}-tier-icon`);
+  icon.setAttribute('aria-hidden', 'true');
+  const time = el('span', `${PREFIX}-tier-time`);
+  time.append(text, days);
+  expiry.append(icon, time);
+  row.append(current, expiry);
+  row.hidden = true;
+  const update = (tier) => {
+    row.hidden = !tier;
+    if (!tier) return;
+    name.textContent = tier.name;
+    // a single tier: the next tier is the one held, so the live site says "Maintain"
+    const label = tier.next && tier.next !== tier.name ? NEXT_TIER_TEXT : MAINTAIN_TIER_TEXT;
+    text.textContent = label.replace('{{tier}}', tier.next || tier.name);
+    const left = tier.expires ? Math.floor((tier.expires - Date.now()) / DAY_MS) : 0;
+    days.textContent = DAYS_TEXT.replace('{{date}}', Math.max(0, left || 0));
+    expiry.hidden = !tier.expires;
+  };
+  return { row, update };
+}
 
 // local previews serve pages under /content
 const pagePath = (href) => new URL(href, window.location).pathname
@@ -91,10 +135,11 @@ export default function decorate(block) {
   balance.append(title, points);
   if (content.earn) balance.append(link(content.earn, `${PREFIX}-earn`));
 
+  const tier = buildTier();
   const error = el('p', `${PREFIX}-error`, BALANCE_ERROR);
   error.hidden = true;
   error.setAttribute('role', 'alert');
-  card.append(close, balance, error);
+  card.append(close, tier.row, balance, error);
 
   const parts = [card];
   if (content.tabs.length) {
@@ -121,18 +166,32 @@ export default function decorate(block) {
   }
   block.replaceChildren(...parts);
 
+  const showPoints = (value) => {
+    number.textContent = formatPoints(value);
+    balance.hidden = false;
+    error.hidden = true;
+  };
   // not awaited: the balance fills in once it is known; as on the live site, a balance that
   // cannot be read replaces the card content with a message. It is read again after a redeem.
-  const showBalance = () => membership()
-    .then((member) => {
-      number.textContent = formatPoints(member.points);
-      balance.hidden = false;
-      error.hidden = true;
-    })
-    .catch(() => {
-      balance.hidden = true;
-      error.hidden = false;
-    });
+  const showBalance = () => {
+    card.setAttribute('aria-busy', 'true');
+    return membership()
+      .then((member) => {
+        showPoints(member.points);
+        tier.update(member.tier);
+      })
+      .catch(() => {
+        balance.hidden = true;
+        tier.update(null);
+        error.hidden = false;
+      })
+      .finally(() => card.removeAttribute('aria-busy'));
+  };
   showBalance();
   window.addEventListener(BALANCE_EVENT, showBalance);
+  // a sign-up: the sign-up's points straight away, then the profile's balance and tier
+  window.addEventListener(MEMBERSHIP_EVENT, (event) => {
+    if (event.detail?.member) showPoints(event.detail.points);
+    showBalance();
+  });
 }

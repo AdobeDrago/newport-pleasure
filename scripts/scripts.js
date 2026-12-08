@@ -192,6 +192,11 @@ function preloadPanelBackground(main) {
 async function loadEager(doc) {
   document.documentElement.lang = 'en';
   decorateTemplateAndTheme();
+  // rewards pages are for members: the gate checks in the background (the header shares its
+  // membership request) and sends anyone else to the sign-up page
+  if (/^(\/content)?\/secure\/rewards(\/|\.html|$)/.test(window.location.pathname)) {
+    import('./rewards-gate.js').then((gate) => gate.default()).catch(() => {});
+  }
   // tokens load in parallel with decoration; the page is revealed once they are in
   const tokensReady = loadDesignTokens().catch(() => {});
   const main = doc.querySelector('main');
