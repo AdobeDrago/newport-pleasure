@@ -18,3 +18,13 @@ data:
         action:
           type: selectAemOrigin
           originName: edgefunction-newport-edge-function
+      - name: route-secure-page-to-edge-function
+        when: { reqProperty: path, equals: "/secure" }
+        action:
+          type: selectAemOrigin
+          originName: edgefunction-newport-edge-function
+      - name: route-secure-pages-to-edge-function
+        when: { reqProperty: path, like: "/secure/*" }
+        action:
+          type: selectAemOrigin
+          originName: edgefunction-newport-edge-function

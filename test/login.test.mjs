@@ -55,28 +55,28 @@ test('a sign-in that needs a verification code is reported as such', () => {
 });
 
 test('a successful sign-in goes to /secure, whatever page the middleware names', () => {
-  assert.equal(loginOutcome(answer({ failed: false, redirectTo: '/rewards.html' }), site()).url, '/secure?loginsuccess=true');
-  assert.equal(loginOutcome(answer({ failed: false }), site()).url, '/secure?loginsuccess=true');
+  assert.equal(loginOutcome(answer({ failed: false, redirectTo: '/rewards.html' }), site()).url, '/secure');
+  assert.equal(loginOutcome(answer({ failed: false }), site()).url, '/secure');
 });
 
 test('the resource parameter wins over /secure', () => {
   const outcome = loginOutcome(answer({ failed: false, redirectTo: '/secure' }), site('?resource=/offers.html'));
-  assert.equal(outcome.url, '/offers?loginsuccess=true');
+  assert.equal(outcome.url, '/offers');
 });
 
-test('the redirect keeps the page parameters, adds loginsuccess and drops the sign-in ones', () => {
+test('the redirect keeps the page parameters and drops the sign-in ones', () => {
   const url = redirectUrl('/secure?a=1#top', site('?utm_source=x&j_reason=bad&j_reason_code=y&resource=/z&regFlowToken=t'));
-  assert.equal(url, '/secure?a=1&loginsuccess=true&utm_source=x#top');
+  assert.equal(url, '/secure?a=1&utm_source=x#top');
 });
 
 test('the redirect never leaves the site', () => {
   // eslint-disable-next-line no-script-url
   ['https://evil.example/', '//evil.example/x', 'javascript:alert(1)'].forEach((target) => {
-    assert.equal(redirectUrl(target, site()), '/secure?loginsuccess=true', target);
+    assert.equal(redirectUrl(target, site()), '/secure', target);
   });
   assert.equal(
     redirectUrl('https://www.newport-pleasure.com/offers.html', site()),
-    '/offers?loginsuccess=true',
+    '/offers',
   );
 });
 
@@ -88,7 +88,17 @@ test('a DPP session start is passed on', () => {
 });
 
 test('a page address from the live site loses its .html', () => {
-  assert.equal(redirectUrl('/secure/lounge.html', site()), '/secure/lounge?loginsuccess=true');
+  assert.equal(redirectUrl('/secure/lounge.html', site()), '/secure/lounge');
   const outcome = loginOutcome(answer({ failed: false }), site('?resource=%2Fsecure%2Flounge.html'));
-  assert.equal(outcome.url, '/secure/lounge?loginsuccess=true');
+  assert.equal(outcome.url, '/secure/lounge');
+});
+
+test('the address after a sign-in carries no loginsuccess flag', () => {
+  const urls = [
+    redirectUrl('/secure', site()),
+    redirectUrl('/secure/lounge.html', site('?a=1&resource=%2Fx')),
+    loginOutcome(answer({ failed: false }), site('?resource=%2Fsecure%2Flounge')).url,
+  ];
+  urls.forEach((url) => assert.doesNotMatch(url, /loginsuccess/));
+  assert.equal(urls[1], '/secure/lounge?a=1');
 });
