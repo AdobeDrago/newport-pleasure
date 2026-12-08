@@ -12,7 +12,9 @@ governing permissions and limitations under the License.
 
 /// <reference types="@fastly/js-compute" />
 
+import { env } from "fastly:env";
 import * as response from "./shared/response/response.js";
+import { localCorsHeaders } from "./shared/cors/cors.js";
 import { log } from "./shared/logging/log.js";
 import { routes as loginRoutes } from "./modules/login/index.js";
 import { routes as registrationRoutes } from "./modules/registration/index.js";
@@ -29,9 +31,17 @@ function findRoute(routeTable, method, pathname) {
 
 addEventListener("fetch", (event) => event.respondWith(handleRequest(event)));
 
+// The Fastly local server reports "localhost"; CORS is only ever opened up there.
+const isLocalServer = () => env("FASTLY_HOSTNAME") === "localhost";
+
 async function handleRequest(event) {
   const req = event.request;
   const route = findRoute(routes, req.method, new URL(req.url).pathname);
+  const cors = isLocalServer() ? localCorsHeaders(req.headers.get("Origin")) : null;
+
+  if (cors && req.method === "OPTIONS") {
+    return new Response(null, { status: 204, headers: cors });
+  }
 
   let finalResponse;
 
@@ -40,6 +50,10 @@ async function handleRequest(event) {
   } catch (err) {
     console.log(err);
     finalResponse = response.error();
+  }
+
+  if (cors) {
+    Object.entries(cors).forEach(([name, value]) => finalResponse.headers.set(name, value));
   }
 
   // Log the request and response

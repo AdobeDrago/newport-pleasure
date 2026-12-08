@@ -11,7 +11,11 @@ governing permissions and limitations under the License.
 */
 
 import assert from 'assert';
-import { validateLoginInput } from '../../src/modules/login/services/login.service.js';
+import {
+    shapeStatus,
+    validateLoginInput,
+    validateSiteKey,
+} from '../../src/modules/login/services/login.service.js';
 
 describe('validateLoginInput', function () {
     it('accepts a known site-key with credentials', function () {
@@ -45,5 +49,35 @@ describe('validateLoginInput', function () {
     it('rejects a null body', function () {
         const error = validateLoginInput('newport', null);
         assert.equal(error, 'j_username is required');
+    });
+});
+
+describe('validateSiteKey', function () {
+    it('accepts a known site-key', function () {
+        assert.equal(validateSiteKey('newport'), null);
+    });
+    it('rejects a missing or unknown site-key', function () {
+        assert.equal(validateSiteKey(null), 'Missing or unknown site-key');
+        assert.equal(validateSiteKey('unknown-brand'), 'Missing or unknown site-key');
+    });
+});
+
+describe('shapeStatus', function () {
+    it('passes on the status and leaves the identity token out', function () {
+        const shaped = shapeStatus(200, {
+            status: 'LOGGED_IN', mfaSessionActive: true, identityToken: 'secret', mfaMode: 'x',
+        });
+        assert.deepEqual(shaped, { status: 'LOGGED_IN' });
+    });
+    it('reports not logged in as it is', function () {
+        assert.deepEqual(shapeStatus(200, { status: 'NOT_LOGGED_IN' }), { status: 'NOT_LOGGED_IN' });
+    });
+    it('treats a 401 as not logged in', function () {
+        assert.deepEqual(shapeStatus(401, null), { status: 'NOT_LOGGED_IN' });
+    });
+    it('gives null for an unusable answer', function () {
+        assert.equal(shapeStatus(500, null), null);
+        assert.equal(shapeStatus(200, null), null);
+        assert.equal(shapeStatus(200, { status: 5 }), null);
     });
 });

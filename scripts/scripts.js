@@ -12,6 +12,7 @@ import {
   buildBlock,
 } from './aem.js';
 import loadDesignTokens from './design-tokens.js';
+import requireLogin from './secure-guard.js';
 
 if (window.trustedTypes && window.trustedTypes.createPolicy) {
   const innerTT = window.trustedTypes.createPolicy('tt-inner', {
@@ -169,6 +170,8 @@ async function loadEager(doc) {
   if (main) {
     decorateMain(main);
     await tokensReady;
+    // a secure page stays hidden until the visitor is known to be logged in
+    if (!await requireLogin()) return;
     document.body.classList.add('appear');
     await loadSection(main.querySelector('.section'), waitForFirstImage);
   }
