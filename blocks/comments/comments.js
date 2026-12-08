@@ -6,8 +6,17 @@
  *
  * Live endpoints (kept in the code, currently switched off by MOCK_ONLY):
  *   GET  ugc/resource-comment-list?resourcePath&programId&sortBy&selectedStates&offset
- *   POST ugc/comment-add { content, programId, pagePath, resourcePath, ... }
+ *   POST ugc/comment-add { content, programId, pagePath, resourcePath, isTermsAccepted?, ... }
  *   GET  profile/profile-info
+ *   GET  ugc/comment-tnc-status?pagePath -> { showPopup }       (not wired yet: part 2)
+ *   GET  common/isProgramPreModerated?programId -> boolean      (not wired yet: part 2)
+ *
+ * Terms & Conditions: when the block has a `terms` row, Share first asks the visitor to accept
+ * them if they have not yet (as on the live site, the check only runs where the component has
+ * the T&C panel). After posting, a pre-moderated program shows the "pending review" notice;
+ * otherwise the comment goes straight into the list. In mock mode both answers come from
+ * /mocks/comment-status.json, and `?comments-tnc=1|0` and `?comments-moderation=pre|post`
+ * override them for previewing each state.
  *
  * Authoring (two-column table, key | value). All keys optional:
  *   | Comments     |                                                      |
@@ -16,6 +25,10 @@
  *   | sort         | most_recent                                          |
  *   | title        | Comments                                             |
  *   | guidelines   | /secure/submission-guidelines.html                   |
+ *   | terms        | T&C text shown in the accept panel (turns the check on) |
+ *   | terms-title  | Panel heading (default "Terms & Conditions")          |
+ *   | terms-label  | Checkbox label (default "I agree")                    |
+ *   | terms-submit | Panel button (default "Submit")                       |
  */
 
 const API_ORIGIN = 'https://api.newport-pleasure.com';
@@ -84,11 +97,16 @@ const DEFAULTS = {
   'mock-path': '/mocks',
   guidelines: '/secure/submission-guidelines.html',
   title: '',
+  terms: '',
+  'terms-title': 'Terms & Conditions',
+  'terms-label': 'I agree',
+  'terms-submit': 'Submit',
 };
 
 const PAGE_SIZE = 10;
 const MAX_LENGTH = 140;
 const DEFAULT_AVATAR = '/content/dam/newport/website/profile/AEM_PROFILE-AVATARS_BIG-GREEN.png.thumb.png';
+// the live site's thank-you message, shown while a comment waits for moderation
 const THANK_YOU = 'Thanks for dropping us a comment! Check back later...';
 const LOAD_MARGIN = '400px';
 
@@ -311,6 +329,48 @@ function buildSortMenu(initial, onSelect) {
   return menu.wrap;
 }
 
+/**
+ * The Terms & Conditions panel, as a modal dialog. `ask()` opens it and resolves to true when
+ * the visitor accepts, false when they cancel or close it.
+ */
+function buildTerms(cfg) {
+  const dialog = el('dialog', 'comments-terms');
+  dialog.setAttribute('aria-labelledby', 'comments-terms-title');
+  const form = el('form', 'comments-terms-form');
+  form.method = 'dialog';
+  const title = el('h2', 'comments-terms-title', cfg['terms-title']);
+  title.id = 'comments-terms-title';
+  const text = el('div', 'comments-terms-text');
+  cfg.terms.split(/\n{2,}/).forEach((para) => text.append(el('p', '', para.trim())));
+
+  const check = el('label', 'comments-terms-check');
+  const input = el('input', 'comments-terms-input');
+  input.type = 'checkbox';
+  check.append(input, el('span', '', cfg['terms-label']));
+  const submit = el('button', 'comments-terms-submit', cfg['terms-submit']);
+  submit.type = 'submit';
+  submit.value = 'accept';
+  submit.disabled = true;
+  const cancel = el('button', 'comments-terms-cancel', 'Cancel');
+  cancel.type = 'submit';
+  cancel.value = 'cancel';
+  form.append(title, text, check, submit, cancel);
+  dialog.append(form);
+
+  input.addEventListener('change', () => { submit.disabled = !input.checked; });
+
+  function ask() {
+    input.checked = false;
+    submit.disabled = true;
+    dialog.returnValue = '';
+    return new Promise((resolve) => {
+      dialog.addEventListener('close', () => resolve(dialog.returnValue === 'accept'), { once: true });
+      dialog.showModal();
+    });
+  }
+  return { dialog, ask };
+}
+
 function buildCompose(profile, cfg, submit) {
   const section = el('section', 'comments-compose');
   const user = el('div', 'comments-compose-user');
@@ -413,8 +473,35 @@ export default function decorate(block) {
     }
   }
 
-  async function postComment(content, profile) {
+  /**
+   * Whether the visitor still has to accept the T&C, and whether new comments wait for
+   * moderation. Mock: /mocks/comment-status.json, with URL overrides for previewing.
+   * Live: not wired yet (part 2), so no T&C prompt and every comment is treated as pending.
+   */
+  async function loadCommentStatus() {
+    const status = { showTncPopup: false, preModerated: true };
     if (mode === 'mock') {
+      try {
+        const resp = await fetch(`${cfg['mock-path']}/comment-status.json`);
+        if (resp.ok) Object.assign(status, await resp.json());
+      } catch (e) { /* keep the defaults */ }
+      const params = new URLSearchParams(window.location.search);
+      if (params.has('comments-tnc')) status.showTncPopup = params.get('comments-tnc') === '1';
+      if (params.has('comments-moderation')) status.preModerated = params.get('comments-moderation') !== 'post';
+    }
+    return {
+      showTncPopup: Boolean(status.showTncPopup),
+      preModerated: Boolean(status.preModerated),
+    };
+  }
+
+  /**
+   * Posts a comment. Resolves to { pending: true } when it waits for moderation, or
+   * { pending: false, comment } when it is published straight away.
+   */
+  async function postComment(content, profile, { termsAccepted, preModerated }) {
+    if (mode === 'mock') {
+      if (preModerated) return { pending: true };
       const store = await mockComments();
       store.unshift({
         id: Date.now(),
@@ -429,9 +516,9 @@ export default function decorate(block) {
         parentId: 0,
         depth: 0,
       });
-      return;
+      return { pending: false, comment: store[0] };
     }
-    await apiPost(live, '/ugc/comment-add', {
+    const payload = {
       content,
       category: '',
       isBadgeEnabled: false,
@@ -441,7 +528,10 @@ export default function decorate(block) {
       eventNotificationEnabled: false,
       galleryEventNotificationEnabled: false,
       isPhotoCommentAllowed: false,
-    }, aemPath);
+    };
+    if (termsAccepted) payload.isTermsAccepted = true;
+    const saved = await apiPost(live, '/ugc/comment-add', payload, aemPath);
+    return preModerated ? { pending: true } : { pending: false, comment: saved?.data || saved };
   }
 
   block.textContent = '';
@@ -467,10 +557,13 @@ export default function decorate(block) {
     try {
       const data = await fetchPage(offset);
       if (mine !== generation) return; // filters changed while this was in flight
-      const page = data.comments || [];
+      // the service answers { comments, hasMoreComments } or, on some programs, a plain array
+      const page = (Array.isArray(data) ? data : data?.comments) || [];
+      const hasMore = typeof data?.hasMoreComments === 'boolean'
+        ? data.hasMoreComments : page.length >= PAGE_SIZE;
       page.filter((c) => !c.parentId).forEach((c) => list.append(renderComment(c)));
       offset += page.length;
-      more.hidden = !data.hasMoreComments || !page.length;
+      more.hidden = !hasMore || !page.length;
       status.textContent = list.children.length ? '' : 'No comments found.';
     } catch (e) {
       if (mine !== generation) return;
@@ -501,17 +594,38 @@ export default function decorate(block) {
   });
   block.append(composeSlot, notice, toolbar, list, status, more);
 
+  function showNotice(text, type) {
+    notice.textContent = text;
+    notice.className = `comments-notice${type ? ` comments-notice-${type}` : ''}`;
+  }
+
   async function init() {
-    const profile = await loadProfile();
+    const [profile, commentStatus] = await Promise.all([loadProfile(), loadCommentStatus()]);
+    const terms = cfg.terms ? buildTerms(cfg) : null;
+    if (terms) block.append(terms.dialog);
     if (profile) {
       composeSlot.append(buildCompose(profile, cfg, async (text) => {
+        showNotice('');
+        let termsAccepted = false;
+        if (terms && commentStatus.showTncPopup) {
+          if (!(await terms.ask())) return false; // cancelled: keep the text
+          termsAccepted = true;
+        }
         try {
-          await postComment(text, profile);
-          notice.textContent = THANK_YOU;
-          if (mode === 'mock') reload();
+          const result = await postComment(text, profile, {
+            termsAccepted, preModerated: commentStatus.preModerated,
+          });
+          if (termsAccepted) commentStatus.showTncPopup = false;
+          if (result.pending) {
+            showNotice(THANK_YOU, 'pending');
+          } else if (mode === 'mock') {
+            reload();
+          } else if (result.comment) {
+            list.prepend(renderComment(result.comment));
+          }
           return true;
         } catch (e) {
-          notice.textContent = 'We could not post your comment. Please try again.';
+          showNotice('We could not post your comment. Please try again.', 'error');
           return false;
         }
       }));
