@@ -297,7 +297,7 @@
   margin: 50px 0 0;
 }
 
-.registration-wizard .registration-wizard-flow .registration-wizard-field-checkbox input {
+.registration-wizard .registration-wizard-flow .registration-wizard-field-checkbox input[type="checkbox"] {
   position: absolute;
   top: 0;
   left: 0;
@@ -331,6 +331,11 @@
 
 .registration-wizard .registration-wizard-flow .registration-wizard-button button.button {
   width: 350px;
+
+  /* labels wrap inside the 350px button, as on the live site */
+  padding: 0 25px;
+  line-height: 18px;
+  white-space: normal;
 }
 
 /* like the live site, the disabled button is an outline until the form is valid */
@@ -375,13 +380,6 @@ body:has(.registration-wizard-active) > header {
 .registration-wizard .registration-wizard-flow .registration-wizard-step-account .registration-wizard-requirements li {
   margin: 0 0 0 19.2px;
   padding: 0;
-}
-
-/* button labels wrap inside the 350px button, as on the live site */
-.registration-wizard .registration-wizard-flow .registration-wizard-button button.button {
-  padding: 0 25px;
-  line-height: 18px;
-  white-space: normal;
 }
 
 .registration-wizard .registration-wizard-flow .registration-wizard-no-message .registration-wizard-flow-form {
