@@ -1,0 +1,5 @@
+{
+  "_note": "Mock answers for the comments block: showTncPopup as /ugc/comment-tnc-status (true = the visitor has not accepted the T&C yet), preModerated as /common/isProgramPreModerated (true = new comments wait for review). Override on a page with ?comments-tnc=1|0 and ?comments-moderation=pre|post.",
+  "showTncPopup": true,
+  "preModerated": true
+}
