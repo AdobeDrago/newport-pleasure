@@ -13,6 +13,7 @@ governing permissions and limitations under the License.
 /// <reference types="@fastly/js-compute" />
 
 import { ConfigStore } from "fastly:config-store";
+import { redactUrl } from "./redact.js";
 
 const logger = new Logger("customerHttps");
 
@@ -28,7 +29,7 @@ const log = (req, resp) => {
 
   const record = {
     method: req.method,
-    url: req.url,
+    url: redactUrl(req.url),
     status: resp.status
   };
 

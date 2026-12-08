@@ -10,20 +10,16 @@ OF ANY KIND, either express or implied. See the License for the specific languag
 governing permissions and limitations under the License.
 */
 
-import assert from 'assert';
-import * as response from '../src/lib/response.js';
+/// <reference types="@fastly/js-compute" />
 
-describe('Test response functions', function () {
-    describe('response.notFound', function () {
-        it('should return 404', function () {
-            const resp = response.notFound();
-            assert.equal(resp.status, 404);
-        });
-    });
-    describe('response.error', function () {
-        it('should return 503', function () {
-            const resp = response.error();
-            assert.equal(resp.status, 500);
-        });
-    });
-});
+const notFound = () => new Response("Not Found!", { status: 404 });
+const error = () => new Response("Internal Server Error", { status: 500 });
+
+// JSON response that is never cached, for responses that depend on the caller.
+const json = (status, body) =>
+  new Response(JSON.stringify(body), {
+    status,
+    headers: { "Content-Type": "application/json", "Cache-Control": "no-store" },
+  });
+
+export { notFound, error, json };

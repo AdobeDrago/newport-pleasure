@@ -1,13 +1,12 @@
 {
   "type": "module",
   "dependencies": {
-    "@fastly/js-compute": "^4.4.0",
-    "fastly": "^17.1.0"
+    "@fastly/js-compute": "^4.4.0"
   },
   "scripts": {
     "build": "aio aem edge-functions build",
     "deploy": "aio aem edge-functions deploy",
-    "test": "mocha"
+    "test": "mocha \"tests/**/*.test.js\""
   },
   "devDependencies": {
     "mocha": "^12.0.3"
