@@ -1,0 +1,8 @@
+{
+  "lookupResult": {
+    "success": false,
+    "errorCode": "CATALOG_UNAVAILABLE",
+    "errorMessage": "Something went wrong. Please try again later.",
+    "data": []
+  }
+}

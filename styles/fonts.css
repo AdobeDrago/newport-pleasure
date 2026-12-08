@@ -64,3 +64,24 @@
   font-display: swap;
   src: url('../fonts/gotham-bold-desktop.woff2') format('woff2'), url('../fonts/gotham-bold-desktop.otf') format('opentype');
 }
+
+/* GT America Compressed Bold Italic (GTAmericaCompressedItalic.ttf on the source), used by the
+   rewards catalog heading and Featured Item title; lighter than the Black Italic face above */
+@font-face {
+  font-family: GTAmericaCompressedItalic;
+  font-style: normal;
+  font-weight: 700;
+  font-display: swap;
+  src: url('../fonts/gt-america-compressed-bold-italic.woff2') format('woff2'), url('../fonts/gt-america-compressed-bold-italic.ttf') format('truetype');
+}
+
+/* RJRfont-Bold is the live site's name for Calibri Bold (reward list messages). Calibri's licence
+   does not allow hosting it, so only a locally installed copy is used; without one the family
+   falls back to Gotham Book (design token reference.typography.family.calibri-bold) */
+@font-face {
+  font-family: RJRfont-Bold;
+  font-style: normal;
+  font-weight: 400;
+  font-display: swap;
+  src: local('Calibri Bold'), local('Calibri-Bold');
+}

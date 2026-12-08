@@ -43,6 +43,8 @@
   --newport-reference-typography-family-gotham-bold-desktop: "GothamBold", gotham-book-fallback, sans-serif;
   --newport-reference-typography-family-gotham-book-desktop: "GothamBook", gotham-book-fallback, sans-serif;
   --newport-reference-typography-family-gt-america-black: "GT America Black", gt-america-fallback, sans-serif;
+  --newport-reference-typography-family-gt-america-compressed-bold: "GTAmericaCompressedItalic", gt-america-fallback, sans-serif;
+  --newport-reference-typography-family-calibri-bold: "RJRfont-Bold", "Gotham Book", gotham-book-fallback, sans-serif;
   --newport-reference-typography-weight-regular: 400;
   --newport-reference-typography-weight-medium: 500;
   --newport-reference-typography-weight-bold: 700;
@@ -200,6 +202,8 @@
   --newport-system-typography-strong-font-family: var(--newport-reference-typography-family-gotham-bold-desktop);
   --newport-system-typography-status-font-size: var(--newport-reference-typography-size-15);
   --newport-system-typography-micro-font-size: var(--newport-reference-typography-size-8);
+  --newport-system-typography-reward-heading-font-family: var(--newport-reference-typography-family-gt-america-compressed-bold);
+  --newport-system-typography-reward-message-font-family: var(--newport-reference-typography-family-calibri-bold);
   --newport-system-spacing-inset-field: var(--newport-reference-spacing-15);
   --newport-system-spacing-inset-compact: var(--newport-reference-spacing-16);
   --newport-system-spacing-inset-default: var(--newport-reference-spacing-24);
@@ -448,4 +452,15 @@
   --newport-component-rewards-enroll-text-font-size: var(--newport-system-typography-body-font-size);
   --newport-component-rewards-enroll-title-font-weight: var(--newport-system-typography-emphasis-font-weight);
   --newport-component-rewards-enroll-button-font-size: var(--newport-system-typography-body-font-size);
+  --newport-component-rewards-catalog-color: var(--newport-system-color-text-primary);
+  --newport-component-rewards-catalog-gold-start: var(--newport-system-color-action-reward-background-start);
+  --newport-component-rewards-catalog-gold-end: var(--newport-system-color-action-reward-background-end);
+  --newport-component-rewards-catalog-heading-font-family: var(--newport-system-typography-reward-heading-font-family);
+  --newport-component-rewards-catalog-points-font-family: var(--newport-system-typography-action-font-family);
+  --newport-component-rewards-catalog-name-font-family: var(--newport-system-typography-strong-font-family);
+  --newport-component-rewards-catalog-font-weight: var(--newport-system-typography-emphasis-font-weight);
+  --newport-component-rewards-catalog-letter-spacing: var(--newport-system-typography-body-letter-spacing);
+  --newport-component-rewards-catalog-image-border-radius: var(--newport-system-shape-radius-control);
+  --newport-component-rewards-catalog-error-font-size: var(--newport-system-typography-body-font-size);
+  --newport-component-rewards-catalog-error-font-family: var(--newport-system-typography-reward-message-font-family);
 }

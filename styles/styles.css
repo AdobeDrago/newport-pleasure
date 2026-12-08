@@ -449,6 +449,23 @@ main > .section.rewards-enroll-container > div {
   padding: 0;
 }
 
+/* the rewards sign-up band (rewards-enroll) is full-bleed, directly under the header, as on the
+   source; section layout lives here because block CSS stays scoped to its block */
+main > .section.rewards-enroll-container {
+  margin: 0;
+}
+
+main > .section.rewards-enroll-container > div {
+  max-width: none;
+  padding: 0;
+}
+
+/* the rewards catalog block spans its section, as on the source */
+main > .section > .rewards-catalog-wrapper {
+  max-width: none;
+  padding: 0;
+}
+
 /* single centered line above the panel (Section Metadata style: rewards-notice) */
 main > .section.rewards-notice {
   margin: 0;
