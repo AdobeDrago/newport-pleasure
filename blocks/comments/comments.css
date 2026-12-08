@@ -107,11 +107,11 @@ main > .section:has(> div > .comments) > div {
 
 /* comment sent for moderation: the live site's success alert */
 .comments .comments-notice-pending {
-  padding: 12px 20px;
-  border-radius: 4px;
-  background: #d7e5dd;
-  color: #009647;
-  font-size: 17px;
+  padding: var(--newport-component-comments-notice-pending-padding-block) var(--newport-component-comments-notice-pending-padding-inline);
+  border-radius: var(--newport-component-comments-notice-pending-radius);
+  background: var(--newport-component-comments-notice-pending-background);
+  color: var(--newport-component-comments-notice-pending-color);
+  font-size: var(--newport-component-comments-notice-pending-font-size);
   line-height: 25px;
 }
 
@@ -127,25 +127,26 @@ main > .section:has(> div > .comments) > div {
 }
 
 .comments .comments-notice-error {
-  color: var(--cm-orange);
+  color: var(--newport-component-comments-notice-error-color);
 }
 
-/* Terms & Conditions panel: values measured from the live comments T&C panel */
+/* Terms & Conditions panel: values measured from the live comments T&C panel; design values
+   come from design/tokens.css (component.comments.terms), panel and control geometry stays literal */
 .comments .comments-terms {
   box-sizing: border-box;
   width: calc(100% - 40px);
   max-width: 700px;
   border: 0;
-  border-radius: 16px;
-  padding: 40px 32px;
-  background: #000;
-  box-shadow: 0 16px 32px rgb(0 0 0 / 35%);
-  color: #fff;
+  border-radius: var(--newport-component-comments-terms-radius);
+  padding: var(--newport-component-comments-terms-padding-block) var(--newport-component-comments-terms-padding-inline);
+  background: var(--newport-component-comments-terms-background);
+  box-shadow: var(--newport-component-comments-terms-shadow);
+  color: var(--newport-component-comments-terms-color);
   text-align: center;
 }
 
 .comments .comments-terms::backdrop {
-  background: rgb(0 0 0 / 60%);
+  background: var(--newport-component-comments-terms-backdrop);
 }
 
 .comments .comments-terms-form {
@@ -159,30 +160,30 @@ main > .section:has(> div > .comments) > div {
 
 .comments .comments-terms-title {
   margin: 0;
-  color: #fff;
-  font-size: 36px;
-  font-weight: 800;
+  color: var(--newport-component-comments-terms-color);
+  font-size: var(--newport-component-comments-terms-title-font-size-mobile);
+  font-weight: var(--newport-component-comments-terms-title-font-weight);
   line-height: 1.1;
   text-transform: uppercase;
 }
 
 .comments .comments-terms-text {
-  margin-bottom: 32px;
-  font-size: 18px;
+  margin-bottom: var(--newport-component-comments-terms-text-margin-bottom);
+  font-size: var(--newport-component-comments-terms-text-font-size-mobile);
   line-height: 26px;
 }
 
 .comments .comments-terms-text p {
-  margin: 12px 0 0;
+  margin: var(--newport-component-comments-terms-text-paragraph-gap) 0 0;
 }
 
 .comments .comments-terms-check {
   display: flex;
   align-items: center;
   justify-content: center;
-  gap: 12px;
-  font-size: 29px;
-  font-weight: 800;
+  gap: var(--newport-component-comments-terms-check-gap);
+  font-size: var(--newport-component-comments-terms-check-font-size-mobile);
+  font-weight: var(--newport-component-comments-terms-check-font-weight);
   text-transform: uppercase;
   cursor: pointer;
 }
@@ -193,7 +194,7 @@ main > .section:has(> div > .comments) > div {
   height: 25px;
   margin: 0;
   border-radius: 3px;
-  background: #fff center / 19px no-repeat;
+  background: var(--newport-component-comments-terms-checkbox-background) center / 19px no-repeat;
   cursor: pointer;
   appearance: none;
 }
@@ -205,44 +206,44 @@ main > .section:has(> div > .comments) > div {
 .comments .comments-terms-submit {
   width: 180px;
   height: 64px;
-  margin: 8px auto 0;
+  margin: var(--newport-component-comments-terms-submit-margin-top) auto 0;
   border: 0;
   border-radius: 32px;
-  background: #fff;
-  color: #000;
+  background: var(--newport-component-comments-terms-submit-background);
+  color: var(--newport-component-comments-terms-submit-color);
   font-family: inherit;
-  font-size: 20px;
-  font-weight: 700;
+  font-size: var(--newport-component-comments-terms-submit-font-size-mobile);
+  font-weight: var(--newport-component-comments-terms-submit-font-weight);
   text-transform: uppercase;
   cursor: pointer;
 }
 
 .comments .comments-terms-submit:disabled {
-  background: #a7a7a7;
+  background: var(--newport-component-comments-terms-submit-disabled-background);
   cursor: not-allowed;
 }
 
 .comments .comments-terms-cancel {
-  margin-top: 8px;
+  margin-top: var(--newport-component-comments-terms-cancel-margin-top);
   border: 0;
   padding: 0;
   background: none;
-  color: #fff;
-  font-family: Roboto, Arial, sans-serif;
-  font-size: 16px;
-  font-weight: 700;
+  color: var(--newport-component-comments-terms-cancel-color);
+  font-family: var(--newport-component-comments-terms-cancel-font-family);
+  font-size: var(--newport-component-comments-terms-cancel-font-size-mobile);
+  font-weight: var(--newport-component-comments-terms-cancel-font-weight);
   text-decoration: underline;
   cursor: pointer;
 }
 
 .comments .comments-terms-cancel:hover {
-  opacity: 0.5;
+  opacity: var(--newport-component-comments-terms-cancel-hover-opacity);
 }
 
 .comments .comments-terms-input:focus-visible,
 .comments .comments-terms-submit:focus-visible,
 .comments .comments-terms-cancel:focus-visible {
-  outline: 3px solid var(--cm-accent);
+  outline: 3px solid var(--newport-component-comments-focus-outline-color);
   outline-offset: 3px;
 }
 
@@ -534,26 +535,26 @@ main > .section:has(> div > .comments) > div {
   }
 
   .comments .comments-terms-title {
-    font-size: 48px;
+    font-size: var(--newport-component-comments-terms-title-font-size-desktop);
   }
 
   .comments .comments-terms-text {
-    font-size: 26px;
+    font-size: var(--newport-component-comments-terms-text-font-size-desktop);
     line-height: 36px;
   }
 
   .comments .comments-terms-check {
-    font-size: 35px;
+    font-size: var(--newport-component-comments-terms-check-font-size-desktop);
   }
 
   .comments .comments-terms-submit {
     width: 212px;
     height: 83px;
     border-radius: 42px;
-    font-size: 28px;
+    font-size: var(--newport-component-comments-terms-submit-font-size-desktop);
   }
 
   .comments .comments-terms-cancel {
-    font-size: 22px;
+    font-size: var(--newport-component-comments-terms-cancel-font-size-desktop);
   }
 }

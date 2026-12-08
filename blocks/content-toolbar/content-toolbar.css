@@ -1,4 +1,6 @@
-/* content-toolbar: values measured from the live www.newport-pleasure.com content toolbar */
+/* content-toolbar: values measured from the live www.newport-pleasure.com content toolbar.
+   Design values come from design/tokens.css (component.content-toolbar); sizes of the
+   chevrons, icon and like circle stay literal geometry. */
 
 /* sits directly under the article header image, at the same width */
 main > .section > .content-toolbar-wrapper {
@@ -15,8 +17,8 @@ main > .section > .content-toolbar-wrapper {
   justify-content: center;
   gap: 0 8%;
   box-sizing: border-box;
-  height: 60px;
-  padding: 0 15px;
+  height: var(--newport-component-content-toolbar-bar-height);
+  padding: 0 var(--newport-component-content-toolbar-bar-padding-inline);
 }
 
 /* small screens: previous, like, comments, next, all centred */
@@ -36,15 +38,15 @@ main > .section > .content-toolbar-wrapper {
 .content-toolbar .content-toolbar-count {
   display: inline-flex;
   align-items: center;
-  gap: 10px;
+  gap: var(--newport-component-content-toolbar-item-gap);
   border: 0;
   padding: 0;
   background: none;
-  color: #fff;
+  color: var(--newport-component-content-toolbar-item-color);
   font-family: inherit;
-  font-size: 20px;
-  font-weight: 400;
-  line-height: 20px;
+  font-size: var(--newport-component-content-toolbar-item-font-size);
+  font-weight: var(--newport-component-content-toolbar-item-font-weight);
+  line-height: var(--newport-component-content-toolbar-item-line-height);
   text-decoration: none;
   text-transform: uppercase;
   white-space: nowrap;
@@ -59,7 +61,7 @@ main > .section > .content-toolbar-wrapper {
 }
 
 .content-toolbar .content-toolbar-arrow[aria-disabled='true'] {
-  color: #bababa;
+  color: var(--newport-component-content-toolbar-disabled-color);
   pointer-events: none;
 }
 
@@ -78,7 +80,7 @@ main > .section > .content-toolbar-wrapper {
   width: 11px;
   height: 11px;
   border: solid currentcolor;
-  border-width: 0 0 2px 2px;
+  border-width: 0 0 var(--newport-component-content-toolbar-arrow-border-width) var(--newport-component-content-toolbar-arrow-border-width);
   content: '';
   transform: rotate(45deg);
 }
@@ -106,10 +108,10 @@ main > .section > .content-toolbar-wrapper {
   width: 37px;
   height: 37px;
   border-radius: 50%;
-  background-color: var(--brand-green);
+  background-color: var(--newport-component-content-toolbar-liked-background);
   content: '';
   transform: translate(-50%, -50%) scale(0);
-  transition: transform 0.4s ease;
+  transition: transform var(--newport-component-content-toolbar-liked-duration) var(--newport-component-content-toolbar-liked-easing);
 }
 
 .content-toolbar .content-toolbar-like[aria-pressed='true']::before {
@@ -118,7 +120,7 @@ main > .section > .content-toolbar-wrapper {
 
 .content-toolbar .content-toolbar-arrow:focus-visible,
 .content-toolbar .content-toolbar-count:focus-visible {
-  outline: 2px solid #fff;
+  outline: var(--newport-component-content-toolbar-focus-outline-width) solid var(--newport-component-content-toolbar-focus-outline-color);
   outline-offset: 4px;
 }
 
@@ -127,7 +129,7 @@ main > .section > .content-toolbar-wrapper {
   .content-toolbar .content-toolbar-bar {
     justify-content: space-between;
     gap: 0;
-    background-color: #000;
+    background-color: var(--newport-component-content-toolbar-bar-background);
   }
 
   .content-toolbar .content-toolbar-text {
@@ -146,11 +148,11 @@ main > .section > .content-toolbar-wrapper {
   .content-toolbar .content-toolbar-views,
   .content-toolbar .content-toolbar-comments {
     order: 2;
-    margin: 0 20px;
+    margin: 0 var(--newport-component-content-toolbar-item-margin-inline-desktop);
   }
 
   .content-toolbar .content-toolbar-like {
     order: 3;
-    margin: 0 20px;
+    margin: 0 var(--newport-component-content-toolbar-item-margin-inline-desktop);
   }
 }
