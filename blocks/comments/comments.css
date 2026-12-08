@@ -485,7 +485,7 @@ main > .section:has(> div > .comments) > div {
 .comments .comments-more {
   display: block;
   margin: 16px 0 0 auto;
-  padding: 12px 16px;
+
   border: 0;
   background: transparent;
   color: var(--cm-orange);
@@ -508,6 +508,13 @@ main > .section:has(> div > .comments) > div {
 
 .comments .comments-more[hidden] {
   display: none;
+}
+
+/* tablet: "View More Comments" sits at the left, under the list */
+@media (width < 992px) {
+  .comments .comments-more {
+    margin: 16px auto 0 0;
+  }
 }
 
 @media (width >= 768px) {
