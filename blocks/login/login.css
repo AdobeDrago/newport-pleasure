@@ -112,6 +112,16 @@
   line-height: var(--newport-component-form-error-line-height);
 }
 
+/* failed sign-in: red bold message above the fields (live: .cmp-login__login-error) */
+.login .login-alert {
+  margin: 0 0 25px;
+  color: var(--newport-component-form-error-color);
+  font-size: 0.875rem;
+  font-weight: 700;
+  line-height: normal;
+  letter-spacing: normal;
+}
+
 @keyframes login-field-flash {
   from {
     background-color: transparent;

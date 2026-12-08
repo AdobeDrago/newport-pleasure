@@ -8,6 +8,11 @@ data:
         action:
           type: selectAemOrigin
           originName: edgefunction-newport-edge-function
+      - name: route-login-status-to-edge-function
+        when: { reqProperty: path, equals: "/login/status" }
+        action:
+          type: selectAemOrigin
+          originName: edgefunction-newport-edge-function
       - name: route-registration-login-page-to-edge-function
         when: { reqProperty: path, equals: "/registration/login-page" }
         action:

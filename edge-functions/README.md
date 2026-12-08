@@ -4,7 +4,8 @@ AEM Edge Functions (Fastly Compute) that proxy the login and registration APIs f
 
 | Route | Purpose |
 |---|---|
-| `POST /login` | JSON body `{ j_username, j_password }` plus a `site-key` header. Proxies to the upstream login API and passes `Set-Cookie` through. |
+| `POST /login` | JSON body `{ j_username, j_password }` plus a `site-key` header. Proxies to the upstream login API. Of the cookies it sets, only the session cookie `aem-login-user` is passed on (one `Set-Cookie` per cookie, without `Domain`, 90 days unless the API sets an expiry). |
+| `POST /login/status` | `site-key` header; the visitor's `aem-login-user` cookie is passed on to the API (the page cannot read it). Answers `{ status: "LOGGED_IN" \| "NOT_LOGGED_IN" }`. The identity token the API also returns is not passed on. |
 | `POST /registration/login-page` | Query parameters `regEmail` and `regFirstName`. Checks whether a user already exists. |
 
 All responses are `Cache-Control: no-store`. Any other method or path returns 404.
@@ -58,3 +59,5 @@ curl -i -X POST http://127.0.0.1:7676/login \
 ```
 
 Local runs call the real staging API. The log level comes from the `LOG_LEVEL` config store entry in `fastly.toml`.
+
+On the local server only, calls from the AEM dev server (`http://localhost:3000`, `http://127.0.0.1:3000`) are allowed cross-origin, with credentials (`src/shared/cors`). Deployed, the blocks call the function same-origin and no CORS headers are sent.

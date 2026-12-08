@@ -12,7 +12,11 @@ governing permissions and limitations under the License.
 
 /// <reference types="@fastly/js-compute" />
 
-import { LOGIN_URL as UPSTREAM, AEM_ORIGIN as UPSTREAM_ORIGIN } from "../../../config/api.config.js";
+import {
+  LOGIN_URL as UPSTREAM,
+  LOGIN_STATUS_URL as STATUS_UPSTREAM,
+  AEM_ORIGIN as UPSTREAM_ORIGIN,
+} from "../../../config/api.config.js";
 
 const SITE_KEYS = new Set([
   "camel",
@@ -33,11 +37,17 @@ const SITE_KEYS = new Set([
   "vuse-connect",
 ]);
 
+// Returns an error message when the site-key is missing or unknown, or null when it is valid.
+function validateSiteKey(siteKey) {
+  return SITE_KEYS.has(siteKey) ? null : "Missing or unknown site-key";
+}
+
 // Returns an error message when the input is invalid, or null when it is valid.
 // The password is never echoed back in error messages.
 function validateLoginInput(siteKey, input) {
-  if (!SITE_KEYS.has(siteKey)) {
-    return "Missing or unknown site-key";
+  const siteKeyError = validateSiteKey(siteKey);
+  if (siteKeyError) {
+    return siteKeyError;
   }
   if (typeof input?.j_username !== "string" || input.j_username.length === 0) {
     return "j_username is required";
@@ -69,4 +79,31 @@ function login(siteKey, { j_username, j_password }) {
   );
 }
 
-export { login, validateLoginInput };
+// Asks whether the visitor is logged in. The browser cannot read the identity cookie
+// (it is HttpOnly), so the edge function passes on that one cookie from the request.
+function loginStatus(siteKey, identity) {
+  const headers = {
+    "site-key": siteKey,
+    Accept: "application/json",
+    Origin: UPSTREAM_ORIGIN,
+    Referer: UPSTREAM_ORIGIN,
+  };
+  if (identity) {
+    headers.Cookie = `aem-login-user=${identity}`;
+  }
+  return fetch(new Request(STATUS_UPSTREAM, { method: "POST", headers }));
+}
+
+// What the browser may know: whether the visitor is logged in. The identity token the
+// middleware also returns stays out of the page. Returns null when the answer is unusable.
+function shapeStatus(upstreamStatus, body) {
+  if (upstreamStatus === 401) {
+    return { status: "NOT_LOGGED_IN" };
+  }
+  if (upstreamStatus !== 200 || typeof body?.status !== "string") {
+    return null;
+  }
+  return { status: body.status };
+}
+
+export { login, loginStatus, shapeStatus, validateLoginInput, validateSiteKey };
