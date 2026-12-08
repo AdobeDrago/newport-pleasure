@@ -1,5 +1,5 @@
 /* content-toolbar: values measured from the live www.newport-pleasure.com content toolbar.
-   Design values come from design/tokens.css (component.content-toolbar); sizes of the
+   Design values come from design/tokens.css (shared system tokens); sizes of the
    chevrons, icon and like circle stay literal geometry. */
 
 /* sits directly under the article header image, at the same width */
@@ -17,8 +17,8 @@ main > .section > .content-toolbar-wrapper {
   justify-content: center;
   gap: 0 8%;
   box-sizing: border-box;
-  height: var(--newport-component-content-toolbar-bar-height);
-  padding: 0 var(--newport-component-content-toolbar-bar-padding-inline);
+  height: var(--newport-system-size-bar-height);
+  padding: 0 var(--newport-system-spacing-inset-field);
 }
 
 /* small screens: previous, like, comments, next, all centred */
@@ -38,15 +38,15 @@ main > .section > .content-toolbar-wrapper {
 .content-toolbar .content-toolbar-count {
   display: inline-flex;
   align-items: center;
-  gap: var(--newport-component-content-toolbar-item-gap);
+  gap: var(--newport-system-spacing-gap-snug);
   border: 0;
   padding: 0;
   background: none;
-  color: var(--newport-component-content-toolbar-item-color);
+  color: var(--newport-system-color-text-primary);
   font-family: inherit;
-  font-size: var(--newport-component-content-toolbar-item-font-size);
-  font-weight: var(--newport-component-content-toolbar-item-font-weight);
-  line-height: var(--newport-component-content-toolbar-item-line-height);
+  font-size: var(--newport-system-typography-control-font-size);
+  font-weight: var(--newport-system-typography-body-font-weight);
+  line-height: var(--newport-system-typography-control-line-height);
   text-decoration: none;
   text-transform: uppercase;
   white-space: nowrap;
@@ -61,7 +61,7 @@ main > .section > .content-toolbar-wrapper {
 }
 
 .content-toolbar .content-toolbar-arrow[aria-disabled='true'] {
-  color: var(--newport-component-content-toolbar-disabled-color);
+  color: var(--newport-system-color-text-disabled);
   pointer-events: none;
 }
 
@@ -80,7 +80,7 @@ main > .section > .content-toolbar-wrapper {
   width: 11px;
   height: 11px;
   border: solid currentcolor;
-  border-width: 0 0 var(--newport-component-content-toolbar-arrow-border-width) var(--newport-component-content-toolbar-arrow-border-width);
+  border-width: 0 0 var(--newport-system-border-width-default) var(--newport-system-border-width-default);
   content: '';
   transform: rotate(45deg);
 }
@@ -108,10 +108,10 @@ main > .section > .content-toolbar-wrapper {
   width: 37px;
   height: 37px;
   border-radius: 50%;
-  background-color: var(--newport-component-content-toolbar-liked-background);
+  background-color: var(--newport-system-color-brand-secondary);
   content: '';
   transform: translate(-50%, -50%) scale(0);
-  transition: transform var(--newport-component-content-toolbar-liked-duration) var(--newport-component-content-toolbar-liked-easing);
+  transition: transform var(--newport-system-motion-duration-slow) var(--newport-system-motion-easing-ease);
 }
 
 .content-toolbar .content-toolbar-like[aria-pressed='true']::before {
@@ -120,7 +120,7 @@ main > .section > .content-toolbar-wrapper {
 
 .content-toolbar .content-toolbar-arrow:focus-visible,
 .content-toolbar .content-toolbar-count:focus-visible {
-  outline: var(--newport-component-content-toolbar-focus-outline-width) solid var(--newport-component-content-toolbar-focus-outline-color);
+  outline: var(--newport-system-border-width-default) solid var(--newport-system-color-text-primary);
   outline-offset: 4px;
 }
 
@@ -129,7 +129,7 @@ main > .section > .content-toolbar-wrapper {
   .content-toolbar .content-toolbar-bar {
     justify-content: space-between;
     gap: 0;
-    background-color: var(--newport-component-content-toolbar-bar-background);
+    background-color: var(--newport-system-color-surface-default);
   }
 
   .content-toolbar .content-toolbar-text {
@@ -148,11 +148,11 @@ main > .section > .content-toolbar-wrapper {
   .content-toolbar .content-toolbar-views,
   .content-toolbar .content-toolbar-comments {
     order: 2;
-    margin: 0 var(--newport-component-content-toolbar-item-margin-inline-desktop);
+    margin: 0 var(--newport-system-spacing-gap-field);
   }
 
   .content-toolbar .content-toolbar-like {
     order: 3;
-    margin: 0 var(--newport-component-content-toolbar-item-margin-inline-desktop);
+    margin: 0 var(--newport-system-spacing-gap-field);
   }
 }

@@ -1,4 +1,4 @@
-/* related-articles: design values come from design/tokens.css (component.related-articles);
+/* related-articles: design values come from design/tokens.css (shared system tokens);
    the container width, image geometry and one-off line-heights / offsets stay literal */
 .related-articles {
   max-width: 1050px;
@@ -8,8 +8,8 @@
 
 .related-articles .related-articles-heading {
   margin: 22px 0;
-  color: var(--newport-component-related-articles-heading-color);
-  font-size: var(--newport-component-related-articles-heading-font-size-mobile);
+  color: var(--newport-system-color-text-primary);
+  font-size: var(--newport-system-typography-subheading-font-size-mobile);
   line-height: 36px;
   text-align: center;
 }
@@ -17,7 +17,7 @@
 .related-articles .related-articles-list {
   display: grid;
   grid-template-columns: minmax(0, 1fr);
-  gap: var(--newport-component-related-articles-list-row-gap) var(--newport-component-related-articles-list-column-gap);
+  gap: var(--newport-system-spacing-inset-panel) var(--newport-system-spacing-gap-field);
   margin: 0;
   padding: 0;
   list-style: none;
@@ -53,10 +53,10 @@
   display: flex;
   align-items: center;
   gap: 6px;
-  margin: 0 var(--newport-component-related-articles-count-margin-end) 0 0;
-  color: var(--newport-component-related-articles-count-color);
-  font-size: var(--newport-component-related-articles-count-font-size);
-  font-weight: var(--newport-component-related-articles-count-font-weight);
+  margin: 0 var(--newport-system-spacing-inset-field) 0 0;
+  color: var(--newport-system-color-text-primary);
+  font-size: var(--newport-system-typography-label-font-size);
+  font-weight: var(--newport-system-typography-emphasis-font-weight);
   line-height: 21px;
 }
 
@@ -68,20 +68,20 @@
   display: flex;
   flex: 1;
   flex-direction: column;
-  gap: var(--newport-component-related-articles-body-gap);
+  gap: var(--newport-system-spacing-inset-field);
 }
 
 .related-articles .related-articles-title {
-  margin: var(--newport-component-related-articles-title-margin-top) 0 5px;
-  font-family: var(--newport-component-related-articles-title-font-family);
-  font-size: var(--newport-component-related-articles-title-font-size-mobile);
-  font-weight: var(--newport-component-related-articles-title-font-weight);
+  margin: var(--newport-system-spacing-inset-field) 0 5px;
+  font-family: var(--newport-system-typography-action-font-family);
+  font-size: var(--newport-system-typography-title-small-font-size-mobile);
+  font-weight: var(--newport-system-typography-body-font-weight);
   line-height: 32px;
   text-align: center;
 }
 
 .related-articles .related-articles-title a:any-link {
-  color: var(--newport-component-related-articles-title-color);
+  color: var(--newport-system-color-text-primary);
   text-decoration: none;
 }
 
@@ -93,7 +93,7 @@
 .related-articles .related-articles-description {
   flex: 1;
   margin: 0;
-  font-size: var(--newport-component-related-articles-description-font-size-mobile);
+  font-size: var(--newport-system-typography-body-large-font-size-mobile);
   line-height: 25px;
   text-align: center;
 }
@@ -105,23 +105,23 @@
 
 @media (width >= 768px) {
   .related-articles .related-articles-heading {
-    font-size: var(--newport-component-related-articles-heading-font-size-desktop);
+    font-size: var(--newport-system-typography-subheading-font-size-desktop);
     line-height: 100%;
   }
 
   .related-articles .related-articles-list {
     grid-template-columns: repeat(2, minmax(0, 1fr));
-    padding: 0 var(--newport-component-related-articles-list-padding-inline-desktop);
+    padding: 0 var(--newport-system-spacing-inset-field);
   }
 
   .related-articles .related-articles-title {
-    font-size: var(--newport-component-related-articles-title-font-size-desktop);
+    font-size: var(--newport-system-typography-title-small-font-size-desktop);
     line-height: 36px;
     text-align: left;
   }
 
   .related-articles .related-articles-description {
-    font-size: var(--newport-component-related-articles-description-font-size-desktop);
+    font-size: var(--newport-system-typography-body-large-font-size-desktop);
     line-height: 29px;
     text-align: left;
   }
