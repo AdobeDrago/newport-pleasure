@@ -7,6 +7,7 @@
   margin: 0;
   padding: 20px 9px 24px;
   background: linear-gradient(90deg, #ca9a36 43.48%, #ffe592);
+  /* stylelint-disable-next-line property-no-vendor-prefix -- Safari still needs it for text */
   -webkit-background-clip: text;
   background-clip: text;
   color: transparent;

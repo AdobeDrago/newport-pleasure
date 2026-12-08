@@ -28,7 +28,7 @@
   font-style: normal;
   font-weight: 400;
   font-display: swap;
-  src: url('../fonts/gt-america-black.otf') format('opentype');
+  src: url('../fonts/gt-america-black.woff2') format('woff2'), url('../fonts/gt-america-black.otf') format('opentype');
 }
 
 @font-face {
@@ -45,4 +45,22 @@
   font-weight: 400;
   font-display: swap;
   src: url('../fonts/univers-lt-condensed.woff2') format('woff2');
+}
+
+/* Gotham desktop cut (GothamBook.otf / GothamBold.otf on the source), used by the header
+   rewards points and the rewards status text; narrower than the Gotham SSm (ScreenSmart) faces above */
+@font-face {
+  font-family: GothamBook;
+  font-style: normal;
+  font-weight: 400;
+  font-display: swap;
+  src: url('../fonts/gotham-book-desktop.woff2') format('woff2'), url('../fonts/gotham-book-desktop.otf') format('opentype');
+}
+
+@font-face {
+  font-family: GothamBold;
+  font-style: normal;
+  font-weight: 400;
+  font-display: swap;
+  src: url('../fonts/gotham-bold-desktop.woff2') format('woff2'), url('../fonts/gotham-bold-desktop.otf') format('opentype');
 }

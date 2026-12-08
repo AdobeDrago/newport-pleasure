@@ -48,8 +48,16 @@ body.appear {
   display: block;
 }
 
+/* the header's space is held before the header block loads, so the page never jumps: the 75px
+   nav bar, plus the 50px announcement bar on pages with their own nav (the secure pages).
+   header.js sets --announcement-height to 0 when the bar is closed or the nav has none. */
 header {
   height: var(--nav-height);
+  min-height: calc(75px + var(--header-announcement-space, 0px));
+}
+
+html:has(meta[name="nav"]) {
+  --header-announcement-space: var(--announcement-height, 50px);
 }
 
 header .header,
@@ -417,9 +425,17 @@ main > .section.lounge > .default-content-wrapper p {
 /*
  * Rewards pages (home, catalog).
  * Home sets page metadata template: rewards for the dark green tile behind the panel.
+ * Phones get an 828px-wide WebP copy of the source's 2000px texture (100KB instead of 697KB, the same
+ * at phone resolution); from md the source's own file.
  */
 body.rewards {
-  background-image: url('https://www.newport-pleasure.com/content/dam/newport/website/rewards-program/Newport-Reskin-DarkGreenBackground-D.jpg');
+  background-image: url('./images/rewards-panel-background-mobile.webp');
+}
+
+@media (width >= 768px) {
+  body.rewards {
+    background-image: url('https://www.newport-pleasure.com/content/dam/newport/website/rewards-program/Newport-Reskin-DarkGreenBackground-D.jpg');
+  }
 }
 
 /* single centered line above the panel (Section Metadata style: rewards-notice) */
@@ -433,8 +449,7 @@ main > .section.rewards-notice > .default-content-wrapper {
   padding: 0;
 }
 
-/* stylelint-disable-next-line no-descending-specificity -- different sections / exclusive inputs never match the same element */
-main > .section.rewards-notice p {
+main > .section.rewards-notice > .default-content-wrapper p {
   margin: 0;
   font-size: 15px;
   line-height: 18px;
@@ -446,7 +461,15 @@ main > .section.rewards-panel {
   max-width: 1920px;
   margin: 0 auto;
   padding: 30px 0;
-  background: url('https://www.newport-pleasure.com/content/dam/newport/website/rewards-program/Newport-Reskin-DarkGreenBackground-D.jpg') center / cover;
+
+  /* the phone copy of the texture, as body.rewards above; the source's file from md */
+  background: url('./images/rewards-panel-background-mobile.webp') center / cover;
+}
+
+@media (width >= 768px) {
+  main > .section.rewards-panel {
+    background-image: url('https://www.newport-pleasure.com/content/dam/newport/website/rewards-program/Newport-Reskin-DarkGreenBackground-D.jpg');
+  }
 }
 
 main > .section.rewards-panel > .default-content-wrapper {
@@ -473,18 +496,14 @@ main > .section.rewards-panel > .default-content-wrapper p {
   line-height: 18px;
 }
 
-main > .section.rewards-panel > .default-content-wrapper p:first-child {
-  margin-top: 0;
-}
-
 /* gap above the legal copy, and below it before the panel ends */
-main > .section.rewards-panel > div + .default-content-wrapper {
+main > .section.rewards-panel > :where(div) + .default-content-wrapper {
   margin-top: 53px;
   padding-bottom: 30px;
 }
 
 /* the button row keeps the plain tile spacing */
-main > .section.rewards-panel > div + .default-content-wrapper:has(.button-wrapper) {
+main > .section.rewards-panel > :where(div) + .default-content-wrapper:where(:has(.button-wrapper)) {
   margin-top: 30px;
   padding-bottom: 0;
 }
@@ -526,7 +545,7 @@ main > .section.rewards-panel > .default-content-wrapper p.button-wrapper {
     margin-top: 0;
   }
 
-  main > .section.rewards-notice p,
+  main > .section.rewards-notice > .default-content-wrapper p,
   main > .section.rewards-panel > .default-content-wrapper p {
     font-size: 18px;
     line-height: normal;
@@ -542,12 +561,12 @@ main > .section.rewards-panel > .default-content-wrapper p.button-wrapper {
     line-height: 78.5px;
   }
 
-  main > .section.rewards-panel > div + .default-content-wrapper {
+  main > .section.rewards-panel > :where(div) + .default-content-wrapper {
     margin-top: 99px;
     padding-bottom: 75px;
   }
 
-  main > .section.rewards-panel > div + .default-content-wrapper:has(.button-wrapper) {
+  main > .section.rewards-panel > :where(div) + .default-content-wrapper:where(:has(.button-wrapper)) {
     margin-top: 75px;
     padding-bottom: 0;
   }
@@ -594,11 +613,17 @@ main > .section.lounge-comments h1 {
   letter-spacing: 0.48px;
 }
 
-/* stylelint-disable-next-line no-descending-specificity -- different sections / exclusive inputs never match the same element */
-main > .section.lounge-comments p {
+main > .section.lounge-comments > .default-content-wrapper p {
   margin: 12px 0 0;
   font-size: 15px;
   line-height: 18px;
+}
+
+/* no gap above the first paragraph (the button row keeps its own). In the editor every
+   paragraph is the first child of its own wrapper, so the twin tests the wrapper's position. */
+main > .section.rewards-panel > .default-content-wrapper > p:first-child:not(.button-wrapper),
+main > .section.rewards-panel > .default-content-wrapper > .prosemirror-editor:first-child p:not(.button-wrapper) {
+  margin-top: 0;
 }
 
 @media (width >= 576px) {
@@ -612,7 +637,7 @@ main > .section.lounge-comments p {
     font-size: 90px;
   }
 
-  main > .section.lounge-comments p {
+  main > .section.lounge-comments > .default-content-wrapper p {
     font-size: 18px;
     line-height: normal;
   }

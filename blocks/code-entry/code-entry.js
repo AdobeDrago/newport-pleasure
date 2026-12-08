@@ -9,17 +9,30 @@ function buildBackground(imgs) {
   if (!desktop) return null;
   const picture = document.createElement('picture');
   picture.className = 'code-entry-bg';
-  if (mobile) {
+  // the WebP rendition of an authored image (the wide one has a media query), about a fortieth
+  // of the PNG fallback's weight
+  const webp = (el, wide) => el.closest('picture')
+    ?.querySelector(`source[type="image/webp"]${wide ? '[media]' : ':not([media])'}`)?.srcset;
+  const addSource = (srcset, { media, type } = {}) => {
+    if (!srcset) return;
     const source = document.createElement('source');
-    source.media = '(max-width: 767px)';
-    source.srcset = mobile.currentSrc || mobile.src;
+    if (media) source.media = media;
+    if (type) source.type = type;
+    source.srcset = srcset;
     picture.append(source);
+  };
+  if (mobile) {
+    addSource(webp(mobile, false), { media: '(max-width: 767px)', type: 'image/webp' });
+    addSource(mobile.currentSrc || mobile.src, { media: '(max-width: 767px)' });
   }
+  addSource(webp(desktop, true), { type: 'image/webp' });
   const img = document.createElement('img');
   // the delivered default is 750px wide; the desktop hero spans the full viewport
   img.src = (desktop.currentSrc || desktop.src).replace('width=750', 'width=2000');
   img.alt = '';
   img.loading = 'eager';
+  // the largest thing on the rewards home page: fetch it first
+  img.fetchPriority = 'high';
   picture.append(img);
   return picture;
 }

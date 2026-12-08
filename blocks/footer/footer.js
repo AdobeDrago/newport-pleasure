@@ -14,7 +14,8 @@
 
 import { getMetadata } from '../../scripts/aem.js';
 
-const MOBILE_QUERY = '(width < 576px)';
+// sm breakpoint: the desktop background takes over from 576px (mobile first)
+const DESKTOP_QUERY = '(width >= 576px)';
 
 /**
  * Fetches the footer fragment: the page's `footer` metadata path first, then /content (local
@@ -74,7 +75,7 @@ function firstImg(el) {
 }
 
 /**
- * One <picture> showing the first image, switching to the second on small screens.
+ * One <picture>: the second (small-screen) image by default, the first from the sm breakpoint up.
  * @param {Element[]} pictures
  * @param {string} className
  */
@@ -83,14 +84,27 @@ function buildResponsivePicture(pictures, className) {
   picture.className = className;
   const desktop = firstImg(pictures[0]);
   const mobile = firstImg(pictures[1]);
-  if (mobile) {
+  const addSource = (srcset, { media, type } = {}) => {
+    if (!srcset) return;
     const source = document.createElement('source');
-    source.media = MOBILE_QUERY;
-    source.srcset = mobile.src;
+    if (media) source.media = media;
+    if (type) source.type = type;
+    source.srcset = srcset;
     picture.append(source);
+  };
+  // the WebP renditions of an authored picture: the wide one (it has a media query) or the small
+  const webp = (el, wide) => el?.querySelector(`source[type="image/webp"]${wide ? '[media]' : ':not([media])'}`)
+    ?.srcset;
+  // the small-screen image is the default; the desktop one is a source from sm up
+  if (desktop && mobile) {
+    addSource(webp(pictures[0], true), { media: DESKTOP_QUERY, type: 'image/webp' });
+    addSource(desktop.src, { media: DESKTOP_QUERY });
   }
-  if (desktop) {
-    const img = desktop.cloneNode();
+  const base = mobile || desktop;
+  if (base) {
+    // the same size as the image itself, as WebP
+    addSource(webp(mobile ? pictures[1] : pictures[0], false), { type: 'image/webp' });
+    const img = base.cloneNode();
     img.loading = 'lazy';
     picture.append(img);
   }
@@ -105,8 +119,12 @@ function buildNav(section) {
     a.target = '_blank';
     a.rel = 'noreferrer noopener';
   });
-  // each authored list is its own row of links
-  nav.append(...section.querySelectorAll('ul, ol'));
+  // each authored list is its own row of links; with two or more, the first is the bold row
+  // top-level lists only: a sub-list stays inside its parent's item
+  const lists = [...section.querySelectorAll('ul, ol')]
+    .filter((list) => !list.parentElement.closest('ul, ol'));
+  if (lists.length > 1) lists[0].classList.add('footer-nav-primary');
+  nav.append(...lists);
   return nav;
 }
 
