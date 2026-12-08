@@ -1,5 +1,5 @@
 import { addFloatingLabel, buildForm } from '../../scripts/form-fields.js';
-import { signIn } from '../../scripts/login-api.js';
+import { isLoggedIn, signIn } from '../../scripts/login-api.js';
 
 const EMAIL_PATTERN = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
 const REMEMBER_COOKIE = 'remember-me';
@@ -53,7 +53,7 @@ export function describeFailure(code) {
 /**
  * Where to go after a sign-in: the `resource` parameter (the page the visitor was after), else
  * the signed-in homepage. The middleware's own `redirectTo` is not used: it names pages of the
- * live site. The page's own parameters are kept, plus `loginsuccess`. Only pages of this site
+ * live site. The page's own parameters are kept, except the sign-in ones. Only pages of this site
  * are allowed.
  * @param {string} target
  * @param {{search: string, origin: string}} location
@@ -70,7 +70,6 @@ export function redirectUrl(target, location) {
   // the live site's pages end in .html, the pages here do not
   url.pathname = url.pathname.replace(/\.html$/, '');
   new URLSearchParams(location.search).forEach((value, name) => url.searchParams.set(name, value));
-  url.searchParams.set('loginsuccess', 'true');
   DROPPED_PARAMS.forEach((name) => url.searchParams.delete(name));
   url.searchParams.sort();
   return `${url.pathname}${url.search}${url.hash}`;
@@ -273,6 +272,14 @@ export default function decorate(block) {
     && params.get('j_reason') !== 'session_timed_out') {
     showFailure(alert, params.get('j_reason_code'), resetUrl);
   }
+
+  // a visitor who is already logged in has no use for this page; if the status cannot be found
+  // out, the form stays
+  isLoggedIn().then((loggedIn) => {
+    if (loggedIn) {
+      window.location.replace(redirectUrl(params.get('resource') || SIGNED_IN_PAGE, window.location));
+    }
+  }).catch(() => {});
 
   // the LOGIN link acts as the submit button
   cta.setAttribute('role', 'button');

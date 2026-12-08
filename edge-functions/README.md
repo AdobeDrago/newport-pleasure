@@ -6,6 +6,7 @@ AEM Edge Functions (Fastly Compute) that proxy the login and registration APIs f
 |---|---|
 | `POST /login` | JSON body `{ j_username, j_password }` plus a `site-key` header. Proxies to the upstream login API. Of the cookies it sets, only the session cookie `aem-login-user` is passed on (one `Set-Cookie` per cookie, without `Domain`, 90 days unless the API sets an expiry). |
 | `POST /login/status` | `site-key` header; the visitor's `aem-login-user` cookie is passed on to the API (the page cannot read it). Answers `{ status: "LOGGED_IN" \| "NOT_LOGGED_IN" }`. The identity token the API also returns is not passed on. |
+| `GET /secure`, `GET /secure/*` | The secure pages. Only a visitor whose `aem-login-user` cookie the login API accepts gets the page, fetched from the site origin (`EDS_ORIGIN`) and never cached. Anyone else gets a 302 to `/?resource=<page>` (a 401 for images and data files). The content is not read from the origin before the check. |
 | `POST /registration/login-page` | Query parameters `regEmail` and `regFirstName`. Checks whether a user already exists. |
 
 All responses are `Cache-Control: no-store`. Any other method or path returns 404.
