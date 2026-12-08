@@ -12,7 +12,7 @@ import {
   buildBlock,
 } from './aem.js';
 import loadDesignTokens from './design-tokens.js';
-import requireLogin from './secure-guard.js';
+import requireLogin, { isSecurePath } from './secure-guard.js';
 
 if (window.trustedTypes && window.trustedTypes.createPolicy) {
   const innerTT = window.trustedTypes.createPolicy('tt-inner', {
@@ -191,6 +191,13 @@ function preloadPanelBackground(main) {
  */
 async function loadEager(doc) {
   document.documentElement.lang = 'en';
+  // only the secure pages have a header: elsewhere it is hidden before it can take any space
+  if (isSecurePath(window.location.pathname)) {
+    document.documentElement.classList.add('secure-page');
+  } else {
+    const header = doc.querySelector('body > header');
+    if (header) header.hidden = true;
+  }
   decorateTemplateAndTheme();
   // rewards pages are for members: the gate checks in the background (the header shares its
   // membership request) and sends anyone else to the sign-up page
@@ -225,7 +232,7 @@ async function loadEager(doc) {
  * @param {Element} doc The container element
  */
 async function loadLazy(doc) {
-  loadHeader(doc.querySelector('body > header'));
+  if (isSecurePath(window.location.pathname)) loadHeader(doc.querySelector('body > header'));
 
   const main = doc.querySelector('main');
   await loadSections(main);
