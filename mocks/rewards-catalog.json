@@ -1,0 +1,37 @@
+{
+  "lookupResult": {
+    "success": true,
+    "data": [
+      {
+        "id": 7264,
+        "name": "Newport Mobile Coupon",
+        "points": 550,
+        "image_url": "https://s7d2.scene7.com/is/image/reynoldsamerican/newport-catalog-coupon",
+        "content": {
+          "tile_title": "Newport Mobile Coupon",
+          "item_variant": "550,1100,1650",
+          "item_group": "rjr_coupon",
+          "item_order": 2,
+          "issuance_item_data": {
+            "image_url": "https://s7d2.scene7.com/is/image/reynoldsamerican/newport-catalog-coupon"
+          }
+        }
+      },
+      {
+        "id": 9136,
+        "name": "Prepaid Mastercard®",
+        "points": 5000,
+        "image_url": "https://s7d2.scene7.com/is/image/reynoldsamerican/Mastercard_Prepaid_Card",
+        "content": {
+          "tile_title": "Prepaid Mastercard®",
+          "item_variant": "5000,10000,25000",
+          "item_group": "giftcard",
+          "item_order": 1,
+          "issuance_item_data": {
+            "image_url": "https://s7d2.scene7.com/is/image/reynoldsamerican/Mastercard_Prepaid_Card"
+          }
+        }
+      }
+    ]
+  }
+}

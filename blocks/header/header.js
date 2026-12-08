@@ -1,10 +1,16 @@
 import { getMetadata } from '../../scripts/aem.js';
+import { membership, BALANCE_EVENT, MEMBERSHIP_EVENT } from '../../scripts/rewards-api.js';
+import { formatPoints, POINTS_LABEL } from '../../scripts/rewards-ui.js';
 import { loadFragment } from '../fragment/fragment.js';
 
-// media query match that indicates mobile/tablet width
-const isDesktop = window.matchMedia('(min-width: 992px)');
+// the full link bar starts at the xl breakpoint; below it the menu button layout is used
+const isDesktop = window.matchMedia('(width >= 1200px)');
 
 const ANNOUNCEMENT_KEY = 'announcement-closed';
+// fragment with the rewards-status block opened by the Rewards button (page metadata overrides it)
+const REWARDS_STATUS_PATH = '/secure/fragments/rewards-status';
+// closes the Rewards menu (set once it is built), so the mobile menu never opens on top of it
+let closeRewardsMenu = () => {};
 
 /**
  * Builds the warning block shown at the foot of the mobile menu panel:
@@ -87,6 +93,7 @@ function toggleMenu(nav, forceExpanded = null) {
     document.body.style.overflowY = '';
   } else {
     if (expanded) {
+      closeRewardsMenu();
       placePanel(nav);
       addPanelWarnings(nav);
     }
@@ -194,6 +201,154 @@ function buildAnnouncement(section) {
   });
   bar.append(content, close);
   return bar;
+}
+
+/**
+ * The member's Rewards button and the rewards-status menu (a fragment) it opens under the nav bar.
+ * @param {Element} nav The nav element
+ * @param {Element} navWrapper The nav bar
+ * @param {Element} status The rewards-status block
+ * @param {string} text The button label ("Rewards")
+ * @returns {{button: Element, setPoints: (points: number) => void}}
+ */
+function buildRewardsMenu(nav, navWrapper, status, text) {
+  const button = document.createElement('button');
+  button.type = 'button';
+  button.className = 'nav-rewards-button';
+  button.setAttribute('aria-expanded', 'false');
+  button.setAttribute('aria-controls', 'nav-rewards-panel');
+  const label = document.createElement('span');
+  label.className = 'nav-rewards-label';
+  label.textContent = text;
+  const points = document.createElement('span');
+  points.className = 'nav-rewards-points';
+  button.append(label, points);
+
+  const panel = document.createElement('div');
+  panel.id = 'nav-rewards-panel';
+  panel.className = 'nav-rewards-panel';
+  panel.hidden = true;
+  panel.append(status);
+  navWrapper.append(panel);
+
+  // from lg the 375px menu lines up with the right edge of the button
+  const place = () => {
+    const right = navWrapper.getBoundingClientRect().right - button.getBoundingClientRect().right;
+    panel.style.setProperty('--nav-rewards-right', `${Math.max(0, Math.round(right))}px`);
+  };
+  const toggle = (open) => {
+    // the mobile menu and the Rewards menu share the space under the nav bar
+    if (open && nav.getAttribute('aria-expanded') === 'true') toggleMenu(nav, false);
+    panel.hidden = !open;
+    button.setAttribute('aria-expanded', open ? 'true' : 'false');
+    if (open) place();
+  };
+  closeRewardsMenu = () => toggle(false);
+  const close = status.querySelector('.rewards-status-close');
+  button.addEventListener('click', (event) => {
+    const open = panel.hidden;
+    toggle(open);
+    // opened from the keyboard (no pointer): the menu sits after the nav in the page, so focus
+    // moves into it; Escape and its close button bring focus back to this button
+    if (open && event.detail === 0 && close) close.focus();
+  });
+  if (close) {
+    close.addEventListener('click', () => {
+      toggle(false);
+      button.focus();
+    });
+  }
+  // a click anywhere else closes it, as on the live site
+  document.addEventListener('click', (event) => {
+    const inside = panel.contains(event.target) || button.contains(event.target);
+    if (!panel.hidden && !inside) toggle(false);
+  });
+  window.addEventListener('keydown', (event) => {
+    if (event.code === 'Escape' && !panel.hidden) {
+      toggle(false);
+      button.focus();
+    }
+  });
+  window.addEventListener('resize', () => { if (!panel.hidden) place(); });
+  return {
+    button,
+    setPoints: (value) => { points.textContent = `${formatPoints(value)} ${POINTS_LABEL}`; },
+  };
+}
+
+/**
+ * The Rewards control, as on the live site: members get a button with their points balance that
+ * opens the rewards-status menu under the nav bar; non-members get its Join Rewards link instead,
+ * and no Enter Code. A sign-up on the page switches it to the member button at once, with the
+ * sign-up's points, and a redeem refreshes the balance. While the balance loads the authored
+ * Rewards link stays (marked busy); when the menu or the balance cannot be loaded, it stays.
+ * @param {Element} nav The nav element
+ * @param {Element} navWrapper The nav bar
+ */
+async function decorateRewardsStatus(nav, navWrapper) {
+  const item = nav.querySelector('.nav-tools .nav-rewards');
+  if (!item) return;
+  const text = item.textContent.trim() || 'Rewards';
+  const code = nav.querySelector('.nav-tools .nav-code');
+  const source = getMetadata('rewards-status') || REWARDS_STATUS_PATH;
+  const path = new URL(source, window.location).pathname;
+  // listen before waiting: a sign-up can finish while the menu and balance are still loading,
+  // and the membership read before it would otherwise show Join Rewards to a new member
+  let ready = null;
+  let signedUp = null;
+  window.addEventListener(MEMBERSHIP_EVENT, (event) => {
+    if (!event.detail?.member) return;
+    if (ready) ready(event.detail);
+    else signedUp = event.detail;
+  });
+  window.addEventListener(BALANCE_EVENT, () => { if (ready) ready(null); });
+
+  item.setAttribute('aria-busy', 'true');
+  const [fragment, loaded] = await Promise.all([
+    loadFragment(path).catch(() => null),
+    membership().catch(() => null),
+  ]);
+  item.removeAttribute('aria-busy');
+  const status = fragment && fragment.querySelector('.rewards-status');
+  const member = signedUp || loaded;
+  if (!status || !member) return;
+
+  let menu = null;
+  const showMember = (points) => {
+    if (!menu) menu = buildRewardsMenu(nav, navWrapper, status, text);
+    menu.setPoints(points);
+    if (!item.contains(menu.button)) {
+      item.replaceChildren(menu.button);
+      item.classList.remove('nav-rewards-guest');
+      item.classList.add('nav-rewards-member');
+      if (code) code.hidden = false;
+    }
+  };
+  const showGuest = () => {
+    const join = status.querySelector('.rewards-status-join a');
+    if (!join) return;
+    const link = join.cloneNode(true);
+    link.className = 'nav-rewards-join';
+    item.replaceChildren(link);
+    item.classList.add('nav-rewards-guest');
+    if (code) code.hidden = true;
+  };
+  // the current balance, read again (after a sign-up or a redeem)
+  const refresh = () => membership()
+    .then((latest) => {
+      if (latest.member) showMember(latest.points);
+    })
+    .catch(() => {});
+  if (member.member) showMember(member.points);
+  else showGuest();
+  if (signedUp) refresh();
+
+  // a sign-up shows the member button straight away with the sign-up's points, then the real
+  // balance; a redeem (no detail) only refreshes the balance of a member
+  ready = (detail) => {
+    if (detail) showMember(detail.points);
+    if (detail || menu) refresh();
+  };
 }
 
 /**
@@ -315,4 +470,6 @@ export default async function decorate(block) {
   navWrapper.append(nav);
   if (announcement) block.append(announcement);
   block.append(navWrapper);
+  // not awaited: the header shows at once and the Rewards control updates when the balance is in
+  decorateRewardsStatus(nav, navWrapper);
 }

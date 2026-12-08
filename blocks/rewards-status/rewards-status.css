@@ -1,0 +1,260 @@
+/*
+ * rewards-status. Measured on www.newport-pleasure.com (header Rewards menu, rewardstatus
+ * component). Mobile first: the card grows 2px shorter from the lg breakpoint (992px).
+ */
+
+.rewards-status {
+  color: var(--newport-component-rewards-status-color);
+  font-family: var(--newport-component-rewards-status-text-font-family);
+  letter-spacing: 0.48px;
+}
+
+.rewards-status p {
+  margin: 0;
+}
+
+/* gold card */
+.rewards-status .rewards-status-card {
+  position: relative;
+  isolation: isolate;
+  display: flex;
+  flex-direction: column;
+  padding: 16px 8px 0 10px;
+}
+
+.rewards-status .rewards-status-background {
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+}
+
+.rewards-status .rewards-status-background img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: center bottom;
+}
+
+/* the close button is only shown where the card opens as a menu (the header) */
+.rewards-status .rewards-status-close {
+  display: none;
+  align-self: flex-end;
+  width: 11px;
+  height: 11px;
+  padding: 0;
+  border: 0;
+  background-color: var(--newport-component-rewards-status-title-color);
+  cursor: pointer;
+  mask: url('/icons/close.svg') center / 11px 11px no-repeat;
+}
+
+.rewards-status .rewards-status-balance {
+  display: flex;
+  flex-direction: column;
+}
+
+.rewards-status .rewards-status-balance[hidden] {
+  display: none;
+}
+
+/* tier row (Current Tier, then the days left), measured from the live rewardstatus tier row.
+   Newport has one tier, so the live site always hides it; the `tier` option shows it. */
+.rewards-status .rewards-status-tier {
+  display: none;
+}
+
+.rewards-status.tier .rewards-status-tier:not([hidden]) {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin: 20px 0 10px;
+  font-family: var(--newport-component-rewards-status-tier-font-family);
+  font-weight: 400;
+}
+
+.rewards-status .rewards-status-tier-current {
+  display: flex;
+  flex-direction: column;
+  font-size: var(--newport-component-rewards-status-tier-font-size);
+  line-height: 15px;
+}
+
+.rewards-status .rewards-status-tier-label {
+  line-height: 150%;
+}
+
+/* gold text, as the live tier name and time */
+.rewards-status .rewards-status-tier-name,
+.rewards-status .rewards-status-tier-time {
+  background: linear-gradient(90deg, var(--newport-component-rewards-status-tier-accent-start) 43.48%, var(--newport-component-rewards-status-tier-accent-end));
+  /* stylelint-disable-next-line property-no-vendor-prefix -- Safari still needs it for text */
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+}
+
+.rewards-status .rewards-status-tier-name {
+  line-height: 100%;
+  text-transform: uppercase;
+}
+
+.rewards-status .rewards-status-tier-expiry {
+  display: flex;
+  align-items: center;
+}
+
+.rewards-status .rewards-status-tier-expiry[hidden] {
+  display: none;
+}
+
+.rewards-status .rewards-status-tier-icon {
+  width: 25px;
+  height: 25px;
+  background: url('./clock.svg') center no-repeat;
+}
+
+.rewards-status .rewards-status-tier-time {
+  display: flex;
+  flex-direction: column;
+  margin-left: 3px;
+  font-size: var(--newport-component-rewards-status-tier-time-font-size);
+  line-height: normal;
+}
+
+.rewards-status .rewards-status-tier-text {
+  font-style: italic;
+}
+
+.rewards-status .rewards-status-tier-days {
+  align-self: flex-end;
+  font-size: var(--newport-component-rewards-status-tier-days-font-size);
+  font-weight: 700;
+}
+
+.rewards-status .rewards-status-title {
+  align-self: center;
+  margin: 0 0 21px;
+  color: var(--newport-component-rewards-status-title-color);
+  font-family: var(--newport-component-rewards-status-title-font-family);
+  font-size: 20px;
+  font-weight: var(--newport-component-rewards-status-font-weight);
+  line-height: normal;
+  letter-spacing: inherit;
+  text-transform: uppercase;
+}
+
+/* "900 PTS", nudged right of centre as on the source */
+.rewards-status .rewards-status-points {
+  position: relative;
+  left: 30px;
+  display: flex;
+  align-self: center;
+  gap: 22px;
+  min-height: 78px;
+  text-transform: uppercase;
+}
+
+.rewards-status .rewards-status-number {
+  font-family: var(--newport-component-rewards-status-number-font-family);
+  font-size: 90px;
+  font-style: italic;
+  font-weight: var(--newport-component-rewards-status-number-font-weight);
+  line-height: 57px;
+  text-shadow: 0 4px 6px var(--newport-component-rewards-status-number-shadow-color);
+}
+
+.rewards-status .rewards-status-unit {
+  align-self: center;
+  margin: 0 12px 0 0;
+  font-family: var(--newport-component-rewards-status-unit-font-family);
+  font-size: 22px;
+  line-height: normal;
+  letter-spacing: 2.2px;
+}
+
+.rewards-status .rewards-status-earn {
+  display: flex;
+  box-sizing: border-box;
+  align-items: center;
+  align-self: center;
+  height: 32px;
+  margin: 15px 0 10px;
+  padding: 5px 25px 6px;
+  border-radius: 8px;
+  background: linear-gradient(90deg, var(--newport-component-rewards-status-earn-background-start), var(--newport-component-rewards-status-earn-background-end));
+  color: var(--newport-component-rewards-status-earn-color);
+  font-family: var(--newport-component-rewards-status-title-font-family);
+  font-size: 12px;
+  font-weight: var(--newport-component-rewards-status-font-weight);
+  line-height: normal;
+  letter-spacing: var(--newport-component-rewards-status-earn-letter-spacing);
+  text-decoration: none;
+  text-transform: uppercase;
+  white-space: nowrap;
+}
+
+.rewards-status .rewards-status-earn:hover,
+.rewards-status .rewards-status-earn:focus-visible {
+  color: var(--newport-component-rewards-status-earn-color);
+  text-decoration: none;
+}
+
+.rewards-status .rewards-status-error {
+  padding: 20px 10px 30px;
+  color: var(--newport-component-rewards-status-title-color);
+  font-size: 13px;
+  line-height: 16px;
+  text-align: center;
+}
+
+.rewards-status .rewards-status-error[hidden] {
+  display: none;
+}
+
+/* Rewards Home / Catalog / Activity Log */
+.rewards-status .rewards-status-tabs {
+  display: flex;
+  background-color: var(--newport-component-rewards-status-tabs-background);
+}
+
+.rewards-status .rewards-status-tab {
+  display: flex;
+  flex: 1 1 0%;
+  align-items: center;
+  justify-content: center;
+  box-sizing: border-box;
+  min-height: 60px;
+  padding: 10px;
+  color: var(--newport-component-rewards-status-color);
+  font-size: 12px;
+  font-weight: normal;
+  line-height: 18px;
+  letter-spacing: -0.264px;
+  text-align: center;
+  text-decoration: none;
+  text-transform: uppercase;
+}
+
+.rewards-status .rewards-status-tab:hover,
+.rewards-status .rewards-status-tab.active {
+  background-color: var(--newport-component-rewards-status-tab-active-background);
+  color: var(--newport-component-rewards-status-color);
+  text-decoration: none;
+}
+
+.rewards-status .rewards-status-join[hidden] {
+  display: none;
+}
+
+@media (width >= 768px) {
+  .rewards-status {
+    letter-spacing: var(--newport-component-rewards-status-letter-spacing);
+  }
+}
+
+@media (width >= 992px) {
+  .rewards-status .rewards-status-points {
+    min-height: 76px;
+  }
+}

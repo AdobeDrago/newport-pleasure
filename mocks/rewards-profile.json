@@ -1,0 +1,13 @@
+{
+  "lookupResult": {
+    "success": true,
+    "data": {
+      "balance": 875,
+      "top_tier_name": "Base Tier",
+      "top_tier_expiration_date": "2027-12-31T23:59:59Z",
+      "member_attributes": {
+        "pack_points_month": 0
+      }
+    }
+  }
+}

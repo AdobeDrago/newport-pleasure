@@ -158,17 +158,51 @@ export function decorateMain(main) {
 }
 
 /**
+ * On phones the rewards panel background is the largest thing on screen when the panel opens the
+ * page (under the sub-navigation and notice line, as on the catalog), but the browser only finds
+ * it once the stylesheet applies: ask for it straight away. Lower down the page it would hold up
+ * what is.
+ * @param {Element} main
+ */
+function preloadPanelBackground(main) {
+  if (window.matchMedia('(width >= 768px)').matches) return;
+  // published pages carry a section's style classes already; where a section-metadata block is
+  // still in the markup, it adds them only when the section loads, so read its Style row
+  const hasStyle = (section, style) => section.classList.contains(style)
+    || [...section.querySelectorAll('.section-metadata > div')].some((row) => (
+      /^style$/i.test(row.children[0]?.textContent.trim() || '')
+      && (row.children[1]?.textContent || '').split(',').some((v) => v.trim().toLowerCase().replace(/\s+/g, '-') === style)));
+  const onlySubnav = (section) => [...section.children]
+    .every((child) => child.classList.contains('subnav-wrapper'));
+  const first = [...main.querySelectorAll(':scope > .section')]
+    .find((section) => !onlySubnav(section) && !hasStyle(section, 'rewards-notice'));
+  if (!first || !hasStyle(first, 'rewards-panel')) return;
+  const link = document.createElement('link');
+  link.rel = 'preload';
+  link.as = 'image';
+  link.href = `${window.hlx.codeBasePath}/styles/images/rewards-panel-background-mobile.webp`;
+  link.fetchPriority = 'high';
+  document.head.append(link);
+}
+
+/**
  * Loads everything needed to get to LCP.
  * @param {Element} doc The container element
  */
 async function loadEager(doc) {
   document.documentElement.lang = 'en';
   decorateTemplateAndTheme();
+  // rewards pages are for members: the gate checks in the background (the header shares its
+  // membership request) and sends anyone else to the sign-up page
+  if (/^(\/content)?\/secure\/rewards(\/|\.html|$)/.test(window.location.pathname)) {
+    import('./rewards-gate.js').then((gate) => gate.default()).catch(() => {});
+  }
   // tokens load in parallel with decoration; the page is revealed once they are in
   const tokensReady = loadDesignTokens().catch(() => {});
   const main = doc.querySelector('main');
   if (main) {
     decorateMain(main);
+    preloadPanelBackground(main);
     await tokensReady;
     // a secure page stays hidden until the visitor is known to be logged in
     if (!await requireLogin()) return;
