@@ -1,0 +1,20 @@
+/* Section layout (full bleed, image at 100% width) lives in styles/styles.css.
+   Values measured on www.newport-pleasure.com/secure/rewards/games/leaderboard.html
+   (cmp-section--image-height header section), 2026-12-08. */
+.image {
+  overflow: hidden;
+}
+
+.image picture {
+  display: block;
+}
+
+/* phones: the mobile art keeps its 500px design width, centred and cropped at the sides */
+@media (width < 576px) {
+  main .section .image.image-art-directed img {
+    width: max(100%, 500px);
+    max-width: none;
+    margin-left: 50%;
+    transform: translateX(-50%);
+  }
+}
