@@ -194,8 +194,13 @@ function renderComment(c) {
   if (when.iso) time.setAttribute('datetime', when.iso);
 
   const likes = Number(c.likes) || 0;
-  const meta = el('p', 'comments-likes', String(likes));
-  meta.setAttribute('aria-label', `${likes} ${likes === 1 ? 'like' : 'likes'}`);
+  const count = el('p', 'comments-likes', String(likes));
+  count.setAttribute('aria-label', `${likes} ${likes === 1 ? 'like' : 'likes'}`);
+  // "1 • Reply", as on the live page; replying is not wired yet (static look only)
+  const reply = el('button', 'comments-reply', 'Reply');
+  reply.type = 'button';
+  const meta = el('div', 'comments-actions');
+  meta.append(count, reply);
 
   body.append(head, time, el('p', 'comments-text', c.content || ''), meta);
   item.append(avatarImage(c.avatarPath), body);
