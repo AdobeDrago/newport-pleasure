@@ -10,7 +10,7 @@ main > .section:has(> div > .comments) > div {
   box-sizing: border-box;
   max-width: var(--newport-system-layout-container-narrow, 920px);
   margin: 0 auto;
-  padding: var(--newport-reference-spacing-31, 31px) var(--newport-system-spacing-inset-medium, 18px) 0px;
+  padding: var(--newport-reference-spacing-31, 31px) var(--newport-system-spacing-inset-medium, 18px) 0;
   background: var(--newport-system-color-surface-default, #000);
   color: var(--newport-system-color-text-primary, #fff);
 }
