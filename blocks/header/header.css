@@ -30,8 +30,10 @@ html:has(meta[name="nav"]) header {
   min-height: calc(75px + var(--announcement-height, 50px));
 }
 
-/* no navigation after all (public pages, or a nav that could not be loaded): no room */
-html header.header-no-nav {
+/* no navigation after all (public pages, or a nav that could not be loaded): no room. The
+   :has() selector repeats so this outweighs the room held for a page naming its nav */
+html header.header-no-nav,
+html:has(meta[name="nav"]) header.header-no-nav {
   min-height: 0;
 }
 

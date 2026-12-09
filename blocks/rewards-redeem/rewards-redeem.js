@@ -44,7 +44,7 @@
 
 import {
   catalog, fulfilledCode, membership, openCouponWallet, redeem, reward, isMock, smsOptIn,
-  textSubscription,
+  textSubscription, DEFAULT_ERROR,
 } from '../../scripts/rewards-api.js';
 import createRewardsDialog from '../../scripts/rewards-dialog.js';
 import { loginUrl } from '../../scripts/secure-guard.js';
@@ -463,6 +463,11 @@ function smsSignup(parts) {
   Object.assign(agree, { type: 'checkbox', name: 'consent', required: true });
   const consentCopy = el('span', `${PREFIX}-sms-consent-text`);
   if (consentText) consentCopy.append(...[...consentText.cloneNode(true).childNodes]);
+  // the terms open beside the page: following them must not lose the redeem result
+  consentCopy.querySelectorAll('a[href]').forEach((a) => {
+    a.target = '_blank';
+    a.rel = 'noopener noreferrer';
+  });
   consent.append(agree, consentCopy);
   const consentError = el('p', `${PREFIX}-sms-error`, SMS_TEXT.consentError);
   consentError.hidden = true;
@@ -537,7 +542,15 @@ function buildSuccess(item, parts, smsParts) {
       receiptLine(receipt, 'Reward', item.title);
       receiptLine(receipt, 'Points redeemed', `${formatPoints(selection.points)} ${POINTS_LABEL}`);
       const balance = receiptLine(receipt, 'Remaining balance', '…');
-      remaining.then((points) => { balance.textContent = `${formatPoints(points)} ${POINTS_LABEL}`; });
+      remaining.then((points) => {
+        // no balance to show (it could not be read before or after redeeming): no line
+        if (points === null || !Number.isFinite(points)) {
+          balance.previousElementSibling?.remove();
+          balance.remove();
+          return;
+        }
+        balance.textContent = `${formatPoints(points)} ${POINTS_LABEL}`;
+      });
       receiptLine(receipt, 'Date', new Date().toLocaleDateString('en-US', { year: 'numeric', month: 'long', day: 'numeric' }));
       receiptLine(receipt, 'Confirmation', claim.confirmation);
       const email = claim.email
@@ -592,8 +605,10 @@ function buildFailure(item, parts) {
       const failure = FAILURES[result.kind] || FAILURES.server;
       const retryLabel = canRetry(failure, hasValues);
       retry.textContent = retryLabel;
-      // as on the live site, the service's own message heads the view
-      heading.textContent = failure.heading || result.errorMessage || parts.heading || 'Sorry! An error occured!';
+      // as on the live site, the service's own message heads the view (redeem() stands in
+      // DEFAULT_ERROR when it sends none: the authored heading is used then)
+      const serviceMessage = result.errorMessage !== DEFAULT_ERROR ? result.errorMessage : '';
+      heading.textContent = failure.heading || serviceMessage || parts.heading || 'Sorry! An error occured!';
       title.textContent = selection.label;
       guidance.textContent = failure.text;
       const links = [
@@ -698,7 +713,7 @@ async function load(block, content) {
       view.button.disabled = true;
       // the balance is read again after a redeem; without it, the cost comes off the old one
       const remaining = membership().then((member) => member.points)
-        .catch(() => Math.max(0, points - chosen.points));
+        .catch(() => (Number.isFinite(points) ? Math.max(0, points - chosen.points) : null));
       // a digital item's code comes from its fulfilment, which can take a moment
       const code = item.group === COUPON_GROUP ? null
         : fulfilledCode({ rewardId: item.id, externalId: chosen.externalId, since: sentAt });

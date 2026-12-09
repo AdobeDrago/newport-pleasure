@@ -2,7 +2,6 @@ import { getMetadata } from '../../scripts/aem.js';
 import { membership, BALANCE_EVENT, MEMBERSHIP_EVENT } from '../../scripts/rewards-api.js';
 import { formatPoints, POINTS_LABEL } from '../../scripts/rewards-ui.js';
 import { loadFragment } from '../fragment/fragment.js';
-import { isSecurePath } from '../../scripts/secure-guard.js';
 
 // the full link bar starts at the xl breakpoint; below it the menu button layout is used
 const isDesktop = window.matchMedia('(width >= 1200px)');
@@ -328,7 +327,6 @@ async function decorateRewardsStatus(nav, navWrapper) {
   let menu = null;
   // whether the last read of the balance failed: opening the menu tries again
   let failed = !member;
-  let refresh = () => {};
   const showMember = (points) => {
     if (!menu) {
       menu = buildRewardsMenu(nav, navWrapper, status, text, () => {
@@ -349,12 +347,15 @@ async function decorateRewardsStatus(nav, navWrapper) {
     if (!join) return;
     const link = join.cloneNode(true);
     link.className = 'nav-rewards-join';
+    // the Rewards menu may be open (a retry found a visitor who is not a member): close it first,
+    // its button is going away
+    closeRewardsMenu();
     item.replaceChildren(link);
     item.classList.add('nav-rewards-guest');
     if (code) code.hidden = true;
   };
   // the current balance, read again (after a sign-up, a redeem or a failed read)
-  refresh = () => membership()
+  const refresh = () => membership()
     .then((latest) => {
       const wasFailed = failed;
       failed = false;
@@ -386,7 +387,8 @@ export default async function decorate(block) {
   // load nav as fragment: the page's `nav` metadata, else, as on the live site, the member
   // navigation on secure pages and none on the public ones (sign-in, sign-up)
   const navMeta = getMetadata('nav');
-  const secure = isSecurePath(window.location.pathname.replace(/^\/content(?=\/)/, '').replace(/\.html$/, ''));
+  // scripts.js marks secure pages before any block loads
+  const secure = document.documentElement.classList.contains('secure-page');
   let navPath = null;
   if (navMeta) navPath = new URL(navMeta, window.location).pathname;
   else if (secure) navPath = SECURE_NAV_PATH;
