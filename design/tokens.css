@@ -1127,7 +1127,6 @@
   --newport-component-rewards-history-head-background: var(--newport-system-color-surface-reward-tab-active);
   --newport-component-rewards-history-row-background: var(--newport-system-color-surface-reward-panel-end);
   --newport-component-rewards-history-rule: var(--newport-system-color-surface-reward-tabs);
-  --newport-component-rewards-history-subtle-color: var(--newport-system-color-text-subtle);
   --newport-component-rewards-history-earned-color: var(--newport-system-color-action-reward-background-end);
   --newport-component-rewards-history-gold-start: var(--newport-system-color-action-reward-background-start);
   --newport-component-rewards-history-gold-end: var(--newport-system-color-action-reward-background-end);
