@@ -815,3 +815,36 @@
     font-size: 20px;
   }
 }
+
+/*
+ * While the reward loads: the room the reward view takes, so the footer does not jump when it
+ * arrives. The smallest height of each layout (measured with a gift card; coupons are taller),
+ * so the block only ever grows. At the end of the file, after every other block rule.
+ */
+.rewards-redeem.rewards-redeem-loading {
+  min-height: 960px;
+}
+
+@media (width >= 414px) {
+  .rewards-redeem.rewards-redeem-loading {
+    min-height: 830px;
+  }
+}
+
+@media (width >= 576px) {
+  .rewards-redeem.rewards-redeem-loading {
+    min-height: 770px;
+  }
+}
+
+@media (width >= 768px) {
+  .rewards-redeem.rewards-redeem-loading {
+    min-height: 935px;
+  }
+}
+
+@media (width >= 992px) {
+  .rewards-redeem.rewards-redeem-loading {
+    min-height: 780px;
+  }
+}

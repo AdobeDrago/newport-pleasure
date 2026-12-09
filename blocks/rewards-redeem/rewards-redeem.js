@@ -715,8 +715,11 @@ export default function decorate(block) {
     document.head.append(preconnect);
   }
   // not awaited: the page carries on loading while the reward is fetched
+  // while the reward loads, the block keeps the room it will take, so the footer below does
+  // not jump when it arrives
+  block.classList.add(`${PREFIX}-loading`);
   load(block, content).catch((e) => {
     // eslint-disable-next-line no-console
     console.error('rewards-redeem', e);
-  });
+  }).finally(() => block.classList.remove(`${PREFIX}-loading`));
 }
