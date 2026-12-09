@@ -554,3 +554,109 @@ export async function openCouponWallet(fallback = '/secure/coupons') {
   form.submit();
   return true;
 }
+
+/*
+ * Points history (rewards-history). Two reads, as the live site's Activity Log and Redemption
+ * History make them:
+ *   GET rewards/customer/event-list -> { lookupResult: { success, data: [{ event_type, event_id,
+ *       detail, display_detail, points, status, originated_at }] } }; like the live site, only
+ *       completed events (status 2) are listed
+ *   GET rewards/customer/fullfillment-list?afterDate&beforeDate -> { lookupResult: { data: [{
+ *       status, reward: { id, itemGroup }, event: { created_at, detail, points } }] } }: the
+ *       redemptions, with their fulfilment status
+ * A redemption shows once: a spending event and a fulfilment of the same points within a day are
+ * the same redemption. A failed fulfilment list still shows the events (without statuses).
+ * Previews: `?history=empty|error`; mock dates are given in days before today (`days_ago`).
+ */
+const COMPLETED_EVENT = 2;
+const DAY_MS = 86400000;
+const FULFILMENT_STATUS = {
+  fulfilled: ['complete', 'completed', 'fulfilled', 'delivered', 'success'],
+  canceled: ['canceled', 'cancelled', 'failed', 'refunded', 'void', 'voided', 'rejected', 'declined'],
+};
+
+function fulfilmentStatus(value) {
+  const status = String(value || '').trim().toLowerCase();
+  return Object.keys(FULFILMENT_STATUS).find((key) => FULFILMENT_STATUS[key].includes(status))
+    || 'pending';
+}
+
+// mock entries give their date as days before today, so the date filters have something to show
+function mockDate(entry, field) {
+  if (entry?.days_ago === undefined) return entry?.[field];
+  return new Date(Date.now() - Number(entry.days_ago) * DAY_MS).toISOString();
+}
+
+/**
+ * The member's points activity, newest first.
+ * @param {{since: string}} options first day to read redemptions from (YYYY-MM-DD)
+ * @returns {Promise<Array<{id: string, date: Date, description: string,
+ *   type: 'earned'|'redeemed'|'deducted'|'activity', points: number,
+ *   status: ''|'pending'|'fulfilled'|'canceled'}>>}
+ *   rejects (with `userMessage` when the service says why) when the activity cannot be read
+ */
+export async function pointsHistory({ since }) {
+  const preview = mode() === 'live' ? '' : previewParam('history');
+  const tomorrow = isoDate(new Date(Date.now() + DAY_MS));
+  const [eventsData, fulfilmentsData] = await Promise.allSettled(mode() === 'live'
+    ? [
+      callLive('rewards/customer/event-list').then((r) => r?.data || r),
+      callLive(`rewards/customer/fullfillment-list?afterDate=${since}&beforeDate=${tomorrow}`).then((r) => r?.data || r),
+    ]
+    : [
+      preview === 'error' ? Promise.reject(new Error('mock history error'))
+        : loadMock(preview === 'empty' ? 'rewards-event-list-empty.json' : 'rewards-event-list.json'),
+      loadMock(preview === 'empty' ? 'rewards-fulfillment-list-empty.json' : 'rewards-history-fulfillments.json'),
+    ]);
+  if (eventsData.status === 'rejected') throw eventsData.reason;
+  const result = eventsData.value?.lookupResult;
+  if (!result?.success) {
+    const error = new Error(result?.errorMessage || DEFAULT_ERROR);
+    if (result?.errorMessage) error.userMessage = result.errorMessage;
+    throw error;
+  }
+  const events = (result.data || [])
+    .filter((e) => Number(e?.status) === COMPLETED_EVENT)
+    .map((e, i) => {
+      // toPoints keeps the sign: a redemption or a deduction is negative
+      const points = toPoints(e.points);
+      // as on the live site: a code entry shows its code
+      const description = e.event_type === 'code_entry' && e.event_id
+        ? `${e.display_detail || e.detail || ''}: ${e.event_id}` : (e.detail || e.display_detail || '');
+      // points spent on a reward are a redemption; other negative points (an expiry, an
+      // adjustment) a deduction, unless a fulfilment below shows they were a redemption
+      let type = 'activity';
+      if (points > 0) type = 'earned';
+      else if (points < 0) type = /redeem|redemption|catalog/i.test(e.event_type || '') ? 'redeemed' : 'deducted';
+      return {
+        id: `e${i}`, date: new Date(mockDate(e, 'originated_at')), description, type, points, status: '',
+      };
+    })
+    .filter((row) => !Number.isNaN(row.date.getTime()));
+
+  const fulfilments = fulfilmentsData.status === 'fulfilled'
+    ? (fulfilmentsData.value?.lookupResult?.data || []) : [];
+  const redemptions = fulfilments.map((f, i) => ({
+    id: `f${i}`,
+    date: new Date(mockDate(f, 'created_at') ?? f?.event?.created_at),
+    description: f?.event?.detail || f?.reward?.name || '',
+    type: 'redeemed',
+    points: -Math.abs(toPoints(f?.event?.points)),
+    status: fulfilmentStatus(f?.status),
+  })).filter((row) => !Number.isNaN(row.date.getTime()));
+
+  // a spending event and its fulfilment are one redemption: the fulfilment's status and, when the
+  // event has none, its description
+  const rows = [...events];
+  redemptions.forEach((redemption) => {
+    const match = rows.find((row) => ['redeemed', 'deducted'].includes(row.type) && !row.status
+      && row.points === redemption.points
+      && Math.abs(row.date - redemption.date) <= DAY_MS);
+    if (match) {
+      match.type = 'redeemed';
+      match.status = redemption.status;
+      if (!match.description) match.description = redemption.description;
+    } else rows.push(redemption);
+  });
+  return rows.sort((a, b) => b.date - a.date);
+}

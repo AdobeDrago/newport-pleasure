@@ -1,0 +1,516 @@
+/*
+ * rewards-history. Measured on www.newport-pleasure.com/secure/rewards/history.html
+ * (activityhistory component): its table, title and Load More button. Mobile first: the rows
+ * show as cards, then as a table from sm 576px; md 768px and lg 992px layers.
+ */
+
+.rewards-history {
+  color: var(--newport-component-rewards-history-color);
+  font-family: var(--newport-component-rewards-history-font-family);
+  letter-spacing: var(--newport-component-rewards-history-letter-spacing);
+  text-align: center;
+}
+
+.rewards-history p {
+  margin: 0;
+}
+
+/* hidden parts stay hidden whatever display their own rule gives them */
+.rewards-history .rewards-history-content [hidden] {
+  display: none;
+}
+
+/* while the activity loads, the room a page of it takes, so the page does not shift */
+.rewards-history.rewards-history-loading {
+  min-height: 420px;
+}
+
+.rewards-history .rewards-history-title {
+  margin: 0 0 var(--newport-component-rewards-history-title-margin-bottom);
+  font-family: var(--newport-component-rewards-history-heading-font-family);
+  font-size: var(--newport-component-rewards-history-title-font-size);
+  font-weight: var(--newport-component-rewards-history-font-weight);
+  line-height: var(--newport-component-rewards-history-title-line-height);
+  letter-spacing: -0.022em;
+  text-transform: uppercase;
+}
+
+/* date filters */
+.rewards-history .rewards-history-filters {
+  margin: 0 auto var(--newport-component-rewards-history-filters-margin-bottom);
+  padding: 0;
+  border: 0;
+}
+
+.rewards-history .rewards-history-legend {
+  margin: 0 auto var(--newport-component-rewards-history-legend-margin-bottom);
+  padding: 0;
+  font-family: var(--newport-component-rewards-history-label-font-family);
+  font-size: var(--newport-component-rewards-history-legend-font-size);
+  line-height: var(--newport-component-rewards-history-legend-line-height);
+  text-transform: uppercase;
+}
+
+.rewards-history .rewards-history-ranges {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--newport-component-rewards-history-ranges-gap);
+  justify-content: center;
+}
+
+.rewards-history .rewards-history-range {
+  position: relative;
+  display: inline-block;
+  padding: var(--newport-component-rewards-history-range-padding-block) var(--newport-component-rewards-history-range-padding-inline);
+  border: var(--newport-component-rewards-history-range-border-width) solid var(--newport-component-rewards-history-filter-border);
+  border-radius: var(--newport-component-rewards-history-range-border-radius);
+  font-family: var(--newport-component-rewards-history-label-font-family);
+  font-size: var(--newport-component-rewards-history-range-font-size);
+  line-height: var(--newport-component-rewards-history-range-line-height);
+  text-transform: uppercase;
+  cursor: pointer;
+}
+
+/* the radio stays in the page for keyboards and screen readers; its label is the visible option */
+.rewards-history .rewards-history-range-input {
+  position: absolute;
+  inset: 0;
+  margin: 0;
+  opacity: 0;
+  cursor: pointer;
+}
+
+.rewards-history .rewards-history-range:has(:checked) {
+  background: var(--newport-component-rewards-history-filter-selected-background);
+  color: var(--newport-component-rewards-history-filter-selected-color);
+}
+
+.rewards-history .rewards-history-range:has(:focus-visible) {
+  outline: var(--newport-component-rewards-history-range-focus-has-outline-width) solid var(--newport-component-rewards-history-filter-border);
+  outline-offset: var(--newport-component-rewards-history-range-focus-has-outline-offset);
+}
+
+.rewards-history .rewards-history-custom {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--newport-component-rewards-history-custom-row-gap) var(--newport-component-rewards-history-custom-column-gap);
+  align-items: flex-end;
+  justify-content: center;
+  margin: var(--newport-component-rewards-history-custom-margin-top) 0 0;
+}
+
+.rewards-history .rewards-history-date-field {
+  display: flex;
+  flex-direction: column;
+  gap: var(--newport-component-rewards-history-date-field-gap);
+  text-align: start;
+}
+
+.rewards-history .rewards-history-date-label {
+  font-family: var(--newport-component-rewards-history-label-font-family);
+  font-size: var(--newport-component-rewards-history-date-label-font-size);
+  line-height: var(--newport-component-rewards-history-date-label-line-height);
+  text-transform: uppercase;
+}
+
+.rewards-history .rewards-history-date-input {
+  min-width: 150px;
+  height: 34px;
+  padding: 0 var(--newport-component-rewards-history-date-input-padding-inline);
+  border: var(--newport-component-rewards-history-date-input-border-width) solid var(--newport-component-rewards-history-date-border);
+  border-radius: var(--newport-component-rewards-history-date-input-border-radius);
+  background: var(--newport-component-rewards-history-date-background);
+  color: var(--newport-component-rewards-history-date-color);
+  font: inherit;
+  font-size: var(--newport-component-rewards-history-date-input-font-size);
+}
+
+.rewards-history .rewards-history-date-input[aria-invalid] {
+  border-color: var(--newport-component-rewards-history-invalid-border);
+}
+
+.rewards-history .rewards-history-custom-error {
+  flex-basis: 100%;
+  font-family: var(--newport-component-rewards-history-label-font-family);
+  font-size: var(--newport-component-rewards-history-custom-error-font-size);
+  line-height: var(--newport-component-rewards-history-custom-error-line-height);
+}
+
+.rewards-history .rewards-history-custom-error:empty {
+  display: none;
+}
+
+.rewards-history .rewards-history-count {
+  margin: 0 0 var(--newport-component-rewards-history-count-margin-bottom);
+  font-size: var(--newport-component-rewards-history-count-font-size);
+  line-height: var(--newport-component-rewards-history-count-line-height);
+}
+
+/* the activity: cards on phones */
+.rewards-history .rewards-history-table {
+  display: block;
+  width: 100%;
+  border-collapse: separate;
+  border-spacing: 0;
+  text-align: start;
+}
+
+.rewards-history .rewards-history-caption,
+.rewards-history .rewards-history-head {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+}
+
+.rewards-history .rewards-history-body {
+  display: flex;
+  flex-direction: column;
+  gap: var(--newport-component-rewards-history-body-gap);
+}
+
+.rewards-history .rewards-history-row {
+  display: grid;
+  grid-template-areas:
+    'date points'
+    'description description'
+    'type type';
+  grid-template-columns: 1fr auto;
+  gap: var(--newport-component-rewards-history-row-row-gap) var(--newport-component-rewards-history-row-column-gap);
+  padding: var(--newport-component-rewards-history-row-padding-block) var(--newport-component-rewards-history-row-padding-inline);
+  border-bottom: var(--newport-component-rewards-history-row-border-bottom-width) solid var(--newport-component-rewards-history-rule);
+  border-radius: var(--newport-component-rewards-history-row-border-radius);
+  background: var(--newport-component-rewards-history-row-background);
+}
+
+.rewards-history .rewards-history-row:focus-visible {
+  outline: var(--newport-component-rewards-history-row-focus-outline-width) solid var(--newport-component-rewards-history-filter-border);
+  outline-offset: var(--newport-component-rewards-history-row-focus-outline-offset);
+}
+
+.rewards-history .rewards-history-cell {
+  display: block;
+  padding: 0;
+  font-size: var(--newport-component-rewards-history-cell-font-size);
+  line-height: var(--newport-component-rewards-history-cell-line-height);
+  overflow-wrap: anywhere;
+}
+
+.rewards-history .rewards-history-date {
+  grid-area: date;
+}
+
+.rewards-history .rewards-history-description {
+  grid-area: description;
+}
+
+.rewards-history .rewards-history-type {
+  display: flex;
+  flex-wrap: wrap;
+  grid-area: type;
+  gap: var(--newport-component-rewards-history-type-gap);
+  align-items: center;
+}
+
+.rewards-history .rewards-history-points {
+  grid-area: points;
+  text-align: end;
+}
+
+.rewards-history .rewards-history-time {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0 var(--newport-component-rewards-history-time-column-gap);
+}
+
+.rewards-history .rewards-history-clock {
+  color: var(--newport-component-rewards-history-subtle-color);
+}
+
+
+.rewards-history .rewards-history-type-label {
+  font-family: var(--newport-component-rewards-history-label-font-family);
+  text-transform: uppercase;
+}
+
+/* redemption status: its word and colour */
+.rewards-history .rewards-history-status {
+  padding: 0 var(--newport-component-rewards-history-status-padding-inline);
+  border: var(--newport-component-rewards-history-status-border-width) solid transparent;
+  border-radius: var(--newport-component-rewards-history-status-border-radius);
+  font-family: var(--newport-component-rewards-history-label-font-family);
+  font-size: var(--newport-component-rewards-history-status-font-size);
+  line-height: var(--newport-component-rewards-history-status-line-height);
+  text-transform: uppercase;
+  white-space: nowrap;
+}
+
+.rewards-history .rewards-history-status-pending {
+  background: var(--newport-component-rewards-history-status-pending-background);
+  color: var(--newport-component-rewards-history-status-pending-color);
+}
+
+.rewards-history .rewards-history-status-fulfilled {
+  background: var(--newport-component-rewards-history-status-fulfilled-background);
+  color: var(--newport-component-rewards-history-status-fulfilled-color);
+}
+
+.rewards-history .rewards-history-status-canceled {
+  border-color: var(--newport-component-rewards-history-status-canceled-border);
+  background: var(--newport-component-rewards-history-status-canceled-background);
+  color: var(--newport-component-rewards-history-status-canceled-color);
+}
+
+/* points: + earned in gold, − spent in white */
+.rewards-history .rewards-history-points-value {
+  font-family: var(--newport-component-rewards-history-heading-font-family);
+  font-size: var(--newport-component-rewards-history-points-value-font-size);
+  line-height: var(--newport-component-rewards-history-points-value-line-height);
+  white-space: nowrap;
+}
+
+.rewards-history .rewards-history-row-earned .rewards-history-points-value {
+  color: var(--newport-component-rewards-history-earned-color);
+}
+
+/* nothing matches the dates (or no activity at all) */
+.rewards-history .rewards-history-empty {
+  margin: var(--newport-component-rewards-history-empty-margin-top) auto 0;
+  padding: 0 var(--newport-component-rewards-history-empty-padding-inline);
+}
+
+.rewards-history .rewards-history-empty-text {
+  font-size: var(--newport-component-rewards-history-empty-text-font-size);
+  line-height: var(--newport-component-rewards-history-empty-text-line-height);
+}
+
+.rewards-history .rewards-history-empty-reset {
+  margin: var(--newport-component-rewards-history-empty-reset-margin-top) 0 0;
+  padding: var(--newport-component-rewards-history-empty-reset-padding-block) var(--newport-component-rewards-history-empty-reset-padding-inline);
+  border: var(--newport-component-rewards-history-empty-reset-border-width) solid var(--newport-component-rewards-history-filter-border);
+  border-radius: var(--newport-component-rewards-history-empty-reset-border-radius);
+  background: none;
+  color: inherit;
+  font-family: var(--newport-component-rewards-history-label-font-family);
+  font-size: var(--newport-component-rewards-history-empty-reset-font-size);
+  text-transform: uppercase;
+  cursor: pointer;
+}
+
+/* Load More, as on the live site */
+.rewards-history .rewards-history-more {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  height: 48px;
+  margin: var(--newport-component-rewards-history-more-margin-top) auto 0;
+  padding: 0 var(--newport-component-rewards-history-more-padding-inline);
+  border: var(--newport-component-rewards-history-more-border-width) solid transparent;
+  border-radius: var(--newport-component-rewards-history-more-border-radius);
+  background: linear-gradient(90deg, var(--newport-component-rewards-history-gold-start) 43.48%, var(--newport-component-rewards-history-gold-end));
+  color: var(--newport-component-rewards-history-more-color);
+  font-family: var(--newport-component-rewards-history-heading-font-family);
+  font-size: var(--newport-component-rewards-history-more-font-size);
+  text-transform: uppercase;
+  cursor: pointer;
+}
+
+.rewards-history .rewards-history-more:focus-visible,
+.rewards-history .rewards-history-empty-reset:focus-visible {
+  outline: var(--newport-component-rewards-history-more-focus-outline-width) solid var(--newport-component-rewards-history-filter-border);
+  outline-offset: var(--newport-component-rewards-history-more-focus-outline-offset);
+}
+
+/* the activity cannot be read: the warning icon beside the message, as on the live site */
+.rewards-history .rewards-history-error {
+  display: flex;
+  gap: var(--newport-component-rewards-history-error-gap);
+  align-items: center;
+  justify-content: center;
+  margin: 18px auto 0;
+}
+
+.rewards-history .rewards-history-error-icon {
+  flex: none;
+  width: 20px;
+  height: 20px;
+  background: url('./error.svg') center / contain no-repeat;
+}
+
+.rewards-history .rewards-history-error-text {
+  font-size: var(--newport-component-rewards-history-error-text-font-size);
+  line-height: var(--newport-component-rewards-history-error-text-line-height);
+  overflow-wrap: break-word;
+}
+
+/* the table, from sm */
+@media (width >= 576px) {
+  .rewards-history .rewards-history-table {
+    display: table;
+    table-layout: fixed;
+  }
+
+  .rewards-history .rewards-history-head {
+    position: static;
+    display: table-header-group;
+    width: auto;
+    height: auto;
+    overflow: visible;
+    clip-path: none;
+    white-space: normal;
+  }
+
+  .rewards-history .rewards-history-body {
+    display: table-row-group;
+  }
+
+  .rewards-history .rewards-history-row {
+    display: table-row;
+    padding: 0;
+    border: 0;
+    border-radius: 0;
+  }
+
+  .rewards-history .rewards-history-row:focus-visible {
+    outline-offset: -2px;
+  }
+
+  .rewards-history .rewards-history-column,
+  .rewards-history .rewards-history-cell {
+    display: table-cell;
+    padding: var(--newport-component-rewards-history-column-padding-block-sm) var(--newport-component-rewards-history-column-padding-inline-sm);
+    border-right: var(--newport-component-rewards-history-column-border-right-width-sm) solid var(--newport-component-rewards-history-rule);
+    border-bottom: var(--newport-component-rewards-history-column-border-bottom-width-sm) solid var(--newport-component-rewards-history-rule);
+    vertical-align: middle;
+  }
+
+  .rewards-history .rewards-history-cell {
+    background: var(--newport-component-rewards-history-row-background);
+  }
+
+  .rewards-history .rewards-history-column {
+    border-top: var(--newport-component-rewards-history-column-border-top-width-sm) solid var(--newport-component-rewards-history-rule);
+    background: var(--newport-component-rewards-history-head-background);
+    font-family: var(--newport-component-rewards-history-heading-font-family);
+    font-size: var(--newport-component-rewards-history-column-font-size-sm);
+    font-weight: var(--newport-component-rewards-history-font-weight);
+    line-height: var(--newport-component-rewards-history-column-line-height-sm);
+    text-align: start;
+    text-transform: uppercase;
+  }
+
+  .rewards-history .rewards-history-column:first-child {
+    border-top-left-radius: var(--newport-component-rewards-history-column-first-border-top-left-radius-sm);
+  }
+
+  .rewards-history .rewards-history-column:last-child {
+    border-top-right-radius: var(--newport-component-rewards-history-column-last-border-top-right-radius-sm);
+  }
+
+  .rewards-history .rewards-history-column:last-child,
+  .rewards-history .rewards-history-cell:last-child {
+    border-right: 0;
+  }
+
+  /* column widths without the cell padding: the date as on the live site (102px, 142px from lg) */
+  .rewards-history .rewards-history-column-date {
+    width: 78px;
+  }
+
+  .rewards-history .rewards-history-column-type {
+    width: 96px;
+  }
+
+  .rewards-history .rewards-history-column-points {
+    width: 80px;
+  }
+
+  .rewards-history .rewards-history-column-points,
+  .rewards-history .rewards-history-points {
+    text-align: end;
+  }
+
+  .rewards-history .rewards-history-description {
+    font-size: var(--newport-component-rewards-history-description-font-size-sm);
+    line-height: var(--newport-component-rewards-history-description-line-height-sm);
+  }
+
+  .rewards-history .rewards-history-row:last-child .rewards-history-cell {
+    border-bottom: 0;
+  }
+
+  .rewards-history .rewards-history-row:last-child .rewards-history-cell:first-child {
+    border-bottom-left-radius: var(--newport-component-rewards-history-row-last-cell-first-border-bottom-left-radius-sm);
+  }
+
+  .rewards-history .rewards-history-row:last-child .rewards-history-cell:last-child {
+    border-bottom-right-radius: var(--newport-component-rewards-history-row-last-cell-last-border-bottom-right-radius-sm);
+  }
+
+  .rewards-history .rewards-history-time {
+    flex-direction: column;
+  }
+}
+
+@media (width >= 768px) {
+  .rewards-history .rewards-history-filters,
+  .rewards-history .rewards-history-table {
+    max-width: 640px;
+  }
+
+  .rewards-history .rewards-history-table {
+    margin: 0 auto;
+  }
+}
+
+@media (width >= 992px) {
+  .rewards-history .rewards-history-title {
+    margin-bottom: var(--newport-component-rewards-history-title-margin-bottom-lg);
+    font-size: var(--newport-component-rewards-history-title-font-size-lg);
+    line-height: 28px;
+  }
+
+  .rewards-history .rewards-history-column {
+    font-size: var(--newport-component-rewards-history-column-font-size-lg);
+    line-height: var(--newport-component-rewards-history-column-line-height-lg);
+  }
+
+  .rewards-history .rewards-history-column-date {
+    width: 118px;
+  }
+
+  .rewards-history .rewards-history-column-type {
+    width: 116px;
+  }
+
+  .rewards-history .rewards-history-column-points {
+    width: 100px;
+  }
+
+  .rewards-history .rewards-history-cell {
+    font-size: var(--newport-component-rewards-history-cell-font-size-lg);
+    line-height: var(--newport-component-rewards-history-cell-line-height-lg);
+  }
+
+  .rewards-history .rewards-history-description {
+    font-size: var(--newport-component-rewards-history-description-font-size-lg);
+    line-height: var(--newport-component-rewards-history-description-line-height-lg);
+  }
+
+  .rewards-history .rewards-history-status {
+    font-size: var(--newport-component-rewards-history-status-font-size-lg);
+    line-height: var(--newport-component-rewards-history-status-line-height-lg);
+  }
+
+  .rewards-history .rewards-history-points-value {
+    font-size: var(--newport-component-rewards-history-points-value-font-size-lg);
+    line-height: var(--newport-component-rewards-history-points-value-line-height-lg);
+  }
+
+  .rewards-history .rewards-history-more {
+    margin-top: var(--newport-component-rewards-history-more-margin-top-lg);
+    padding: var(--newport-component-rewards-history-more-padding-block-lg) var(--newport-component-rewards-history-more-padding-inline-lg);
+  }
+}
