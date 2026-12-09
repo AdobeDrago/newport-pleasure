@@ -55,6 +55,9 @@
   align-items: center;
   justify-content: center;
   max-width: var(--newport-component-footer-row-max-width);
+
+  /* centred once the window is wider than the row, as the source's 1640px container */
+  margin: 0 auto;
 }
 
 /* legal links */
@@ -186,8 +189,11 @@
     padding: var(--newport-component-footer-band-padding-top-desktop) 0 0;
   }
 
+  /* its own width (cropped at the sides), but never narrower than the window, so the band
+     reaches both edges on very wide screens, as the source's */
   .footer .footer-bg img {
     width: auto;
+    min-width: 100%;
   }
 
   .footer .footer-row {
@@ -317,13 +323,9 @@
 }
 
 @media (width >= 768px) {
-  .footer.footer-secure .footer-row {
-    margin: 0 auto;
-  }
-
   .footer.footer-secure .footer-sms {
     flex: 0 0 36px;
-    margin: 0 23px 0 20px;
+    margin: 0 20.6px 0 20px;
   }
 }
 

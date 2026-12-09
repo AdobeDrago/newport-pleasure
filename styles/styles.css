@@ -49,15 +49,17 @@ body.appear {
 }
 
 /* the header's space is held before the header block loads, so the page never jumps: the 75px
-   nav bar, plus the 50px announcement bar on pages with their own nav (the secure pages).
+   nav bar plus the 50px announcement bar, on the pages that have a header (secure pages, or any
+   page naming its nav). The public pages (sign-in, sign-up) have none, as on the live site.
    header.js sets --announcement-height to 0 when the bar is closed or the nav has none. */
 header {
   height: var(--nav-height);
-  min-height: calc(75px + var(--header-announcement-space, 0px));
+  min-height: 0;
 }
 
-html:has(meta[name="nav"]) {
-  --header-announcement-space: var(--announcement-height, 50px);
+html.secure-page header,
+html:has(meta[name="nav"]) header {
+  min-height: calc(75px + var(--announcement-height, 50px));
 }
 
 header .header,
@@ -305,6 +307,21 @@ main .section.highlight {
   background-color: var(--light-color);
   margin: 0;
   padding: var(--newport-component-section-block-spacing) 0;
+}
+
+/*
+ * Sign-up page (the registration wizard on its own, without the sign-in block): as on
+ * www.newport-pleasure.com/registration.html, the footer sits 15px in from each side on small
+ * screens; from md it is pinned to the bottom of the window across the full width.
+ */
+body:has(.registration-wizard):not(:has(.login)) > footer {
+  margin-inline: 15px;
+}
+
+@media (width >= 768px) {
+  body:has(.registration-wizard):not(:has(.login)) > footer {
+    margin-inline: 0;
+  }
 }
 
 /*

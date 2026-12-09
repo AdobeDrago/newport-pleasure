@@ -13,6 +13,7 @@
  */
 
 import { getMetadata } from '../../scripts/aem.js';
+import { isSecurePath } from '../../scripts/secure-guard.js';
 
 // sm breakpoint: the desktop background takes over from 576px (mobile first)
 const DESKTOP_QUERY = '(width >= 576px)';
@@ -23,7 +24,9 @@ const DESKTOP_QUERY = '(width >= 576px)';
  * @returns {Promise<{html: string, base: string, variant: string}|null>}
  */
 async function fetchFragment() {
-  const custom = getMetadata('footer');
+  // the page's `footer` metadata, else, as on the live site, the member footer on secure pages
+  const path = window.location.pathname.replace(/^\/content(?=\/)/, '').replace(/\.html$/, '');
+  const custom = getMetadata('footer') || (isSecurePath(path) ? '/secure-footer' : '');
   if (custom) {
     const { pathname } = new URL(custom, window.location);
     const resp = await fetch(`${pathname}.plain.html`);

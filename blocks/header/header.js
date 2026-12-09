@@ -2,6 +2,7 @@ import { getMetadata } from '../../scripts/aem.js';
 import { membership, BALANCE_EVENT, MEMBERSHIP_EVENT } from '../../scripts/rewards-api.js';
 import { formatPoints, POINTS_LABEL } from '../../scripts/rewards-ui.js';
 import { loadFragment } from '../fragment/fragment.js';
+import { isSecurePath } from '../../scripts/secure-guard.js';
 
 // the full link bar starts at the xl breakpoint; below it the menu button layout is used
 const isDesktop = window.matchMedia('(width >= 1200px)');
@@ -9,6 +10,8 @@ const isDesktop = window.matchMedia('(width >= 1200px)');
 const ANNOUNCEMENT_KEY = 'announcement-closed';
 // fragment with the rewards-status block opened by the Rewards button (page metadata overrides it)
 const REWARDS_STATUS_PATH = '/secure/fragments/rewards-status';
+// the member navigation, for secure pages that do not name their own
+const SECURE_NAV_PATH = '/secure-nav';
 // closes the Rewards menu (set once it is built), so the mobile menu never opens on top of it
 let closeRewardsMenu = () => {};
 
@@ -380,10 +383,14 @@ async function decorateRewardsStatus(nav, navWrapper) {
  * @param {Element} block The header block element
  */
 export default async function decorate(block) {
-  // load nav as fragment
+  // load nav as fragment: the page's `nav` metadata, else, as on the live site, the member
+  // navigation on secure pages and none on the public ones (sign-in, sign-up)
   const navMeta = getMetadata('nav');
-  const navPath = navMeta ? new URL(navMeta, window.location).pathname : '/nav';
-  const fragment = await loadFragment(navPath);
+  const secure = isSecurePath(window.location.pathname.replace(/^\/content(?=\/)/, '').replace(/\.html$/, ''));
+  let navPath = null;
+  if (navMeta) navPath = new URL(navMeta, window.location).pathname;
+  else if (secure) navPath = SECURE_NAV_PATH;
+  const fragment = navPath ? await loadFragment(navPath) : null;
   if (!fragment) {
     // no navigation for this page (e.g. the logged-out sign-in page): take no space
     const header = block.closest('header');

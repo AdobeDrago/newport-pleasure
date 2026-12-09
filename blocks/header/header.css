@@ -20,13 +20,18 @@ header {
   top: calc(-1 * var(--announcement-height, 50px));
   z-index: 100;
   height: auto;
-
-  /* the same space styles/styles.css holds before the block loads: the nav bar, plus the
-     announcement bar on pages with their own nav (--header-announcement-space) */
-  min-height: calc(75px + var(--header-announcement-space, 0px));
+  min-height: 0;
 }
 
-header.header-no-nav {
+/* the same space styles/styles.css holds before the block loads, on the pages with a header
+   (secure pages, or a page naming its nav): the nav bar plus the announcement bar */
+html.secure-page header,
+html:has(meta[name="nav"]) header {
+  min-height: calc(75px + var(--announcement-height, 50px));
+}
+
+/* no navigation after all (public pages, or a nav that could not be loaded): no room */
+html header.header-no-nav {
   min-height: 0;
 }
 
@@ -448,19 +453,22 @@ header.header-no-nav {
     display: none;
   }
 
-  /* the logo gives up a few pixels when the row is tight (64px at 1280) */
+  /* as on the source, the logo grows with the window (69.3px at 1200, 72.5px at 1440, 74.5px
+     from 1640) and sits 25px before the links; it gives up width only if the row is too tight */
   .header nav .nav-brand {
+    --nav-logo-width: min(calc(55.12px + 1.1818vw), 74.5px);
+
     position: static;
-    flex: 0 1 89px;
+    flex: 0 1 calc(var(--nav-logo-width) + 25px);
     min-width: 0;
     transform: none;
   }
 
   .header nav .nav-brand img {
-    width: calc(100% - 22px);
-    max-width: 67px;
+    width: calc(100% - 25px);
+    max-width: var(--nav-logo-width);
     height: auto;
-    aspect-ratio: 67 / 34;
+    aspect-ratio: 1313 / 661;
   }
 
   .header nav .nav-sections {
@@ -511,7 +519,9 @@ header.header-no-nav {
 
   .header nav .nav-tools li.nav-profile {
     display: flex;
-    margin: 0 8px 0 23px;
+
+    /* 10px from the row's end, as the source's profile icon */
+    margin: 0 10px 0 23px;
   }
 }
 
