@@ -19,19 +19,31 @@
  *                   [links]                                a bold link is the main action
  *   4. error        ## Sorry! An error occured!            the service's message replaces it
  *                   [links]
+ *   5. sms          ### Get texts from newport             mobile coupon page only, optional:
+ *                   Enter your mobile number...            the SMS sign-up after redeeming
+ *                   I certify ... [Text Messaging Terms]   consent (the last paragraph, with
+ *                   **Subscribe**                          its links), then the button label
+ *
+ * After redeeming, by reward type, as the live site fulfils them:
+ *   digital item   the e-code from the member's fulfilments (looked up for a few seconds), to
+ *                  copy; the authored email notice either way
+ *   mobile coupon  View Coupon in Mobile Wallet (the live site's coupon wallet, where the
+ *                  barcode is shown in store) and, when the member gets no texts yet, the SMS
+ *                  sign-up
  *
  * Redeeming, as on the live site, is one request for every reward type; the rewards service
  * fulfils it by type (the gift card's email, the mobile coupon in Coupons). Confirm & Redeem
  * sends it once: the first tap locks the popup until the service answers, taps right after the
  * popup opens are ignored (the second tap of a double-tap on Redeem), and after a success the
  * page cannot redeem again. "All set!" shows a receipt (reward, points, remaining balance, date)
- * and any claim details the service sends (code, barcode, wallet pass); a failure says what to
+ * and the claim details of the reward type (below); a failure says what to
  * do next: earn more points, pick another reward, sign in again, check the redemption history
  * after a dropped connection, or try again.
  */
 
 import {
-  catalog, membership, redeem, reward, isMock,
+  catalog, fulfilledCode, membership, openCouponWallet, redeem, reward, isMock, smsOptIn,
+  textSubscription,
 } from '../../scripts/rewards-api.js';
 import createRewardsDialog from '../../scripts/rewards-dialog.js';
 import { loginUrl } from '../../scripts/secure-guard.js';
@@ -46,6 +58,17 @@ const OPTION_ERROR = 'Your request couldn\'t be processed. Please try again late
 // taps on Confirm & Redeem this soon after the popup opens are the rest of a double-tap on Redeem
 const OPEN_GUARD_MS = 600;
 const EARN_PAGE = '/secure/rewards/earn';
+const COUPON_GROUP = 'rjr_coupon';
+// the live SMS sign-up's messages (secure/sms.html, cmp-sms-opt-in-two)
+const SMS_TEXT = {
+  phoneLabel: 'Mobile Phone Number',
+  phoneError: 'Please provide a valid phone number in xxx-xxx-xxxx format.',
+  consentError: 'Please confirm you agree to receive text messages.',
+  submitError: 'There was an error submitting the phone number. Please try again.',
+  success: 'Thanks, we\'ll drop you a text!',
+  already: 'Thanks, You\'re already signed up for texts.',
+};
+const PHONE_PATTERN = /^\d{3}-\d{3}-\d{4}$/;
 const HISTORY_PAGE = '/secure/rewards/redemption-history';
 
 /*
@@ -115,7 +138,7 @@ function readRow(row) {
 
 /** Rows in order: reward view, confirmation, success, error. Missing rows use the defaults. */
 function readContent(block) {
-  const [rewardRow, confirm, success, failure] = [...block.children].map(readRow);
+  const [rewardRow, confirm, success, failure, sms] = [...block.children].map(readRow);
   const empty = {
     heading: null, paragraphs: [], label: '', links: [],
   };
@@ -124,6 +147,8 @@ function readContent(block) {
     confirm: confirm || empty,
     success: success || empty,
     failure: failure || empty,
+    // mobile coupons only, optional: the SMS sign-up (heading, intro, consent, button label)
+    sms: sms && sms.paragraphs.length ? sms : null,
   };
 }
 
@@ -294,41 +319,174 @@ function receiptLine(list, label, value) {
   return detail;
 }
 
-/** Claim details the service sent: a code to copy, a barcode, a mobile wallet pass. */
-function claimDetails(claim) {
-  if (!claim.code && !claim.barcodeImage && !claim.walletUrl) return null;
+/** A code to copy, with its label. */
+function codeBox(code) {
   const box = el('div', `${PREFIX}-claim`);
-  if (claim.code) {
-    const label = el('p', `${PREFIX}-claim-label`, 'Your code');
-    const code = el('p', `${PREFIX}-claim-code`, claim.code);
-    box.append(label, code);
-    if (navigator.clipboard) {
-      const copy = el('button', `${PREFIX}-claim-copy`, 'Copy Code');
-      copy.type = 'button';
-      copy.addEventListener('click', () => {
-        navigator.clipboard.writeText(claim.code)
-          .then(() => { copy.textContent = 'Copied'; })
-          .catch(() => { copy.textContent = 'Copy Code'; });
-      });
-      box.append(copy);
-    }
-  }
-  if (claim.barcodeImage && /^https:\/\//i.test(claim.barcodeImage)) {
-    const img = el('img', `${PREFIX}-claim-barcode`);
-    img.src = claim.barcodeImage;
-    img.alt = claim.code ? `Barcode for code ${claim.code}` : 'Barcode for your reward';
-    box.append(img);
-  }
-  if (claim.walletUrl && /^https:\/\//i.test(claim.walletUrl)) {
-    const wallet = el('a', `${PREFIX}-link ${PREFIX}-claim-wallet`, 'Add to Mobile Wallet');
-    wallet.href = claim.walletUrl;
-    box.append(wallet);
+  box.append(el('p', `${PREFIX}-claim-label`, 'Your code'), el('p', `${PREFIX}-claim-code`, code));
+  if (navigator.clipboard) {
+    const copy = el('button', `${PREFIX}-claim-copy`, 'Copy Code');
+    copy.type = 'button';
+    copy.addEventListener('click', () => {
+      navigator.clipboard.writeText(code)
+        .then(() => { copy.textContent = 'Copied'; })
+        .catch(() => { copy.textContent = 'Copy Code'; });
+    });
+    box.append(copy);
   }
   return box;
 }
 
+/**
+ * The digital item's code, once the service has fulfilled it: a status line while it is looked
+ * up, then the code, or nothing (the email notice stays) when it does not come.
+ * @param {Promise<string>} lookup
+ */
+function fulfilledCodeBox(lookup) {
+  const slot = el('div', `${PREFIX}-claim-slot`);
+  slot.setAttribute('aria-live', 'polite');
+  const waiting = el('p', `${PREFIX}-claim-waiting`, 'Getting your code…');
+  slot.append(waiting);
+  lookup.then((code) => {
+    if (code) slot.replaceChildren(codeBox(code));
+    else slot.remove();
+  });
+  return slot;
+}
+
+/** View Coupon in Mobile Wallet: opens the member's coupons, once per tap. */
+function walletButton(fallback) {
+  const box = el('div', `${PREFIX}-wallet`);
+  const button = el('button', `${PREFIX}-button ${PREFIX}-wallet-button`, 'View Coupon in Mobile Wallet');
+  button.type = 'button';
+  const error = el('p', `${PREFIX}-wallet-error`, 'We couldn\'t open your coupons right now. Please use Go to coupons below.');
+  error.setAttribute('role', 'alert');
+  error.hidden = true;
+  button.addEventListener('click', async () => {
+    if (button.disabled) return;
+    button.disabled = true;
+    button.setAttribute('aria-busy', 'true');
+    const opened = await openCouponWallet(fallback);
+    if (!opened) {
+      button.disabled = false;
+      button.removeAttribute('aria-busy');
+      error.hidden = false;
+    }
+  });
+  box.append(button, error);
+  return box;
+}
+
+/** "xxx-xxx-xxxx" as the member types digits, as the live sign-up formats the number. */
+function formatPhone(value) {
+  const digits = value.replace(/\D/g, '').slice(0, 10);
+  return [digits.slice(0, 3), digits.slice(3, 6), digits.slice(6)].filter(Boolean).join('-');
+}
+
+/**
+ * The SMS sign-up after redeeming a mobile coupon, as the live SMS sign-up: a member who already
+ * gets texts is told so; anyone else can give a number and agree to the authored consent.
+ * @param {{heading: string, paragraphs: Element[], label: string}} parts
+ */
+function smsSignup(parts) {
+  const box = el('div', `${PREFIX}-sms`);
+  box.setAttribute('aria-live', 'polite');
+  uid += 1;
+  const headingId = `${PREFIX}-sms-heading-${uid}`;
+  const heading = el('h3', `${PREFIX}-sms-heading`, parts.heading || 'Get texts from newport');
+  heading.id = headingId;
+  const done = (message) => box.replaceChildren(heading, el('p', `${PREFIX}-sms-message`, message));
+
+  // one paragraph is the consent; with more, the first is the intro and the last the consent
+  const paragraphs = parts.paragraphs.length > 1 ? parts.paragraphs : [null, ...parts.paragraphs];
+  const [intro, ...rest] = paragraphs;
+  const consentText = rest[rest.length - 1];
+  const form = el('form', `${PREFIX}-sms-form`);
+  form.noValidate = true;
+  form.setAttribute('aria-labelledby', headingId);
+  const phoneId = `${PREFIX}-sms-phone-${uid}`;
+  const label = el('label', `${PREFIX}-sms-label`, SMS_TEXT.phoneLabel);
+  label.htmlFor = phoneId;
+  const phone = el('input', `${PREFIX}-sms-phone`);
+  Object.assign(phone, {
+    id: phoneId,
+    type: 'tel',
+    name: 'phone',
+    placeholder: 'xxx-xxx-xxxx',
+    autocomplete: 'tel-national',
+    maxLength: 12,
+    required: true,
+  });
+  phone.setAttribute('inputmode', 'numeric');
+  const phoneError = el('p', `${PREFIX}-sms-error`, SMS_TEXT.phoneError);
+  phoneError.id = `${phoneId}-error`;
+  phoneError.hidden = true;
+  phone.setAttribute('aria-describedby', phoneError.id);
+  phone.addEventListener('input', () => {
+    phone.value = formatPhone(phone.value);
+    if (PHONE_PATTERN.test(phone.value)) {
+      phoneError.hidden = true;
+      phone.removeAttribute('aria-invalid');
+    }
+  });
+
+  const consent = el('label', `${PREFIX}-sms-consent`);
+  const agree = el('input', `${PREFIX}-sms-agree`);
+  Object.assign(agree, { type: 'checkbox', name: 'consent', required: true });
+  const consentCopy = el('span', `${PREFIX}-sms-consent-text`);
+  if (consentText) consentCopy.append(...[...consentText.cloneNode(true).childNodes]);
+  consent.append(agree, consentCopy);
+  const consentError = el('p', `${PREFIX}-sms-error`, SMS_TEXT.consentError);
+  consentError.hidden = true;
+  agree.addEventListener('change', () => { if (agree.checked) consentError.hidden = true; });
+
+  const submitError = el('p', `${PREFIX}-sms-error`, SMS_TEXT.submitError);
+  submitError.setAttribute('role', 'alert');
+  submitError.hidden = true;
+  const submit = el('button', `${PREFIX}-button ${PREFIX}-sms-submit`, parts.label || 'Subscribe');
+  submit.type = 'submit';
+
+  form.append(...[
+    intro ? el('p', `${PREFIX}-sms-intro`, intro.textContent.trim()) : null,
+    label, phone, phoneError, consent, consentError, submitError, submit,
+  ].filter(Boolean));
+
+  let sending = false;
+  form.addEventListener('submit', async (event) => {
+    event.preventDefault();
+    if (sending) return;
+    const phoneOk = PHONE_PATTERN.test(phone.value);
+    phoneError.hidden = phoneOk;
+    phone.toggleAttribute('aria-invalid', !phoneOk);
+    consentError.hidden = agree.checked;
+    if (!phoneOk) { phone.focus(); return; }
+    if (!agree.checked) { agree.focus(); return; }
+    sending = true;
+    submit.disabled = true;
+    submit.setAttribute('aria-busy', 'true');
+    submitError.hidden = true;
+    const ok = await smsOptIn(phone.value).catch(() => false);
+    if (ok) {
+      done(SMS_TEXT.success);
+      return;
+    }
+    sending = false;
+    submit.disabled = false;
+    submit.removeAttribute('aria-busy');
+    submitError.hidden = false;
+  });
+
+  box.append(heading);
+  // as on the live site, a status that cannot be read shows the sign-up
+  textSubscription().catch(() => false).then((subscribed) => {
+    if (subscribed) done(SMS_TEXT.already);
+    else box.append(form);
+  });
+  return box;
+}
+
 /** "All set!": the chosen value, the receipt, any claim details, the instructions and links. */
-function buildSuccess(item, parts) {
+function buildSuccess(item, parts, smsParts) {
+  const coupon = item.group === COUPON_GROUP;
   const view = el('div', `${PREFIX}-view ${PREFIX}-result ${PREFIX}-success`);
   view.hidden = true;
   const heading = el('h2', `${PREFIX}-heading`, parts.heading || 'All set!');
@@ -342,8 +500,9 @@ function buildSuccess(item, parts) {
      * @param {{label: string, points: number}} selection
      * @param {object} claim
      * @param {Promise<number>} remaining The balance after redeeming
+     * @param {Promise<string>} [code] The digital item's code, being looked up
      */
-    show: (selection, claim, remaining) => {
+    show: (selection, claim, remaining, code) => {
       title.textContent = selection.label;
       const receipt = el('dl', `${PREFIX}-receipt`);
       receiptLine(receipt, 'Reward', item.title);
@@ -354,13 +513,19 @@ function buildSuccess(item, parts) {
       receiptLine(receipt, 'Confirmation', claim.confirmation);
       const email = claim.email
         ? el('p', `${PREFIX}-claim-email`, `A confirmation email is on its way to ${claim.email}.`) : null;
+      // the authored "Go to coupons" link is where the wallet button falls back to on previews
+      const couponsLink = parts.links.find(({ primary }) => primary)?.link?.getAttribute('href');
       details.replaceChildren(...[
         title,
         receipt,
-        claimDetails(claim),
+        // a code in the redeem answer itself, else the one from the fulfilment
+        claim.code ? codeBox(claim.code) : null,
+        !claim.code && code ? fulfilledCodeBox(code) : null,
         email,
         textBlock(`${PREFIX}-text`, parts.paragraphs.map((p) => p.cloneNode(true))),
+        coupon ? walletButton(couponsLink || undefined) : null,
         actionLinks(parts.links),
+        coupon && smsParts ? smsSignup(smsParts) : null,
       ].filter(Boolean));
       view.hidden = false;
       heading.focus({ preventScroll: true });
@@ -454,7 +619,7 @@ async function load(block, content) {
 
   const view = buildReward(item, content, points);
   const confirm = buildConfirm(item, content);
-  const success = buildSuccess(item, content.success);
+  const success = buildSuccess(item, content.success, content.sms);
   const failure = buildFailure(item, content.failure);
   block.replaceChildren(view.view, success.view, failure.view, confirm.popup.dialog);
 
@@ -487,6 +652,7 @@ async function load(block, content) {
     if (state !== 'idle' || !selection || confirm.justOpened()) return;
     state = 'sending';
     const chosen = selection;
+    const sentAt = new Date();
     confirm.setBusy(true);
     // offline: nothing is sent, so trying again later is safe
     const result = navigator.onLine === false
@@ -504,7 +670,10 @@ async function load(block, content) {
       // the balance is read again after a redeem; without it, the cost comes off the old one
       const remaining = membership().then((member) => member.points)
         .catch(() => Math.max(0, points - chosen.points));
-      success.show(chosen, result.claim || {}, remaining);
+      // a digital item's code comes from its fulfilment, which can take a moment
+      const code = item.group === COUPON_GROUP ? null
+        : fulfilledCode({ rewardId: item.id, externalId: chosen.externalId, since: sentAt });
+      success.show(chosen, result.claim || {}, remaining, code);
     } else {
       failure.show(chosen, { ...result, kind });
     }
