@@ -135,6 +135,7 @@
   --newport-reference-spacing-25: 25px;
   --newport-reference-spacing-27: 27px;
   --newport-reference-spacing-30: 30px;
+  --newport-reference-spacing-31: 31px;
   --newport-reference-spacing-32: 32px;
   --newport-reference-spacing-40: 40px;
   --newport-reference-spacing-48: 48px;
@@ -366,6 +367,7 @@
   --newport-system-spacing-inset-label: var(--newport-reference-spacing-3);
   --newport-system-spacing-inset-option: var(--newport-reference-spacing-22);
   --newport-system-spacing-inset-medium: var(--newport-reference-spacing-18);
+  --newport-system-spacing-inset-generous: var(--newport-reference-spacing-31);
   --newport-system-spacing-gap-tight: var(--newport-reference-spacing-8);
   --newport-system-spacing-gap-snug: var(--newport-reference-spacing-10);
   --newport-system-spacing-gap-compact: var(--newport-reference-spacing-12);
