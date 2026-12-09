@@ -382,12 +382,10 @@ async function decorateRewardsStatus(nav, navWrapper) {
  * @param {Element} block The header block element
  */
 export default async function decorate(block) {
-  // load nav as fragment: the page's `nav` metadata decides (authored: /secure-nav on secure
-  // pages, `false` on the logged-out sign-in page, which then has no header)
+  // load nav as fragment
   const navMeta = getMetadata('nav');
-  const noNav = /^(false|none|off)$/i.test(navMeta.trim());
   const navPath = navMeta ? new URL(navMeta, window.location).pathname : '/nav';
-  const fragment = noNav ? null : await loadFragment(navPath);
+  const fragment = await loadFragment(navPath);
   if (!fragment) {
     // no navigation for this page (e.g. the logged-out sign-in page): take no space
     const header = block.closest('header');

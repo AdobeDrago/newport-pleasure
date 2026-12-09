@@ -60,10 +60,6 @@ html:has(meta[name="nav"]) {
   --header-announcement-space: var(--announcement-height, 50px);
 }
 
-/* a page authored without a header (page metadata nav: false, the sign-in page): no room */
-html:has(meta[name="nav"][content="false" i]) header {
-  min-height: 0;
-}
 
 header .header,
 footer .footer {
