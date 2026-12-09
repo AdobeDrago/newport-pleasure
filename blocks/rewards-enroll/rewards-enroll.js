@@ -2,8 +2,11 @@
  * Rewards Enroll block: the Newport Rewards sign-up page
  * (www.newport-pleasure.com/secure/rewards-enroll).
  *
- * Authoring: two columns per row, image | text. An optional row holding only images is the
- * band background (desktop image, then the small-screen one). The other rows are read in order:
+ * Authoring: two columns per row. The band background, optional, one image per labelled row:
+ *   | Background        | (desktop image)      |  from md up
+ *   | Background Mobile | (small-screen image) |  below md (the desktop image when left out)
+ * (The earlier form, a first row holding both images, still works.) The other rows are
+ * image | text, read in order:
  *   1. sign-up view  | logo | # Become a Newport Rewards Member
  *                    |      | intro paragraph(s)
  *                    |      | Yes, I accept the [terms and conditions.](/secure/footer-links/...)
@@ -28,7 +31,18 @@ import {
 } from '../../scripts/rewards-api.js';
 import createCarousel from '../../scripts/rewards-carousel.js';
 import createRewardsDialog from '../../scripts/rewards-dialog.js';
-import { isLabelParagraph as isLabel, isLinkParagraph as isLinkOnly } from '../../scripts/rewards-ui.js';
+import {
+  isLabelParagraph as isLabel, isLinkParagraph as isLinkOnly, labelledRow,
+} from '../../scripts/rewards-ui.js';
+
+// labelled background rows (as labelKey makes them) -> which image
+const BACKGROUND_LABELS = {
+  background: 'desktop',
+  'background-desktop': 'desktop',
+  'background-image': 'desktop',
+  'background-mobile': 'mobile',
+  'mobile-background': 'mobile',
+};
 
 let uid = 0;
 
@@ -200,12 +214,13 @@ function isBackgroundRow(row) {
 /**
  * The band background: the desktop image from the md breakpoint up, the small-screen one below
  * (the desktop image alone when only one is authored). Edge Delivery's optimised sources are kept.
- * @param {Element} row
+ * @param {Element|null} desktopImage a picture (or img)
+ * @param {Element|null} mobileImage
  * @returns {Element|null}
  */
-function buildBackground(row) {
-  const pictures = [...row.querySelectorAll('picture')];
-  const [desktop, mobile = desktop] = pictures.length ? pictures : [...row.querySelectorAll('img')];
+function buildBackground(desktopImage, mobileImage) {
+  const desktop = desktopImage || mobileImage;
+  const mobile = mobileImage || desktop;
   if (!desktop) return null;
   const picture = document.createElement('picture');
   if (mobile !== desktop) {
@@ -236,12 +251,25 @@ function buildBackground(row) {
  */
 export default function decorate(block) {
   const allRows = [...block.children];
-  // only the first row can be the background, so a content row left without text stays content
-  const backgroundRow = allRows.length && isBackgroundRow(allRows[0]) ? allRows[0] : null;
-  const rows = allRows.filter((row) => row !== backgroundRow);
+  const images = { desktop: null, mobile: null };
+  const backgroundRows = allRows.filter((row) => {
+    const match = labelledRow(row, BACKGROUND_LABELS);
+    if (!match) return false;
+    images[match.part] = match.cell.querySelector('picture') || match.cell.querySelector('img');
+    return true;
+  });
+  // the earlier form: only the first row can be the background, so a content row left without
+  // text stays content
+  if (!backgroundRows.length && allRows.length && isBackgroundRow(allRows[0])) {
+    backgroundRows.push(allRows[0]);
+    const pictures = [...allRows[0].querySelectorAll('picture')];
+    const [desktop, mobile] = pictures.length ? pictures : [...allRows[0].querySelectorAll('img')];
+    Object.assign(images, { desktop, mobile });
+  }
+  const rows = allRows.filter((row) => !backgroundRows.includes(row));
   const kinds = ['signup', 'member'];
   const [signupParts, memberParts, ...slideParts] = rows.map((row, i) => readRow(row, kinds[i] || 'slide'));
-  const background = backgroundRow ? buildBackground(backgroundRow) : null;
+  const background = buildBackground(images.desktop, images.mobile);
   block.textContent = '';
   if (background) block.append(background);
 

@@ -2,10 +2,13 @@
  * rewards-catalog: the Rewards catalog. The rewards and the member's points come from the
  * rewards service (scripts/rewards-api.js); the block only holds the authored text and images.
  *
- * Content model (one column; authors may leave out any row):
- *   1. background   picture-only row: the Featured Item band image, then the reward list image
- *   2. heading      Get rewarded for your points
- *   3. featured     Featured Item
+ * Content model: one row per part, a label then its content; authors may leave out any row.
+ *   | Featured Background | (image)                        |  Featured Item band image
+ *   | List Background     | (image)                        |  reward list band image
+ *   | Heading             | Get rewarded for your points   |
+ *   | Featured Title      | Featured Item                  |
+ * The earlier unlabelled form still works: a picture-only row (Featured Item band image, then
+ * the reward list image), then the heading and the Featured Item rows.
  *
  * Which rewards: digital gift cards and mobile coupons only, as the rewards programme offers
  * online. Physical rewards, gas cards, donations and any other type are left out, and so are
@@ -26,7 +29,7 @@
 
 import { catalog, membership, DEFAULT_ERROR } from '../../scripts/rewards-api.js';
 import {
-  el, formatPoints, pointsLine, redeemLink, rewardImage, safeRichText, POINTS_LABEL,
+  el, formatPoints, labelledRow, pointsLine, redeemLink, rewardImage, safeRichText, POINTS_LABEL,
 } from '../../scripts/rewards-ui.js';
 
 const PREFIX = 'rewards-catalog';
@@ -147,14 +150,34 @@ function background(picture, { lazy = true } = {}) {
   return picture;
 }
 
+// row labels (as labelKey makes them) -> parts
+const LABELS = {
+  'featured-background': 'featuredBackground',
+  'featured-item-background': 'featuredBackground',
+  'list-background': 'listBackground',
+  'reward-list-background': 'listBackground',
+  heading: 'heading',
+  'featured-title': 'featuredLabel',
+  'featured-item': 'featuredLabel',
+  featured: 'featuredLabel',
+};
+
 /**
- * Reads the authored rows: rows with pictures hold the band images (any caption beside them is
- * left out), text rows the heading and the Featured Item label (a single text row is the label).
+ * Reads the authored rows. Labelled rows say what they hold; unlabelled rows are read as before:
+ * rows with pictures hold the band images (any caption beside them is left out), text rows the
+ * heading and the Featured Item label (a single text row is the label).
  */
 function readContent(block) {
+  const labelled = {};
   const pictures = [];
   const texts = [];
   [...block.children].forEach((row) => {
+    const match = labelledRow(row, LABELS);
+    if (match) {
+      labelled[match.part] = /background/i.test(match.part)
+        ? match.cell.querySelector('picture') : match.cell.textContent.trim();
+      return;
+    }
     const rowPictures = row.querySelectorAll('picture');
     if (rowPictures.length) {
       pictures.push(...rowPictures);
@@ -163,12 +186,14 @@ function readContent(block) {
     const text = row.textContent.trim();
     if (text) texts.push(text);
   });
-  return {
+  const positional = {
     heading: texts.length > 1 ? texts[0] : '',
     featuredLabel: texts.length ? texts[texts.length - 1] : '',
     featuredBackground: pictures[0],
     listBackground: pictures[1],
   };
+  // a labelled part wins over one read by position
+  return { ...positional, ...Object.fromEntries(Object.entries(labelled).filter(([, v]) => v)) };
 }
 
 /**

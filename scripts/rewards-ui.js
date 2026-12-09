@@ -141,3 +141,26 @@ export function safeRichText(html) {
   clean(template.content);
   return template.content;
 }
+
+/** "Featured Background" -> "featured-background": a row label as a key. */
+export function labelKey(text) {
+  return String(text || '').trim().toLowerCase()
+    .replace(/[^0-9a-z]+/g, '-')
+    .replace(/^-|-$/g, '');
+}
+
+/**
+ * A labelled block row, authored as two columns: a short label, then its content
+ * (| Featured Background | image |). Returns the key and the content cell when the first cell is
+ * one of the given labels (keyed as labelKey does), or null for an unlabelled row.
+ * @param {Element} row
+ * @param {Object<string, string>} labels label key -> part name, e.g. { 'list-background': 'list' }
+ * @returns {{part: string, key: string, cell: Element}|null}
+ */
+export function labelledRow(row, labels) {
+  const cells = [...row.children];
+  if (cells.length < 2 || cells[0].querySelector('picture, img')) return null;
+  const key = labelKey(cells[0].textContent);
+  const part = labels[key];
+  return part ? { part, key, cell: cells[1] } : null;
+}

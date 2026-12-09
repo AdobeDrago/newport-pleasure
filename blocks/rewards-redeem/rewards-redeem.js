@@ -6,8 +6,9 @@
  *
  * The reward is the one in the page address (`?id=7264`), as linked from rewards-catalog.
  *
- * Content model (one column, one row per view, in this order; leave a row's cell empty to use
- * the built-in text, but keep the row so the ones after it stay in place):
+ * Content model: one row per view, labelled in a first column (Reward, Confirmation, Success,
+ * Error, SMS Sign-up) so rows can be left out or reordered; unlabelled rows are read in this
+ * order (keep a row, even empty, so the ones after it stay in place):
  *   1. reward       ### Coupon Value                       value list label
  *                   (paragraphs)                           instructions ("Follow instructions...")
  *                   **Redeem**                             button label
@@ -48,8 +49,8 @@ import {
 import createRewardsDialog from '../../scripts/rewards-dialog.js';
 import { loginUrl } from '../../scripts/secure-guard.js';
 import {
-  el, formatPoints, isLabelParagraph, isLinkParagraph, pointsLine, redeemPage, rewardImage,
-  safeRichText, CATALOG_PAGE, POINTS_LABEL,
+  el, formatPoints, isLabelParagraph, isLinkParagraph, labelledRow, pointsLine, redeemPage,
+  rewardImage, safeRichText, CATALOG_PAGE, POINTS_LABEL,
 } from '../../scripts/rewards-ui.js';
 
 const PREFIX = 'rewards-redeem';
@@ -115,12 +116,15 @@ const FAILURES = {
 };
 let uid = 0;
 
-/** Splits one authored row into heading, text paragraphs, button label and links. */
-function readRow(row) {
+/**
+ * Splits one authored row (or the content cell of a labelled row) into heading, text paragraphs,
+ * button label and links.
+ */
+function readRow(row, { cell: given = null } = {}) {
   const parts = {
     heading: null, paragraphs: [], label: '', links: [],
   };
-  const cell = [...row.children].find((child) => child.textContent.trim()) || row;
+  const cell = given || [...row.children].find((child) => child.textContent.trim()) || row;
   [...cell.children].forEach((child) => {
     if (/^H[1-6]$/.test(child.tagName)) {
       if (!parts.heading) parts.heading = child.textContent.trim();
@@ -136,19 +140,44 @@ function readRow(row) {
   return parts;
 }
 
-/** Rows in order: reward view, confirmation, success, error. Missing rows use the defaults. */
+// row labels (as labelKey makes them) -> views
+const ROW_LABELS = {
+  reward: 'reward',
+  confirmation: 'confirm',
+  confirm: 'confirm',
+  success: 'success',
+  'all-set': 'success',
+  error: 'failure',
+  failure: 'failure',
+  'sms-sign-up': 'sms',
+  'sms-signup': 'sms',
+  sms: 'sms',
+};
+const ORDER = ['reward', 'confirm', 'success', 'failure', 'sms'];
+
+/** Labelled rows by their label; unlabelled ones in order. Missing views use the defaults. */
 function readContent(block) {
-  const [rewardRow, confirm, success, failure, sms] = [...block.children].map(readRow);
+  const views = {};
+  const unlabelled = [];
+  [...block.children].forEach((row) => {
+    const match = labelledRow(row, ROW_LABELS);
+    if (match) views[match.part] = readRow(row, { cell: match.cell });
+    else unlabelled.push(readRow(row));
+  });
+  // unlabelled rows fill the views not labelled, in the authored order
+  ORDER.filter((view) => !views[view]).forEach((view) => {
+    if (unlabelled.length) views[view] = unlabelled.shift();
+  });
   const empty = {
     heading: null, paragraphs: [], label: '', links: [],
   };
   return {
-    reward: rewardRow || empty,
-    confirm: confirm || empty,
-    success: success || empty,
-    failure: failure || empty,
+    reward: views.reward || empty,
+    confirm: views.confirm || empty,
+    success: views.success || empty,
+    failure: views.failure || empty,
     // mobile coupons only, optional: the SMS sign-up (heading, intro, consent, button label)
-    sms: sms && sms.paragraphs.length ? sms : null,
+    sms: views.sms && views.sms.paragraphs.length ? views.sms : null,
   };
 }
 
