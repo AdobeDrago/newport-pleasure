@@ -9,8 +9,10 @@ export const STARTING_AT = 'Starting at';
 
 // Redeem page per reward type; every other type uses the digital item page. The reward id
 // travels as `?id=`, like the `/<id>.html` suffix on the live site.
-const REDEEM_PAGES = { rjr_coupon: '/secure/rewards/catalog/mobile-coupon' };
+const COUPON_PAGE = '/secure/rewards/catalog/mobile-coupon';
 const DIGITAL_ITEM_PAGE = '/secure/rewards/catalog/digital-item';
+// mobile coupon item_group values (as groupKey makes them): rjr_coupon on the live site
+const COUPON_GROUPS = ['rjr-coupon', 'mobile-coupon'];
 export const CATALOG_PAGE = '/secure/rewards/catalog';
 
 // Scene7 rendition for reward images: the live site's 600x376 size, as WebP at quality 90 (the
@@ -39,9 +41,19 @@ export function formatPoints(points) {
   return (Number(points) || 0).toLocaleString('en');
 }
 
+/** An item_group as a key: "RJR_Coupon" -> "rjr-coupon". */
+export function groupKey(group) {
+  return String(group || '').toLowerCase().replace(/[^0-9a-z]+/g, '-');
+}
+
+/** Whether a reward type is a mobile coupon (its own redeem page, wallet and SMS sign-up). */
+export function isCouponGroup(group) {
+  return COUPON_GROUPS.includes(groupKey(group));
+}
+
 /** The redeem page of a reward type, without the reward id. */
 export function redeemPage(group) {
-  return REDEEM_PAGES[group] || DIGITAL_ITEM_PAGE;
+  return isCouponGroup(group) ? COUPON_PAGE : DIGITAL_ITEM_PAGE;
 }
 
 /** The redeem page of a reward. */

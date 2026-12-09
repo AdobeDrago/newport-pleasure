@@ -102,8 +102,12 @@ function imageLink(item, className, { eager = false, sizes = '' } = {}) {
   return link;
 }
 
-/** Whether the member can redeem it now, or how many points are missing. */
+/**
+ * Whether the member can redeem it now, or how many points are missing; nothing when the
+ * balance is unknown (it could not be read).
+ */
 function badge(item, balance) {
+  if (balance === null) return null;
   const missing = item.points - balance;
   const node = el('p', `${PREFIX}-badge`);
   node.classList.toggle(`${PREFIX}-badge-locked`, missing > 0);
@@ -112,7 +116,8 @@ function badge(item, balance) {
 }
 
 function rewardTile(item, balance) {
-  const locked = balance < item.points;
+  // an unknown balance (null) locks nothing, as on the redeem page: the service still checks
+  const locked = balance !== null && balance < item.points;
   const li = el('li', 'rewards-catalog-item');
   li.classList.toggle('locked', locked);
   li.dataset.category = categoryOf(item.group).id;
@@ -217,7 +222,13 @@ function showError(block, message) {
 }
 
 /** The category radios (in a fieldset) and the sort list above the rewards. */
-function buildControls(categories, onChange) {
+/**
+ * @param {Array<{id: string, label: string}>} categories
+ * @param {() => void} onChange
+ * @param {{affordable?: boolean}} [options] `affordable`: offer "Only rewards I can redeem"
+ *   (not when the balance is unknown)
+ */
+function buildControls(categories, onChange, { affordable: withAffordable = true } = {}) {
   uid += 1;
   const controls = el('div', `${PREFIX}-controls`);
   let filter = null;
@@ -237,12 +248,14 @@ function buildControls(categories, onChange) {
     });
     controls.append(filter);
   }
-  const affordableField = el('label', `${PREFIX}-affordable`);
   const affordable = el('input', `${PREFIX}-affordable-input`);
   affordable.type = 'checkbox';
-  affordable.addEventListener('change', onChange);
-  affordableField.append(affordable, el('span', `${PREFIX}-affordable-text`, TEXT.affordable));
-  controls.append(affordableField);
+  if (withAffordable) {
+    const affordableField = el('label', `${PREFIX}-affordable`);
+    affordable.addEventListener('change', onChange);
+    affordableField.append(affordable, el('span', `${PREFIX}-affordable-text`, TEXT.affordable));
+    controls.append(affordableField);
+  }
 
   const sortField = el('div', `${PREFIX}-sort`);
   const sortLabel = el('label', `${PREFIX}-control-label`, TEXT.sort);
@@ -267,7 +280,7 @@ function buildControls(categories, onChange) {
       affordable.checked = false;
       const all = filter?.querySelector(`input[value="${ALL}"]`);
       if (all) all.checked = true;
-      (all || affordable).focus();
+      (all || (affordable.isConnected ? affordable : sort)).focus();
     },
   };
 }
@@ -282,8 +295,8 @@ function sorted(items, how) {
 
 async function loadRewards(block) {
   const eligible = eligibility(block);
-  // the balance shows even when the catalog fails; when it cannot be read, its line is hidden
-  // (keeping its space) and the list still shows with every reward out of reach
+  // the balance shows even when the catalog fails; when it cannot be read (null), its line is
+  // hidden (keeping its space) and the list shows without badges, locks or a featured reward
   const line = block.querySelector('.rewards-catalog-balance');
   const balance = membership()
     .then(({ points }) => {
@@ -293,7 +306,7 @@ async function loadRewards(block) {
     })
     .catch(() => {
       if (line) line.style.visibility = 'hidden';
-      return 0;
+      return null;
     });
   const [all, points] = await Promise.all([catalog(), balance]);
   const items = all.filter((item) => eligible(item.group));
@@ -308,7 +321,8 @@ async function loadRewards(block) {
     list.append(empty);
     return;
   }
-  const featured = items.find((item) => points >= item.points);
+  // the first reward the member can afford; with an unknown balance, none can be told
+  const featured = points === null ? null : items.find((item) => points >= item.points);
   if (featured) block.querySelector('.rewards-catalog-featured')?.append(featuredReward(featured));
 
   // categories in the order above, then any added type
@@ -343,7 +357,7 @@ async function loadRewards(block) {
     empty.hidden = shown.length > 0;
     grid.hidden = !shown.length;
   };
-  controls = buildControls(present, render);
+  controls = buildControls(present, render, { affordable: points !== null });
   showAll.addEventListener('click', () => {
     controls.showAll();
     render();

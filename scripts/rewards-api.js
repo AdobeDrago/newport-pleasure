@@ -465,8 +465,11 @@ export async function fulfilledCode(
   // a minute of slack for the difference between this clock and the service's
   const from = new Date(since.getTime() - 60000);
   const tomorrow = new Date(Date.now() + 86400000);
+  // the list is asked from the day before (UTC dates; the service may read them in US time,
+  // where an evening redeem is still the day before); created_at then does the exact cut
+  const fromDay = new Date(from.getTime() - 86400000);
   const read = () => (mode() === 'live'
-    ? callLive(`rewards/customer/fullfillment-list?afterDate=${isoDate(from)}&beforeDate=${isoDate(tomorrow)}`)
+    ? callLive(`rewards/customer/fullfillment-list?afterDate=${isoDate(fromDay)}&beforeDate=${isoDate(tomorrow)}`)
       .then((response) => response?.data || response)
     : loadMock(previewParam('code') === 'none' ? 'rewards-fulfillment-list-empty.json' : 'rewards-fulfillment-list.json'));
   const codeIn = (data) => {

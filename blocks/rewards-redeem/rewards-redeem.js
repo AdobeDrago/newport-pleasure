@@ -49,8 +49,8 @@ import {
 import createRewardsDialog from '../../scripts/rewards-dialog.js';
 import { loginUrl } from '../../scripts/secure-guard.js';
 import {
-  el, formatPoints, isLabelParagraph, isLinkParagraph, labelledRow, pointsLine, redeemPage,
-  rewardImage, safeRichText, CATALOG_PAGE, POINTS_LABEL,
+  el, formatPoints, isCouponGroup, isLabelParagraph, isLinkParagraph, labelledRow, pointsLine,
+  redeemPage, rewardImage, safeRichText, CATALOG_PAGE, POINTS_LABEL,
 } from '../../scripts/rewards-ui.js';
 
 const PREFIX = 'rewards-redeem';
@@ -59,7 +59,6 @@ const OPTION_ERROR = 'Your request couldn\'t be processed. Please try again late
 // taps on Confirm & Redeem this soon after the popup opens are the rest of a double-tap on Redeem
 const OPEN_GUARD_MS = 600;
 const EARN_PAGE = '/secure/rewards/earn';
-const COUPON_GROUP = 'rjr_coupon';
 // the live SMS sign-up's messages (secure/sms.html, cmp-sms-opt-in-two)
 const SMS_TEXT = {
   phoneLabel: 'Mobile Phone Number',
@@ -231,7 +230,7 @@ function buildReward(item, content, points) {
   const details = el('div', `${PREFIX}-details`);
   details.append(
     el('h1', `${PREFIX}-title`, item.title),
-    pointsLine({ points: item.points, startingAt: item.options.length > 0 }, { prefix: PREFIX, className: `${PREFIX}-cost` }),
+    pointsLine({ points: item.points, startingAt: item.options.length > 1 }, { prefix: PREFIX, className: `${PREFIX}-cost` }),
   );
 
   let select = null;
@@ -407,7 +406,10 @@ function walletButton(fallback) {
 
 /** "xxx-xxx-xxxx" as the member types digits, as the live sign-up formats the number. */
 function formatPhone(value) {
-  const digits = value.replace(/\D/g, '').slice(0, 10);
+  let digits = value.replace(/\D/g, '');
+  // +1 (555) 123-4567 pasted or autofilled: the country code is not part of the number
+  if (digits.length === 11 && digits.startsWith('1')) digits = digits.slice(1);
+  digits = digits.slice(0, 10);
   return [digits.slice(0, 3), digits.slice(3, 6), digits.slice(6)].filter(Boolean).join('-');
 }
 
@@ -418,12 +420,19 @@ function formatPhone(value) {
  */
 function smsSignup(parts) {
   const box = el('div', `${PREFIX}-sms`);
-  box.setAttribute('aria-live', 'polite');
   uid += 1;
   const headingId = `${PREFIX}-sms-heading-${uid}`;
   const heading = el('h3', `${PREFIX}-sms-heading`, parts.heading || 'Get texts from newport');
   heading.id = headingId;
-  const done = (message) => box.replaceChildren(heading, el('p', `${PREFIX}-sms-message`, message));
+  // the message replaces the form: it is announced, and takes the focus when the member was in
+  // the form (disabling Subscribe while sending drops its focus, so the caller says so)
+  const done = (message, { focus = false } = {}) => {
+    const note = el('p', `${PREFIX}-sms-message`, message);
+    note.setAttribute('role', 'status');
+    note.tabIndex = -1;
+    box.replaceChildren(heading, note);
+    if (focus) note.focus();
+  };
 
   // one paragraph is the consent; with more, the first is the intro and the last the consent
   const paragraphs = parts.paragraphs.length > 1 ? parts.paragraphs : [null, ...parts.paragraphs];
@@ -442,7 +451,6 @@ function smsSignup(parts) {
     name: 'phone',
     placeholder: 'xxx-xxx-xxxx',
     autocomplete: 'tel-national',
-    maxLength: 12,
     required: true,
   });
   phone.setAttribute('inputmode', 'numeric');
@@ -495,18 +503,21 @@ function smsSignup(parts) {
     if (!phoneOk) { phone.focus(); return; }
     if (!agree.checked) { agree.focus(); return; }
     sending = true;
+    const hadFocus = form.contains(document.activeElement);
     submit.disabled = true;
     submit.setAttribute('aria-busy', 'true');
     submitError.hidden = true;
     const ok = await smsOptIn(phone.value).catch(() => false);
     if (ok) {
-      done(SMS_TEXT.success);
+      done(SMS_TEXT.success, { focus: hadFocus });
       return;
     }
     sending = false;
     submit.disabled = false;
     submit.removeAttribute('aria-busy');
     submitError.hidden = false;
+    // back to the button that was pressed, so the member can try again from there
+    if (hadFocus) submit.focus();
   });
 
   box.append(heading);
@@ -520,7 +531,7 @@ function smsSignup(parts) {
 
 /** "All set!": the chosen value, the receipt, any claim details, the instructions and links. */
 function buildSuccess(item, parts, smsParts) {
-  const coupon = item.group === COUPON_GROUP;
+  const coupon = isCouponGroup(item.group);
   const view = el('div', `${PREFIX}-view ${PREFIX}-result ${PREFIX}-success`);
   view.hidden = true;
   const heading = el('h2', `${PREFIX}-heading`, parts.heading || 'All set!');
@@ -715,7 +726,7 @@ async function load(block, content) {
       const remaining = membership().then((member) => member.points)
         .catch(() => (Number.isFinite(points) ? Math.max(0, points - chosen.points) : null));
       // a digital item's code comes from its fulfilment, which can take a moment
-      const code = item.group === COUPON_GROUP ? null
+      const code = isCouponGroup(item.group) ? null
         : fulfilledCode({ rewardId: item.id, externalId: chosen.externalId, since: sentAt });
       success.show(chosen, result.claim || {}, remaining, code);
     } else {
