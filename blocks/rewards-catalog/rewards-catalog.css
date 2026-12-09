@@ -179,6 +179,169 @@
   font-size: 12px;
 }
 
+/* the reward's short description and whether it can be redeemed now */
+.rewards-catalog .rewards-catalog-description {
+  width: 129px;
+  margin: 5px 0 0;
+  font-size: 9px;
+  line-height: 12px;
+  text-align: left;
+}
+
+.rewards-catalog .rewards-catalog-description p {
+  margin: 0;
+}
+
+.rewards-catalog .rewards-catalog-badge {
+  display: inline-block;
+  margin: 6px 0 0;
+  padding: 2px 8px;
+  border-radius: 10px;
+  background: var(--newport-component-rewards-catalog-badge-available-background);
+  color: var(--newport-component-rewards-catalog-badge-color);
+  font-family: var(--newport-component-rewards-catalog-name-font-family);
+  font-size: 9px;
+  line-height: 14px;
+  text-transform: uppercase;
+}
+
+.rewards-catalog .rewards-catalog-badge-locked {
+  background: var(--newport-component-rewards-catalog-badge-locked-background);
+}
+
+/* out of reach: the image is dimmed, as a locked reward */
+.rewards-catalog .rewards-catalog-item.locked .rewards-catalog-image img {
+  filter: grayscale(0.6);
+  opacity: 0.55;
+}
+
+/* category filter and sort above the list */
+.rewards-catalog .rewards-catalog-controls {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px 20px;
+  align-items: flex-end;
+  justify-content: center;
+  margin: 0 auto 10px;
+  padding: 0 16px;
+}
+
+.rewards-catalog .rewards-catalog-filter {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  justify-content: center;
+  margin: 0;
+  padding: 0;
+  border: 0;
+}
+
+.rewards-catalog .rewards-catalog-control-label {
+  display: block;
+  width: 100%;
+  margin: 0 0 6px;
+  padding: 0;
+  font-family: var(--newport-component-rewards-catalog-name-font-family);
+  font-size: 11px;
+  line-height: 14px;
+  text-transform: uppercase;
+}
+
+.rewards-catalog .rewards-catalog-filter-option {
+  position: relative;
+  display: inline-block;
+  padding: 6px 14px;
+  border: 1px solid var(--newport-component-rewards-catalog-filter-border);
+  border-radius: 18px;
+  font-family: var(--newport-component-rewards-catalog-name-font-family);
+  font-size: 12px;
+  line-height: 18px;
+  text-transform: uppercase;
+  cursor: pointer;
+}
+
+/* the radio stays in the page for keyboards and screen readers; its label is the visible option */
+.rewards-catalog .rewards-catalog-filter-input {
+  position: absolute;
+  inset: 0;
+  margin: 0;
+  opacity: 0;
+  cursor: pointer;
+}
+
+.rewards-catalog .rewards-catalog-filter-option:has(:checked) {
+  background: var(--newport-component-rewards-catalog-filter-selected-background);
+  color: var(--newport-component-rewards-catalog-filter-selected-color);
+}
+
+.rewards-catalog .rewards-catalog-filter-option:has(:focus-visible) {
+  outline: 2px solid var(--newport-component-rewards-catalog-filter-border);
+  outline-offset: 2px;
+}
+
+.rewards-catalog .rewards-catalog-affordable {
+  display: inline-flex;
+  gap: 8px;
+  align-items: center;
+  min-height: 34px;
+  font-size: 13px;
+  cursor: pointer;
+}
+
+.rewards-catalog .rewards-catalog-affordable-input {
+  width: 18px;
+  height: 18px;
+  margin: 0;
+  accent-color: var(--newport-component-rewards-catalog-filter-selected-background);
+}
+
+.rewards-catalog .rewards-catalog-sort-select {
+  height: 34px;
+  padding: 0 10px;
+  border: 1px solid var(--newport-component-rewards-catalog-sort-border);
+  border-radius: 4px;
+  background: var(--newport-component-rewards-catalog-sort-background);
+  color: var(--newport-component-rewards-catalog-sort-color);
+  font: inherit;
+  font-size: 13px;
+}
+
+.rewards-catalog .rewards-catalog-count {
+  margin: 0 0 4px;
+  font-size: 12px;
+  line-height: 16px;
+}
+
+/* nothing matches the filter (or nothing to list at all) */
+.rewards-catalog .rewards-catalog-empty {
+  margin: 20px auto 0;
+  padding: 0 20px;
+}
+
+.rewards-catalog .rewards-catalog-empty[hidden],
+.rewards-catalog .rewards-catalog-items[hidden] {
+  display: none;
+}
+
+.rewards-catalog .rewards-catalog-empty-text {
+  font-family: var(--newport-component-rewards-catalog-error-font-family);
+  font-size: var(--newport-component-rewards-catalog-error-font-size);
+  line-height: 24px;
+}
+
+.rewards-catalog .rewards-catalog-empty-reset {
+  margin: 12px 0 0;
+  padding: 6px 14px;
+  border: 1px solid var(--newport-component-rewards-catalog-filter-border);
+  border-radius: 18px;
+  background: none;
+  color: inherit;
+  font-family: var(--newport-component-rewards-catalog-name-font-family);
+  font-size: 12px;
+  text-transform: uppercase;
+  cursor: pointer;
+}
+
 /* error under the empty reward list, as on the live site: the warning icon over the message */
 .rewards-catalog .rewards-catalog-error {
   margin: 0 auto;
@@ -281,6 +444,24 @@
 
   .rewards-catalog .rewards-catalog-item-points .rewards-catalog-points {
     font-size: 18px;
+  }
+
+  .rewards-catalog .rewards-catalog-description {
+    width: 380px;
+    margin: 10px 0 0;
+    font-size: 14px;
+    line-height: 18px;
+  }
+
+  .rewards-catalog .rewards-catalog-badge {
+    margin: 10px 0 0;
+    padding: 3px 12px;
+    font-size: 12px;
+    line-height: 18px;
+  }
+
+  .rewards-catalog .rewards-catalog-controls {
+    margin-bottom: 30px;
   }
 }
 

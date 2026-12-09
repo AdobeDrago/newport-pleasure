@@ -528,6 +528,15 @@
   --newport-component-rewards-catalog-image-border-radius: var(--newport-system-shape-radius-control);
   --newport-component-rewards-catalog-error-font-size: var(--newport-system-typography-body-font-size);
   --newport-component-rewards-catalog-error-font-family: var(--newport-system-typography-reward-message-font-family);
+  --newport-component-rewards-catalog-filter-border: var(--newport-system-color-action-reward-background-start);
+  --newport-component-rewards-catalog-filter-selected-background: var(--newport-system-color-action-reward-background-start);
+  --newport-component-rewards-catalog-filter-selected-color: var(--newport-system-color-action-reward-foreground);
+  --newport-component-rewards-catalog-sort-background: var(--newport-system-color-surface-inverse);
+  --newport-component-rewards-catalog-sort-border: var(--newport-system-color-border-field);
+  --newport-component-rewards-catalog-sort-color: var(--newport-system-color-text-value);
+  --newport-component-rewards-catalog-badge-available-background: var(--newport-system-color-surface-reward-tab-active);
+  --newport-component-rewards-catalog-badge-locked-background: var(--newport-system-color-surface-panel);
+  --newport-component-rewards-catalog-badge-color: var(--newport-system-color-text-primary);
   --newport-component-content-toolbar-bar-height: var(--newport-system-size-bar-height);
   --newport-component-content-toolbar-bar-padding-inline: var(--newport-system-spacing-inset-field);
   --newport-component-content-toolbar-bar-background: var(--newport-system-color-surface-default);

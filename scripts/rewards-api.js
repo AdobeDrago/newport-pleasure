@@ -183,8 +183,9 @@ export function membership() {
 /**
  * The rewards catalog, in display order: highest `item_order` first, then cheapest, then by name.
  * Like the live site, only rewards with an `item_variant` are listed.
+ * A reward with no `item_variant` has no value left to redeem (out of stock) and is left out.
  * @returns {Promise<Array<{id: string, title: string, points: number, image: string,
- *   startingAt: boolean, group: string}>>}
+ *   startingAt: boolean, group: string, description: string}>>}
  */
 export async function catalog() {
   let data;
@@ -212,6 +213,8 @@ export async function catalog() {
       // a reward with several point levels shows "Starting at"
       startingAt: String(item.content.item_variant).includes(','),
       group: item.content.item_group || '',
+      // the reward's short description, when the catalog carries it (rich text)
+      description: item.content.issuance_item_data?.short_description || '',
       order: Number(item.content.item_order) || 0,
     }))
     .sort((a, b) => b.order - a.order || a.points - b.points || a.title.localeCompare(b.title))

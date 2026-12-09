@@ -7,29 +7,91 @@
  *   2. heading      Get rewarded for your points
  *   3. featured     Featured Item
  *
+ * Which rewards: digital gift cards and mobile coupons only, as the rewards programme offers
+ * online. Physical rewards, gas cards, donations and any other type are left out, and so are
+ * rewards with no value left to redeem (out of stock; the rewards service sends no item_variant).
+ * Block options: `show-<item_group>` adds a type (e.g. Rewards Catalog (show-gasbuddy-ecode)),
+ * `show-all` lists every type as the live site does, `hide-<item_group>` leaves one out.
+ *
  * As on the live site: the featured reward is the first one the member can afford; when none is,
  * the Featured Item band keeps only its title. Every reward, the featured one included, is listed
- * under it, the ones out of reach marked locked. Links go to the redeem page of the reward's type
- * (item_group: mobile coupons to the coupon page, every other reward to the digital item page).
+ * under it. Links go to the redeem flow of the reward's type (item_group): mobile coupons to the
+ * coupon page (its wallet and barcode), digital gift cards to the digital item page.
  *
- * Hiding reward types, like the live site's catalog filter (data-filter-catalog-items): the block
- * option `hide-<item_group>` leaves out every reward of that type, e.g. Rewards Catalog
- * (hide-gasbuddy, hide-physical). Newport's catalog hides none, so it lists everything the
- * rewards service returns. With nothing left to list, the bands stay without rewards.
+ * Above the list: a category filter (when there is more than one category), "Only rewards I can
+ * redeem" and a sort (featured order, points low to high, points high to low). Each card shows its
+ * image, name, points, short description and whether the member can redeem it now or how many
+ * points are missing. When no reward matches, a message says so with a way back to every reward.
  */
 
 import { catalog, membership, DEFAULT_ERROR } from '../../scripts/rewards-api.js';
 import {
-  el, formatPoints, pointsLine, redeemLink, rewardImage, POINTS_LABEL,
+  el, formatPoints, pointsLine, redeemLink, rewardImage, safeRichText, POINTS_LABEL,
 } from '../../scripts/rewards-ui.js';
 
 const PREFIX = 'rewards-catalog';
 
-function imageLink(item, className, { eager = false } = {}) {
+// how wide the images show (rewards-catalog.css), so the browser picks the right rendition
+const TILE_SIZES = '(width >= 768px) 380px, 129px';
+const FEATURE_SIZES = '(width >= 992px) 479px, 224px';
+
+// reward types listed by default, by category; the gift card group has had several names
+const CATEGORIES = [
+  { id: 'gift-card', label: 'Digital Gift Cards', groups: ['digital-gift-card', 'giftcard', 'gift-card', 'digital-item'] },
+  { id: 'coupon', label: 'Mobile Coupons', groups: ['rjr-coupon', 'mobile-coupon'] },
+];
+const ALL = 'all';
+const SORTS = [
+  { id: 'featured', label: 'Featured' },
+  { id: 'points-asc', label: 'Points: Low to High' },
+  { id: 'points-desc', label: 'Points: High to Low' },
+];
+const TEXT = {
+  filter: 'Category',
+  all: 'All Rewards',
+  sort: 'Sort by',
+  affordable: 'Only rewards I can redeem',
+  available: 'Available',
+  needed: '{{points}} more PTS needed',
+  count: (n) => `Showing ${n} reward${n === 1 ? '' : 's'}`,
+  noMatch: 'No rewards match your selection. Earn more points or show every reward.',
+  showAll: 'Show All Rewards',
+  none: 'No rewards are available right now. Please check back soon.',
+};
+let uid = 0;
+
+// item_group as a block option name: "rjr_donation" -> "rjr-donation"
+const optionName = (group) => String(group || '').toLowerCase().replace(/[^0-9a-z]+/g, '-');
+
+/** The category of a reward type: a listed one, or the type itself (added with show-…). */
+function categoryOf(group) {
+  const name = optionName(group);
+  const known = CATEGORIES.find((category) => category.groups.includes(name));
+  if (known) return known;
+  const label = name.split('-').filter(Boolean).map((w) => w[0].toUpperCase() + w.slice(1)).join(' ');
+  return { id: name, label: label || 'Other', groups: [name] };
+}
+
+/** Which reward types the block lists, from its options. */
+function eligibility(block) {
+  const options = [...block.classList];
+  const named = (prefix) => options.filter((name) => name.startsWith(prefix))
+    .map((name) => name.slice(prefix.length));
+  const shown = named('show-');
+  const hidden = named('hide-');
+  return (group) => {
+    const name = optionName(group);
+    if (hidden.includes(name)) return false;
+    return shown.includes('all') || shown.includes(name)
+      || CATEGORIES.some((category) => category.groups.includes(name));
+  };
+}
+
+function imageLink(item, className, { eager = false, sizes = '' } = {}) {
   const link = el('a', className);
   link.href = redeemLink(item);
   if (item.image) {
-    const img = rewardImage(item.image, item.title, { eager });
+    const img = rewardImage(item.image, item.title, { eager, sizes });
     // the featured reward sits near the top of the page: fetch it straight away
     if (eager) img.fetchPriority = 'high';
     link.append(img);
@@ -37,22 +99,36 @@ function imageLink(item, className, { eager = false } = {}) {
   return link;
 }
 
-function rewardTile(item, locked) {
+/** Whether the member can redeem it now, or how many points are missing. */
+function badge(item, balance) {
+  const missing = item.points - balance;
+  const node = el('p', `${PREFIX}-badge`);
+  node.classList.toggle(`${PREFIX}-badge-locked`, missing > 0);
+  node.textContent = missing > 0 ? TEXT.needed.replace('{{points}}', formatPoints(missing)) : TEXT.available;
+  return node;
+}
+
+function rewardTile(item, balance) {
+  const locked = balance < item.points;
   const li = el('li', 'rewards-catalog-item');
   li.classList.toggle('locked', locked);
-  li.append(
-    imageLink(item, 'rewards-catalog-image'),
+  li.dataset.category = categoryOf(item.group).id;
+  const description = item.description ? el('div', `${PREFIX}-description`) : null;
+  if (description) description.append(safeRichText(item.description));
+  li.append(...[
+    imageLink(item, 'rewards-catalog-image', { sizes: TILE_SIZES }),
     el('p', 'rewards-catalog-name', item.title),
     pointsLine(item, { prefix: PREFIX, className: 'rewards-catalog-item-points' }),
-  );
+    description,
+    badge(item, balance),
+  ].filter(Boolean));
   return li;
 }
 
-function featuredReward(item, locked) {
+function featuredReward(item) {
   const feature = el('div', 'rewards-catalog-feature');
-  feature.classList.toggle('locked', locked);
   feature.append(
-    imageLink(item, 'rewards-catalog-feature-image', { eager: true }),
+    imageLink(item, 'rewards-catalog-feature-image', { eager: true, sizes: FEATURE_SIZES }),
     el('p', 'rewards-catalog-feature-name', item.title),
     pointsLine(item, { prefix: PREFIX, className: 'rewards-catalog-feature-points' }),
   );
@@ -101,6 +177,8 @@ function readContent(block) {
  */
 function showError(block, message) {
   block.querySelector('.rewards-catalog-feature')?.remove();
+  block.querySelector('.rewards-catalog-controls')?.remove();
+  block.querySelector('.rewards-catalog-empty')?.remove();
   const list = block.querySelector('.rewards-catalog-list');
   const items = list.querySelector('.rewards-catalog-items') || list.appendChild(el('ul', 'rewards-catalog-items'));
   items.replaceChildren();
@@ -113,13 +191,72 @@ function showError(block, message) {
   list.after(error);
 }
 
-// item_group as a block option name: "rjr_donation" -> "rjr-donation"
-const optionName = (group) => String(group || '').toLowerCase().replace(/[^0-9a-z]+/g, '-');
+/** The category radios (in a fieldset) and the sort list above the rewards. */
+function buildControls(categories, onChange) {
+  uid += 1;
+  const controls = el('div', `${PREFIX}-controls`);
+  let filter = null;
+  if (categories.length > 1) {
+    filter = el('fieldset', `${PREFIX}-filter`);
+    filter.append(el('legend', `${PREFIX}-control-label`, TEXT.filter));
+    [{ id: ALL, label: TEXT.all }, ...categories].forEach((category, i) => {
+      const option = el('label', `${PREFIX}-filter-option`);
+      const input = el('input', `${PREFIX}-filter-input`);
+      input.type = 'radio';
+      input.name = `${PREFIX}-category-${uid}`;
+      input.value = category.id;
+      input.checked = i === 0;
+      input.addEventListener('change', onChange);
+      option.append(input, el('span', `${PREFIX}-filter-text`, category.label));
+      filter.append(option);
+    });
+    controls.append(filter);
+  }
+  const affordableField = el('label', `${PREFIX}-affordable`);
+  const affordable = el('input', `${PREFIX}-affordable-input`);
+  affordable.type = 'checkbox';
+  affordable.addEventListener('change', onChange);
+  affordableField.append(affordable, el('span', `${PREFIX}-affordable-text`, TEXT.affordable));
+  controls.append(affordableField);
+
+  const sortField = el('div', `${PREFIX}-sort`);
+  const sortLabel = el('label', `${PREFIX}-control-label`, TEXT.sort);
+  const sort = el('select', `${PREFIX}-sort-select`);
+  sort.id = `${PREFIX}-sort-${uid}`;
+  sortLabel.htmlFor = sort.id;
+  SORTS.forEach(({ id, label }) => {
+    const option = el('option', '', label);
+    option.value = id;
+    sort.append(option);
+  });
+  sort.addEventListener('change', onChange);
+  sortField.append(sortLabel, sort);
+  controls.append(sortField);
+  return {
+    controls,
+    category: () => filter?.querySelector('input:checked')?.value || ALL,
+    affordableOnly: () => affordable.checked,
+    sort: () => sort.value,
+    // every reward again: all categories, affordable or not; focus stays on the filter
+    showAll: () => {
+      affordable.checked = false;
+      const all = filter?.querySelector(`input[value="${ALL}"]`);
+      if (all) all.checked = true;
+      (all || affordable).focus();
+    },
+  };
+}
+
+function sorted(items, how) {
+  const byTitle = (a, b) => a.title.localeCompare(b.title);
+  if (how === 'points-asc') return [...items].sort((a, b) => a.points - b.points || byTitle(a, b));
+  if (how === 'points-desc') return [...items].sort((a, b) => b.points - a.points || byTitle(a, b));
+  // featured: the rewards service's order
+  return items;
+}
 
 async function loadRewards(block) {
-  const hidden = [...block.classList]
-    .filter((name) => name.startsWith('hide-'))
-    .map((name) => name.slice('hide-'.length));
+  const eligible = eligibility(block);
   // the balance shows even when the catalog fails; when it cannot be read, its line is hidden
   // (keeping its space) and the list still shows with every reward out of reach
   const line = block.querySelector('.rewards-catalog-balance');
@@ -134,15 +271,60 @@ async function loadRewards(block) {
       return 0;
     });
   const [all, points] = await Promise.all([catalog(), balance]);
-  const items = all.filter((item) => !hidden.includes(optionName(item.group)));
-  // as on the live site, an empty catalog (or one whose every reward is hidden) lists nothing
-  if (!items.length) return;
-  const isLocked = (item) => points < item.points;
-  const featured = items.find((item) => !isLocked(item));
-  if (featured) block.querySelector('.rewards-catalog-featured')?.append(featuredReward(featured, false));
-  const list = el('ul', 'rewards-catalog-items');
-  list.append(...items.map((item) => rewardTile(item, isLocked(item))));
-  block.querySelector('.rewards-catalog-list').append(list);
+  const items = all.filter((item) => eligible(item.group));
+  const list = block.querySelector('.rewards-catalog-list');
+  const empty = el('div', `${PREFIX}-empty`);
+  const emptyText = el('p', `${PREFIX}-empty-text`);
+  empty.append(emptyText);
+  empty.hidden = true;
+  if (!items.length) {
+    emptyText.textContent = TEXT.none;
+    empty.hidden = false;
+    list.append(empty);
+    return;
+  }
+  const featured = items.find((item) => points >= item.points);
+  if (featured) block.querySelector('.rewards-catalog-featured')?.append(featuredReward(featured));
+
+  // categories in the order above, then any added type
+  const present = [];
+  items.forEach((item) => {
+    const category = categoryOf(item.group);
+    if (!present.some((c) => c.id === category.id)) present.push(category);
+  });
+  const order = (c) => {
+    const i = CATEGORIES.findIndex((known) => known.id === c.id);
+    return i < 0 ? CATEGORIES.length : i;
+  };
+  present.sort((a, b) => order(a) - order(b));
+
+  const grid = el('ul', 'rewards-catalog-items');
+  const status = el('p', `${PREFIX}-count`);
+  status.setAttribute('role', 'status');
+  const showAll = el('button', `${PREFIX}-empty-reset`, TEXT.showAll);
+  showAll.type = 'button';
+  empty.append(showAll);
+
+  let controls = null;
+  const render = () => {
+    const category = controls ? controls.category() : ALL;
+    const affordableOnly = controls ? controls.affordableOnly() : false;
+    const shown = sorted(items, controls ? controls.sort() : 'featured')
+      .filter((item) => category === ALL || categoryOf(item.group).id === category)
+      .filter((item) => !affordableOnly || points >= item.points);
+    grid.replaceChildren(...shown.map((item) => rewardTile(item, points)));
+    status.textContent = TEXT.count(shown.length);
+    emptyText.textContent = TEXT.noMatch;
+    empty.hidden = shown.length > 0;
+    grid.hidden = !shown.length;
+  };
+  controls = buildControls(present, render);
+  showAll.addEventListener('click', () => {
+    controls.showAll();
+    render();
+  });
+  list.append(controls.controls, status, grid, empty);
+  render();
 }
 
 /**
