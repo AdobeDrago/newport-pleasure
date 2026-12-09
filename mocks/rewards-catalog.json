@@ -13,7 +13,8 @@
           "item_group": "rjr_coupon",
           "item_order": 2,
           "issuance_item_data": {
-            "image_url": "https://s7d2.scene7.com/is/image/reynoldsamerican/newport-catalog-coupon"
+            "image_url": "https://s7d2.scene7.com/is/image/reynoldsamerican/newport-catalog-coupon",
+            "short_description": "Save on a single pack of Newport cigarettes at participating stores."
           }
         }
       },
@@ -25,10 +26,72 @@
         "content": {
           "tile_title": "Prepaid Mastercard®",
           "item_variant": "5000,10000,25000",
-          "item_group": "giftcard",
+          "item_group": "digital_gift_card",
           "item_order": 1,
           "issuance_item_data": {
+            "image_url": "https://s7d2.scene7.com/is/image/reynoldsamerican/Mastercard_Prepaid_Card",
+            "short_description": "A prepaid card for everyday purchases, delivered by email."
+          }
+        }
+      },
+      {
+        "id": 7265,
+        "name": "Newport Mobile Coupon - Carton",
+        "points": 2750,
+        "image_url": "https://s7d2.scene7.com/is/image/reynoldsamerican/newport-catalog-coupon",
+        "content": {
+          "tile_title": "Newport Mobile Coupon - Carton",
+          "item_variant": "2750",
+          "item_group": "rjr_coupon",
+          "item_order": 2,
+          "issuance_item_data": {
+            "image_url": "https://s7d2.scene7.com/is/image/reynoldsamerican/newport-catalog-coupon",
+            "short_description": "Save on a carton of Newport cigarettes at participating stores."
+          }
+        }
+      },
+      {
+        "id": 8801,
+        "name": "Newport Rewards Hat",
+        "points": 3000,
+        "image_url": "https://s7d2.scene7.com/is/image/reynoldsamerican/newport-catalog-coupon",
+        "content": {
+          "tile_title": "Newport Rewards Hat",
+          "item_variant": "3000",
+          "item_group": "physical",
+          "item_order": 3,
+          "issuance_item_data": {
+            "image_url": "https://s7d2.scene7.com/is/image/reynoldsamerican/newport-catalog-coupon"
+          }
+        }
+      },
+      {
+        "id": 8802,
+        "name": "GasBuddy Gas Card",
+        "points": 1500,
+        "image_url": "https://s7d2.scene7.com/is/image/reynoldsamerican/Mastercard_Prepaid_Card",
+        "content": {
+          "tile_title": "GasBuddy Gas Card",
+          "item_variant": "1500",
+          "item_group": "gasbuddy_ecode",
+          "item_order": 3,
+          "issuance_item_data": {
             "image_url": "https://s7d2.scene7.com/is/image/reynoldsamerican/Mastercard_Prepaid_Card"
+          }
+        }
+      },
+      {
+        "id": 8803,
+        "name": "Newport Mobile Coupon - Limited",
+        "points": 400,
+        "image_url": "https://s7d2.scene7.com/is/image/reynoldsamerican/newport-catalog-coupon",
+        "content": {
+          "tile_title": "Newport Mobile Coupon - Limited",
+          "item_variant": "",
+          "item_group": "rjr_coupon",
+          "item_order": 4,
+          "issuance_item_data": {
+            "image_url": "https://s7d2.scene7.com/is/image/reynoldsamerican/newport-catalog-coupon"
           }
         }
       }

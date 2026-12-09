@@ -1,0 +1,7 @@
+{
+  "redeemResult": {
+    "success": false,
+    "errorCode": "121",
+    "errorMessage": "Reward coupons unavailable."
+  }
+}

@@ -7,7 +7,11 @@
  *   mock - same response shapes as the live service, read from /mocks/rewards-*.json.
  *          Preview parameters: `?member=true|false` forces the membership state, `?points=1000`
  *          sets the points balance, `?enroll=error`, `?catalog=error` and `?redeem=error` make
- *          sign-up, the catalog or redeeming fail. A mock sign-up is remembered for the browser
+ *          sign-up, the catalog or redeeming fail (`?redeem=points|stock|session|network` pick
+ *          the redeem failure, `?redeem=claim` a success with claim details; see redeem();
+ *          `?code=none` a digital item whose code is not fulfilled yet, `?sms=on|error` a
+ *          member who already gets texts or a failing SMS sign-up).
+ *          A mock sign-up is remembered for the browser
  *          session, so a reload shows the member view. The visitor is a non-member on the enroll
  *          page (rewards-profile-info.json) and a member on every other page.
  *   live - calls the live service. `rewards-api-base` (page metadata) is its base URL.
@@ -77,7 +81,11 @@ async function callLive(path, options = {}) {
     ...rest,
     headers: { ...(rest.body ? { 'Content-Type': 'application/json' } : {}), ...headers },
   });
-  if (!resp.ok) throw new Error(`${path} ${resp.status}`);
+  if (!resp.ok) {
+    const error = new Error(`${path} ${resp.status}`);
+    error.status = resp.status;
+    throw error;
+  }
   return resp.json();
 }
 
@@ -175,8 +183,9 @@ export function membership() {
 /**
  * The rewards catalog, in display order: highest `item_order` first, then cheapest, then by name.
  * Like the live site, only rewards with an `item_variant` are listed.
+ * A reward with no `item_variant` has no value left to redeem (out of stock) and is left out.
  * @returns {Promise<Array<{id: string, title: string, points: number, image: string,
- *   startingAt: boolean, group: string}>>}
+ *   startingAt: boolean, group: string, description: string}>>}
  */
 export async function catalog() {
   let data;
@@ -204,6 +213,8 @@ export async function catalog() {
       // a reward with several point levels shows "Starting at"
       startingAt: String(item.content.item_variant).includes(','),
       group: item.content.item_group || '',
+      // the reward's short description, when the catalog carries it (rich text)
+      description: item.content.issuance_item_data?.short_description || '',
       order: Number(item.content.item_order) || 0,
     }))
     .sort((a, b) => b.order - a.order || a.points - b.points || a.title.localeCompare(b.title))
@@ -317,17 +328,99 @@ export async function reward(id) {
   };
 }
 
+/*
+ * Why a redeem failed, from the service's error code (the live site's error list,
+ * /content/dam/loyaltyplus/error-messages/newport.json) or from the request itself:
+ *   points   - not enough points (381, 382, 607)
+ *   stock    - the reward or value cannot be had now: inactive, out of coupons, not found or a
+ *              redemption limit reached (110, 120, 121, 751, 608, 609, 610)
+ *   session  - the sign-in has expired (HTTP 401 or 403)
+ *   network  - no answer: the request may or may not have reached the service
+ *   server   - anything else the service refused or failed with
+ */
+const REDEEM_ERRORS = {
+  points: ['381', '382', '607'],
+  stock: ['110', '120', '121', '608', '609', '610', '751'],
+};
+
+function redeemErrorKind(code) {
+  return Object.keys(REDEEM_ERRORS).find((kind) => REDEEM_ERRORS[kind].includes(code)) || 'server';
+}
+
+function requestErrorKind(error) {
+  if (error?.status === 401 || error?.status === 403) return 'session';
+  // fetch rejects with a TypeError when the connection drops or no answer comes back; a gateway
+  // that gave up waiting (502, 504) leaves it just as open whether the redeem went through
+  if (error instanceof TypeError || !error?.status || [502, 504].includes(error.status)) return 'network';
+  return 'server';
+}
+
+/*
+ * Details a redeem answer may carry. The live site's answer carries none today: a digital item's
+ * code is read from the fulfilments (fulfilledCode), a mobile coupon is in the coupon wallet
+ * (openCouponWallet). These show when the service does send them, under any of these names.
+ */
+const CLAIM_FIELDS = {
+  code: ['code', 'promoCode', 'voucherCode', 'couponCode'],
+  email: ['email', 'emailAddress'],
+  confirmation: ['confirmationNumber', 'transactionId', 'redemptionId'],
+};
+
+function claimOf(data) {
+  if (!data || typeof data !== 'object') return {};
+  return Object.fromEntries(Object.entries(CLAIM_FIELDS).map(([key, names]) => {
+    const name = names.find((n) => data[n] !== undefined && String(data[n]).trim());
+    return [key, name ? String(data[name]).trim() : ''];
+  }).filter(([, value]) => value));
+}
+
+// preview parameters for the failure kinds that never come back from a mock file
+const MOCK_REQUEST_ERRORS = {
+  session: () => Object.assign(new Error('mock session expired'), { status: 401 }),
+  network: () => new TypeError('mock network drop'),
+};
+// ?redeem= value -> mock file
+const MOCK_REDEEM_FILES = {
+  error: 'rewards-redeem-error.json',
+  points: 'rewards-redeem-points.json',
+  stock: 'rewards-redeem-stock.json',
+  claim: 'rewards-redeem-claim.json',
+};
+
 /**
- * Redeems a reward value. On success the balance changes, so BALANCE_EVENT is fired on window.
+ * Redeems a reward value: one request for every reward type, as on the live site (the service
+ * fulfils it by type). It never rejects: a failure says why in `kind`. When points may have
+ * changed (a success, or a request that got no answer) the balance is read again on the next
+ * ask and BALANCE_EVENT is fired on window.
+ *
+ * Previews: `?redeem=error|points|stock|session|network|claim` picks the answer.
  * @param {string} externalId
  * @param {{points?: number}} [options] Points the value costs (the mock balance subtracts them)
- * @returns {Promise<{success: boolean, errorCode: string, errorMessage: string}>}
+ * @returns {Promise<{success: boolean, kind: string, errorCode: string, errorMessage: string,
+ *   claim: {code?: string, email?: string, confirmation?: string}}>}
  */
 export async function redeem(externalId, { points = 0 } = {}) {
-  const data = mode() === 'live'
-    ? await callLive('rewards/customer/catalog/redeem', { method: 'POST', body: JSON.stringify({ externalId }) })
-      .then((response) => response?.data || response)
-    : await loadMock(previewParam('redeem') === 'error' ? 'rewards-redeem-error.json' : 'rewards-redeem.json');
+  let data;
+  try {
+    if (mode() === 'live') {
+      data = await callLive('rewards/customer/catalog/redeem', { method: 'POST', body: JSON.stringify({ externalId }) })
+        .then((response) => response?.data || response);
+    } else {
+      const preview = previewParam('redeem');
+      if (MOCK_REQUEST_ERRORS[preview]) throw MOCK_REQUEST_ERRORS[preview]();
+      data = await loadMock(MOCK_REDEEM_FILES[preview] || 'rewards-redeem.json');
+    }
+  } catch (e) {
+    const kind = requestErrorKind(e);
+    if (kind === 'network') {
+      // the redeem may have gone through: let every balance on the page read it again
+      forgetMembership();
+      window.dispatchEvent(new CustomEvent(BALANCE_EVENT));
+    }
+    return {
+      success: false, kind, errorCode: '', errorMessage: '', claim: {},
+    };
+  }
   const result = data?.redeemResult || {};
   const success = Boolean(result.success);
   if (success) {
@@ -342,9 +435,122 @@ export async function redeem(externalId, { points = 0 } = {}) {
     forgetMembership();
     window.dispatchEvent(new CustomEvent(BALANCE_EVENT));
   }
+  const errorCode = success ? '' : String(result.errorCode ?? '');
   return {
     success,
-    errorCode: success ? '' : String(result.errorCode ?? ''),
+    kind: success ? '' : redeemErrorKind(errorCode),
+    errorCode,
     errorMessage: success ? '' : (result.errorMessage || DEFAULT_ERROR),
+    claim: success ? claimOf(result.data) : {},
   };
+}
+
+const wait = (ms) => new Promise((resolve) => { setTimeout(resolve, ms); });
+const isoDate = (date) => date.toISOString().split('T')[0];
+
+/**
+ * The code of a reward just redeemed (a digital gift card's e-code), read the way the live site's
+ * redemption history reads it: GET rewards/customer/fullfillment-list?afterDate&beforeDate ->
+ * { lookupResult: { data: [{ status, reward: { id, external_id }, event: { created_at },
+ * fulfillments: [{ detail: { codes: [...] | code } }] }] } }. Fulfilment can lag the redeem, so
+ * the list is read a few times before giving up.
+ * @param {{rewardId: string, externalId: string, since: Date}} redeemed
+ * @param {{tries?: number, delay?: number}} [options]
+ * @returns {Promise<string>} the code, or '' when there is none (yet)
+ */
+export async function fulfilledCode(
+  { rewardId, externalId, since },
+  { tries = 3, delay = 2000 } = {},
+) {
+  // a minute of slack for the difference between this clock and the service's
+  const from = new Date(since.getTime() - 60000);
+  const tomorrow = new Date(Date.now() + 86400000);
+  // the list is asked from the day before (UTC dates; the service may read them in US time,
+  // where an evening redeem is still the day before); created_at then does the exact cut
+  const fromDay = new Date(from.getTime() - 86400000);
+  const read = () => (mode() === 'live'
+    ? callLive(`rewards/customer/fullfillment-list?afterDate=${isoDate(fromDay)}&beforeDate=${isoDate(tomorrow)}`)
+      .then((response) => response?.data || response)
+    : loadMock(previewParam('code') === 'none' ? 'rewards-fulfillment-list-empty.json' : 'rewards-fulfillment-list.json'));
+  const codeIn = (data) => {
+    const entries = (data?.lookupResult?.data || [])
+      .filter((entry) => String(entry?.reward?.external_id ?? '') === externalId
+        || String(entry?.reward?.id ?? '') === rewardId)
+      // the mock list is not dated like a live one
+      .filter((entry) => mode() !== 'live' || new Date(entry?.event?.created_at) >= from)
+      .sort((x, y) => new Date(y?.event?.created_at) - new Date(x?.event?.created_at));
+    const detail = entries[0]?.fulfillments?.[0]?.detail || {};
+    return String(detail.codes?.[0] ?? detail.code ?? '').trim();
+  };
+  // one read at a time, a few seconds apart, until the code is there
+  for (let attempt = 0; attempt < tries; attempt += 1) {
+    /* eslint-disable no-await-in-loop */
+    if (attempt) await wait(delay);
+    const code = await read().then(codeIn).catch(() => '');
+    /* eslint-enable no-await-in-loop */
+    if (code) return code;
+  }
+  return '';
+}
+
+/**
+ * Whether the member already gets texts (GET profile/text-subscription -> true | false), as the
+ * live site's SMS sign-up asks. Previews: `?sms=on` for a member who does.
+ * @returns {Promise<boolean>}
+ */
+export async function textSubscription() {
+  if (mode() !== 'live') return previewParam('sms') === 'on';
+  const data = await callLive('profile/text-subscription');
+  return (data?.data ?? data) === true;
+}
+
+/**
+ * Signs the member up for texts at this number (POST profile/sms-optin { phone } -> { success }),
+ * as the live site's SMS sign-up does. Previews: `?sms=error` makes it fail.
+ * @param {string} phone xxx-xxx-xxxx
+ * @returns {Promise<boolean>} whether the sign-up went through
+ */
+export async function smsOptIn(phone) {
+  if (mode() !== 'live') {
+    await wait(300);
+    return previewParam('sms') !== 'error';
+  }
+  const data = await callLive('profile/sms-optin', {
+    method: 'POST',
+    body: JSON.stringify({ phone, isBadgeEnabled: false, category: '' }),
+  });
+  return (data?.data ?? data)?.success === true;
+}
+
+/**
+ * Opens the member's mobile coupons (where a coupon's barcode is shown in store), as the live
+ * site's Coupons page does: POST offers/spa-claim -> { url }, then a form post to that address.
+ * On previews it goes to the Coupons page. Resolves false when the address could not be had.
+ * @param {string} [fallback] page to go to on previews
+ * @returns {Promise<boolean>}
+ */
+export async function openCouponWallet(fallback = '/secure/coupons') {
+  if (mode() !== 'live') {
+    window.location.assign(fallback);
+    return true;
+  }
+  let url;
+  try {
+    const data = await callLive('offers/spa-claim', { method: 'POST' });
+    url = (data?.data ?? data)?.url;
+  } catch (e) {
+    return false;
+  }
+  if (!url || !/^https:\/\//i.test(url)) return false;
+  const form = document.createElement('form');
+  form.method = 'POST';
+  form.action = url;
+  const source = document.createElement('input');
+  source.type = 'hidden';
+  source.name = 'source';
+  source.value = window.location.hostname;
+  form.append(source);
+  document.body.append(form);
+  form.submit();
+  return true;
 }

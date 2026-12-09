@@ -1,0 +1,10 @@
+{
+  "redeemResult": {
+    "success": true,
+    "data": {
+      "code": "NWP-7Q4K-2M9X",
+      "confirmationNumber": "R-20261209-0042",
+      "email": "member@example.com"
+    }
+  }
+}
