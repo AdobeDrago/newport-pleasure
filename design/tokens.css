@@ -23,6 +23,7 @@
   --newport-reference-color-alpha-gold-deep-light-70: #d09d3db3;
   --newport-reference-color-alpha-ink-80: #101418cc;
   --newport-reference-color-alpha-black-60: #0009;
+  --newport-reference-color-alpha-black-25: #00000040;
   --newport-reference-color-status-red: #ed1c24;
   --newport-reference-color-status-green: #009647;
   --newport-reference-color-status-green-tint: #d7e5dd;
@@ -40,6 +41,9 @@
   --newport-reference-color-reward-ink: #002611;
   --newport-reference-color-reward-panel-bottom: #00762b;
   --newport-reference-color-reward-panel-top: #00ae36;
+  --newport-reference-color-reward-option-inactive: #a2a2a2;
+  --newport-reference-color-reward-option-rule: #e9ecef;
+  --newport-reference-color-reward-field-border: #ced4da;
   --newport-reference-typography-family-gotham-book: "Gotham Book", gotham-book-fallback, sans-serif;
   --newport-reference-typography-family-gt-america-compressed: "GT America Compressed Italic", gt-america-fallback, sans-serif;
   --newport-reference-typography-family-druk-wide: "Druk Wide Bold", druk-wide-fallback, sans-serif;
@@ -118,6 +122,7 @@
   --newport-reference-shadow-strip: 0px 4px 4px 0px var(--newport-reference-color-alpha-black-35);
   --newport-reference-shadow-nav-panel: 0px 4px 10px 0px var(--newport-reference-color-alpha-black-30);
   --newport-reference-shadow-panel: 0px 16px 32px 0px var(--newport-reference-color-alpha-black-35);
+  --newport-reference-shadow-picker: 0px 4px 7px 0px var(--newport-reference-color-alpha-black-25);
   --newport-reference-opacity-50: 0.5;
   --newport-reference-z-index-2: 2;
   --newport-reference-z-index-10: 10;
@@ -138,6 +143,7 @@
   --newport-system-color-surface-reward-panel-end: var(--newport-reference-color-reward-panel-bottom);
   --newport-system-color-surface-reward-panel-start: var(--newport-reference-color-reward-panel-top);
   --newport-system-color-surface-scrim: var(--newport-reference-color-alpha-ink-80);
+  --newport-system-color-surface-option-inactive: var(--newport-reference-color-reward-option-inactive);
   --newport-system-color-text-primary: var(--newport-reference-color-neutral-white);
   --newport-system-color-text-inverse: var(--newport-reference-color-neutral-black);
   --newport-system-color-text-link-default: var(--newport-reference-color-neutral-white);
@@ -149,6 +155,7 @@
   --newport-system-color-text-reward-shadow: var(--newport-reference-color-reward-number-shadow);
   --newport-system-color-text-reward-title: var(--newport-reference-color-reward-title-teal);
   --newport-system-color-text-disabled: var(--newport-reference-color-neutral-grey-pale);
+  --newport-system-color-text-value: var(--newport-reference-color-reward-value-green);
   --newport-system-color-brand-primary: var(--newport-reference-color-brand-orange);
   --newport-system-color-brand-secondary: var(--newport-reference-color-brand-green);
   --newport-system-color-brand-secondary-deep: var(--newport-reference-color-brand-green-deep);
@@ -156,6 +163,8 @@
   --newport-system-color-border-divider: var(--newport-reference-color-neutral-grey-warm);
   --newport-system-color-border-card: var(--newport-reference-color-neutral-grey-light);
   --newport-system-color-border-error: var(--newport-reference-color-status-red);
+  --newport-system-color-border-option: var(--newport-reference-color-reward-option-rule);
+  --newport-system-color-border-field: var(--newport-reference-color-reward-field-border);
   --newport-system-color-action-primary-background-default: var(--newport-system-color-brand-primary);
   --newport-system-color-action-primary-background-hover: var(--newport-reference-color-brand-orange-deep);
   --newport-system-color-action-primary-ring: var(--newport-reference-color-alpha-orange-deep-50);
@@ -173,6 +182,7 @@
   --newport-system-color-action-reward-border-hover-start: var(--newport-reference-color-alpha-gold-deep-70);
   --newport-system-color-action-reward-foreground: var(--newport-reference-color-reward-ink);
   --newport-system-color-action-reward-indicator: var(--newport-reference-color-reward-dot);
+  --newport-system-color-action-reward-foreground-disabled: var(--newport-reference-color-reward-dot);
   --newport-system-color-action-disabled-background: var(--newport-reference-color-neutral-grey-mid);
   --newport-system-color-feedback-success-surface: var(--newport-reference-color-status-green-tint);
   --newport-system-color-feedback-success-text: var(--newport-reference-color-status-green);
@@ -288,6 +298,7 @@
   --newport-system-elevation-shadow-strip: var(--newport-reference-shadow-strip);
   --newport-system-elevation-shadow-nav-panel: var(--newport-reference-shadow-nav-panel);
   --newport-system-elevation-shadow-panel: var(--newport-reference-shadow-panel);
+  --newport-system-elevation-shadow-picker: var(--newport-reference-shadow-picker);
   --newport-system-elevation-layer-behind: var(--newport-reference-z-index-minus-1);
   --newport-system-elevation-layer-header: var(--newport-reference-z-index-2);
   --newport-system-elevation-layer-footer-band: var(--newport-reference-z-index-10);
@@ -593,4 +604,36 @@
   --newport-component-comments-notice-pending-font-size: var(--newport-system-typography-alert-font-size);
   --newport-component-comments-notice-error-color: var(--newport-system-color-brand-primary);
   --newport-component-comments-focus-outline-color: var(--newport-system-color-brand-secondary);
+  --newport-component-rewards-redeem-color: var(--newport-system-color-text-primary);
+  --newport-component-rewards-redeem-text-font-family: var(--newport-system-typography-copy-font-family);
+  --newport-component-rewards-redeem-label-font-family: var(--newport-system-typography-strong-font-family);
+  --newport-component-rewards-redeem-heading-font-family: var(--newport-system-typography-heading-font-family);
+  --newport-component-rewards-redeem-points-font-family: var(--newport-system-typography-action-font-family);
+  --newport-component-rewards-redeem-font-weight: var(--newport-system-typography-emphasis-font-weight);
+  --newport-component-rewards-redeem-letter-spacing: var(--newport-system-typography-body-letter-spacing);
+  --newport-component-rewards-redeem-gold-start: var(--newport-system-color-action-reward-background-start);
+  --newport-component-rewards-redeem-gold-end: var(--newport-system-color-action-reward-background-end);
+  --newport-component-rewards-redeem-image-border-radius: var(--newport-system-shape-radius-control);
+  --newport-component-rewards-redeem-select-background: var(--newport-system-color-surface-inverse);
+  --newport-component-rewards-redeem-select-border: var(--newport-system-color-border-field);
+  --newport-component-rewards-redeem-select-color: var(--newport-system-color-text-value);
+  --newport-component-rewards-redeem-option-border: var(--newport-system-color-border-option);
+  --newport-component-rewards-redeem-option-selected-background: var(--newport-system-color-text-value);
+  --newport-component-rewards-redeem-option-inactive-background: var(--newport-system-color-surface-option-inactive);
+  --newport-component-rewards-redeem-picker-shadow: var(--newport-system-elevation-shadow-picker);
+  --newport-component-rewards-redeem-error-color: var(--newport-system-color-text-error);
+  --newport-component-rewards-redeem-button-color: var(--newport-system-color-action-reward-foreground);
+  --newport-component-rewards-redeem-button-disabled-color: var(--newport-system-color-action-reward-foreground-disabled);
+  --newport-component-rewards-redeem-button-letter-spacing: var(--newport-system-typography-action-letter-spacing);
+  --newport-component-rewards-redeem-button-background-hover-start: var(--newport-system-color-action-reward-background-hover-start);
+  --newport-component-rewards-redeem-button-background-hover-end: var(--newport-system-color-action-reward-background-hover-end);
+  --newport-component-rewards-redeem-button-border-hover-start: var(--newport-system-color-action-reward-border-hover-start);
+  --newport-component-rewards-redeem-button-border-hover-end: var(--newport-system-color-action-reward-border-hover-end);
+  --newport-component-rewards-redeem-dialog-scrim: var(--newport-system-color-surface-scrim);
+  --newport-component-rewards-redeem-dialog-background: var(--newport-system-color-surface-reward-panel-end);
+  --newport-component-rewards-redeem-rich-text-font-family: var(--newport-system-typography-body-font-family);
+  --newport-component-rewards-redeem-receipt-rule-color: var(--newport-system-color-border-option);
+  --newport-component-rewards-redeem-claim-background: var(--newport-system-color-surface-inverse);
+  --newport-component-rewards-redeem-claim-color: var(--newport-system-color-text-value);
+  --newport-component-rewards-redeem-claim-font-family: var(--newport-system-typography-action-font-family);
 }

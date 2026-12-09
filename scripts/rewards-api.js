@@ -7,7 +7,9 @@
  *   mock - same response shapes as the live service, read from /mocks/rewards-*.json.
  *          Preview parameters: `?member=true|false` forces the membership state, `?points=1000`
  *          sets the points balance, `?enroll=error`, `?catalog=error` and `?redeem=error` make
- *          sign-up, the catalog or redeeming fail. A mock sign-up is remembered for the browser
+ *          sign-up, the catalog or redeeming fail (`?redeem=points|stock|session|network` pick
+ *          the redeem failure, `?redeem=claim` a success with claim details; see redeem()).
+ *          A mock sign-up is remembered for the browser
  *          session, so a reload shows the member view. The visitor is a non-member on the enroll
  *          page (rewards-profile-info.json) and a member on every other page.
  *   live - calls the live service. `rewards-api-base` (page metadata) is its base URL.
@@ -77,7 +79,11 @@ async function callLive(path, options = {}) {
     ...rest,
     headers: { ...(rest.body ? { 'Content-Type': 'application/json' } : {}), ...headers },
   });
-  if (!resp.ok) throw new Error(`${path} ${resp.status}`);
+  if (!resp.ok) {
+    const error = new Error(`${path} ${resp.status}`);
+    error.status = resp.status;
+    throw error;
+  }
   return resp.json();
 }
 
@@ -317,17 +323,102 @@ export async function reward(id) {
   };
 }
 
+/*
+ * Why a redeem failed, from the service's error code (the live site's error list,
+ * /content/dam/loyaltyplus/error-messages/newport.json) or from the request itself:
+ *   points   - not enough points (381, 382, 607)
+ *   stock    - the reward or value cannot be had now: inactive, out of coupons, not found or a
+ *              redemption limit reached (110, 120, 121, 751, 608, 609, 610)
+ *   session  - the sign-in has expired (HTTP 401 or 403)
+ *   network  - no answer: the request may or may not have reached the service
+ *   server   - anything else the service refused or failed with
+ */
+const REDEEM_ERRORS = {
+  points: ['381', '382', '607'],
+  stock: ['110', '120', '121', '608', '609', '610', '751'],
+};
+
+function redeemErrorKind(code) {
+  return Object.keys(REDEEM_ERRORS).find((kind) => REDEEM_ERRORS[kind].includes(code)) || 'server';
+}
+
+function requestErrorKind(error) {
+  if (error?.status === 401 || error?.status === 403) return 'session';
+  // fetch rejects with a TypeError when the connection drops or no answer comes back; a gateway
+  // that gave up waiting (502, 504) leaves it just as open whether the redeem went through
+  if (error instanceof TypeError || !error?.status || [502, 504].includes(error.status)) return 'network';
+  return 'server';
+}
+
+/*
+ * Claim details a redeem may answer with. The live site's redeem answer carries none (codes come
+ * by email, mobile coupons are on the Coupons page), so these show only when the service sends
+ * them, under any of these names (to be confirmed with the rewards service).
+ */
+const CLAIM_FIELDS = {
+  code: ['code', 'promoCode', 'voucherCode', 'couponCode'],
+  barcodeImage: ['barcodeUrl', 'barcodeImageUrl', 'barcode_url'],
+  walletUrl: ['walletUrl', 'wallet_url', 'passUrl'],
+  email: ['email', 'emailAddress'],
+  confirmation: ['confirmationNumber', 'transactionId', 'redemptionId'],
+};
+
+function claimOf(data) {
+  if (!data || typeof data !== 'object') return {};
+  return Object.fromEntries(Object.entries(CLAIM_FIELDS).map(([key, names]) => {
+    const name = names.find((n) => data[n] !== undefined && String(data[n]).trim());
+    return [key, name ? String(data[name]).trim() : ''];
+  }).filter(([, value]) => value));
+}
+
+// preview parameters for the failure kinds that never come back from a mock file
+const MOCK_REQUEST_ERRORS = {
+  session: () => Object.assign(new Error('mock session expired'), { status: 401 }),
+  network: () => new TypeError('mock network drop'),
+};
+// ?redeem= value -> mock file
+const MOCK_REDEEM_FILES = {
+  error: 'rewards-redeem-error.json',
+  points: 'rewards-redeem-points.json',
+  stock: 'rewards-redeem-stock.json',
+  claim: 'rewards-redeem-claim.json',
+};
+
 /**
- * Redeems a reward value. On success the balance changes, so BALANCE_EVENT is fired on window.
+ * Redeems a reward value: one request for every reward type, as on the live site (the service
+ * fulfils it by type). It never rejects: a failure says why in `kind`. When points may have
+ * changed (a success, or a request that got no answer) the balance is read again on the next
+ * ask and BALANCE_EVENT is fired on window.
+ *
+ * Previews: `?redeem=error|points|stock|session|network|claim` picks the answer.
  * @param {string} externalId
  * @param {{points?: number}} [options] Points the value costs (the mock balance subtracts them)
- * @returns {Promise<{success: boolean, errorCode: string, errorMessage: string}>}
+ * @returns {Promise<{success: boolean, kind: string, errorCode: string, errorMessage: string,
+ *   claim: {code?: string, barcodeImage?: string, walletUrl?: string, email?: string,
+ *   confirmation?: string}}>}
  */
 export async function redeem(externalId, { points = 0 } = {}) {
-  const data = mode() === 'live'
-    ? await callLive('rewards/customer/catalog/redeem', { method: 'POST', body: JSON.stringify({ externalId }) })
-      .then((response) => response?.data || response)
-    : await loadMock(previewParam('redeem') === 'error' ? 'rewards-redeem-error.json' : 'rewards-redeem.json');
+  let data;
+  try {
+    if (mode() === 'live') {
+      data = await callLive('rewards/customer/catalog/redeem', { method: 'POST', body: JSON.stringify({ externalId }) })
+        .then((response) => response?.data || response);
+    } else {
+      const preview = previewParam('redeem');
+      if (MOCK_REQUEST_ERRORS[preview]) throw MOCK_REQUEST_ERRORS[preview]();
+      data = await loadMock(MOCK_REDEEM_FILES[preview] || 'rewards-redeem.json');
+    }
+  } catch (e) {
+    const kind = requestErrorKind(e);
+    if (kind === 'network') {
+      // the redeem may have gone through: let every balance on the page read it again
+      forgetMembership();
+      window.dispatchEvent(new CustomEvent(BALANCE_EVENT));
+    }
+    return {
+      success: false, kind, errorCode: '', errorMessage: '', claim: {},
+    };
+  }
   const result = data?.redeemResult || {};
   const success = Boolean(result.success);
   if (success) {
@@ -342,9 +433,12 @@ export async function redeem(externalId, { points = 0 } = {}) {
     forgetMembership();
     window.dispatchEvent(new CustomEvent(BALANCE_EVENT));
   }
+  const errorCode = success ? '' : String(result.errorCode ?? '');
   return {
     success,
-    errorCode: success ? '' : String(result.errorCode ?? ''),
+    kind: success ? '' : redeemErrorKind(errorCode),
+    errorCode,
     errorMessage: success ? '' : (result.errorMessage || DEFAULT_ERROR),
+    claim: success ? claimOf(result.data) : {},
   };
 }
