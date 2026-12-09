@@ -23,7 +23,7 @@
 
 /* views: stacked and centered on small screens */
 .rewards-redeem .rewards-redeem-view {
-  padding: 20px;
+  padding: var(--newport-component-rewards-redeem-view-padding);
   text-align: center;
 }
 
@@ -32,7 +32,7 @@
 }
 
 .rewards-redeem .rewards-redeem-media {
-  margin: 0 0 20px;
+  margin: 0 0 var(--newport-component-rewards-redeem-media-margin-bottom);
 }
 
 .rewards-redeem .rewards-redeem-media img {
@@ -44,34 +44,34 @@
 }
 
 .rewards-redeem .rewards-redeem-title {
-  margin: 0 0 20px;
+  margin: 0 0 var(--newport-component-rewards-redeem-title-margin-bottom);
   font-family: var(--newport-component-rewards-redeem-points-font-family);
-  font-size: 18px;
+  font-size: var(--newport-component-rewards-redeem-title-font-size);
   font-weight: var(--newport-component-rewards-redeem-font-weight);
-  line-height: 18px;
+  line-height: var(--newport-component-rewards-redeem-title-line-height);
   letter-spacing: inherit;
   text-transform: uppercase;
 }
 
 .rewards-redeem .rewards-redeem-cost {
-  margin: 0 0 20px;
+  margin: 0 0 var(--newport-component-rewards-redeem-cost-margin-bottom);
   font-family: var(--newport-component-rewards-redeem-points-font-family);
-  font-size: 18px;
+  font-size: var(--newport-component-rewards-redeem-cost-font-size);
   font-weight: var(--newport-component-rewards-redeem-font-weight);
-  line-height: 16px;
+  line-height: var(--newport-component-rewards-redeem-cost-line-height);
 }
 
 .rewards-redeem .rewards-redeem-cost .rewards-redeem-points-label {
-  font-size: 8px;
+  font-size: var(--newport-component-rewards-redeem-cost-points-label-font-size);
 }
 
 /* the source sets the number between full-size spaces and the PTS label 5px further out */
 .rewards-redeem .rewards-redeem-cost .rewards-redeem-points {
-  margin: 0 4px;
+  margin: 0 var(--newport-component-rewards-redeem-cost-points-margin-inline);
 }
 
 .rewards-redeem .rewards-redeem-cost .rewards-redeem-points + .rewards-redeem-points-label {
-  margin-left: 5px;
+  margin-left: var(--newport-component-rewards-redeem-cost-points-points-label-margin-left);
 }
 
 /* value list */
@@ -81,11 +81,11 @@
 
 .rewards-redeem .rewards-redeem-value-label {
   display: block;
-  margin: 0 0 5px;
+  margin: 0 0 var(--newport-component-rewards-redeem-value-label-margin-bottom);
   font-family: var(--newport-component-rewards-redeem-label-font-family);
-  font-size: 14px;
+  font-size: var(--newport-component-rewards-redeem-value-label-font-size);
   font-weight: var(--newport-component-rewards-redeem-font-weight);
-  line-height: 20px;
+  line-height: var(--newport-component-rewards-redeem-value-label-line-height);
 }
 
 .rewards-redeem .rewards-redeem-select {
@@ -93,14 +93,14 @@
   width: 100%;
   min-height: 44px;
   margin: 0;
-  padding: 11px 35px 11px 10px;
-  border: 1px solid var(--newport-component-rewards-redeem-select-border);
+  padding: var(--newport-component-rewards-redeem-select-padding-top) 35px var(--newport-component-rewards-redeem-select-padding-bottom) var(--newport-component-rewards-redeem-select-padding-left);
+  border: var(--newport-component-rewards-redeem-select-border-width) solid var(--newport-component-rewards-redeem-select-border);
   border-radius: var(--newport-component-rewards-redeem-image-border-radius);
   background: var(--newport-component-rewards-redeem-select-background) url('./chevron-down.svg') right 10px center / 15px 10px no-repeat;
   color: var(--newport-component-rewards-redeem-select-color);
   font-family: var(--newport-component-rewards-redeem-text-font-family);
-  font-size: 13px;
-  line-height: 18px;
+  font-size: var(--newport-component-rewards-redeem-select-font-size);
+  line-height: var(--newport-component-rewards-redeem-select-line-height);
   letter-spacing: inherit;
   appearance: none;
   cursor: pointer;
@@ -108,8 +108,8 @@
 
 /* nothing chosen yet: "Select..." is set larger, as on the source */
 .rewards-redeem .rewards-redeem-select:has(option[value='']:checked) {
-  font-size: 16px;
-  line-height: 22px;
+  font-size: var(--newport-component-rewards-redeem-select-checked-has-font-size);
+  line-height: var(--newport-component-rewards-redeem-select-checked-has-line-height);
 }
 
 /* where the browser allows it, the open list is styled like the source; elsewhere it is native */
@@ -124,7 +124,7 @@
     position: relative;
     display: flex;
     align-items: center;
-    padding-right: 10px;
+    padding-right: var(--newport-component-rewards-redeem-select-padding-right);
     background-image: none;
   }
 
@@ -155,12 +155,12 @@
   /* long values wrap onto a second line, as on the source */
   .rewards-redeem .rewards-redeem-select option {
     min-block-size: 0;
-    padding: 10px;
+    padding: var(--newport-component-rewards-redeem-select-option-padding);
     white-space: normal;
-    border-top: 1px solid var(--newport-component-rewards-redeem-option-border);
+    border-top: var(--newport-component-rewards-redeem-select-option-border-top-width) solid var(--newport-component-rewards-redeem-option-border);
     color: var(--newport-component-rewards-redeem-select-color);
-    font-size: 13px;
-    line-height: 18px;
+    font-size: var(--newport-component-rewards-redeem-select-option-font-size);
+    line-height: var(--newport-component-rewards-redeem-select-option-line-height);
   }
 
   .rewards-redeem .rewards-redeem-select option::checkmark {
@@ -183,18 +183,18 @@
 }
 
 .rewards-redeem .rewards-redeem-value-error {
-  margin: 10px 0 0;
+  margin: var(--newport-component-rewards-redeem-value-error-margin-top) 0 0;
   color: var(--newport-component-rewards-redeem-error-color);
-  font-size: 13px;
-  line-height: 18px;
+  font-size: var(--newport-component-rewards-redeem-value-error-font-size);
+  line-height: var(--newport-component-rewards-redeem-value-error-line-height);
 }
 
 .rewards-redeem .rewards-redeem-description,
 .rewards-redeem .rewards-redeem-instructions,
 .rewards-redeem .rewards-redeem-text {
-  margin: 0 0 20px;
-  font-size: 12px;
-  line-height: 14px;
+  margin: 0 0 var(--newport-component-rewards-redeem-description-margin-bottom);
+  font-size: var(--newport-component-rewards-redeem-description-font-size);
+  line-height: var(--newport-component-rewards-redeem-description-line-height);
   text-align: left;
 }
 
@@ -227,15 +227,15 @@
   width: 100%;
   max-width: 325px;
   margin: 0;
-  padding: 0 30px;
-  border: 5px solid transparent;
+  padding: 0 var(--newport-component-rewards-redeem-button-padding-inline);
+  border: var(--newport-component-rewards-redeem-button-border-width) solid transparent;
   border-radius: var(--newport-component-rewards-redeem-image-border-radius);
   background: linear-gradient(90deg, var(--newport-component-rewards-redeem-gold-start) 43.48%, var(--newport-component-rewards-redeem-gold-end)) border-box;
   color: var(--newport-component-rewards-redeem-button-color);
   font-family: var(--newport-component-rewards-redeem-points-font-family);
-  font-size: 16px;
+  font-size: var(--newport-component-rewards-redeem-button-font-size);
   font-weight: normal;
-  line-height: 24px;
+  line-height: var(--newport-component-rewards-redeem-button-line-height);
   letter-spacing: var(--newport-component-rewards-redeem-button-letter-spacing);
   text-align: center;
   text-decoration: none;
@@ -247,7 +247,7 @@
   border: 0;
   background: linear-gradient(54deg, var(--newport-component-rewards-redeem-gold-start) 40.79%, var(--newport-component-rewards-redeem-gold-end) 62.31%);
   color: var(--newport-component-rewards-redeem-button-disabled-color);
-  opacity: 0.4;
+  opacity: var(--newport-component-rewards-redeem-button-disabled-opacity);
   cursor: default;
 }
 
@@ -260,10 +260,10 @@
 }
 
 .rewards-redeem .rewards-redeem-disclaimer {
-  margin: 10px 0 0;
-  font-size: 12px;
+  margin: var(--newport-component-rewards-redeem-disclaimer-margin-top) 0 0;
+  font-size: var(--newport-component-rewards-redeem-disclaimer-font-size);
   font-weight: var(--newport-component-rewards-redeem-font-weight);
-  line-height: 15px;
+  line-height: var(--newport-component-rewards-redeem-disclaimer-line-height);
 }
 
 /* the legal copy is regular weight; only its headings are bold */
@@ -273,9 +273,9 @@
 
 /* All set! / error */
 .rewards-redeem .rewards-redeem-heading {
-  margin: 0 0 20px;
+  margin: 0 0 var(--newport-component-rewards-redeem-heading-margin-bottom);
   font-family: var(--newport-component-rewards-redeem-heading-font-family);
-  font-size: 37px;
+  font-size: var(--newport-component-rewards-redeem-heading-font-size);
   font-weight: normal;
   line-height: 33px;
   letter-spacing: normal;
@@ -287,42 +287,42 @@
 }
 
 .rewards-redeem .rewards-redeem-result .rewards-redeem-title {
-  margin-bottom: 25px;
+  margin-bottom: var(--newport-component-rewards-redeem-result-title-margin-bottom);
 }
 
 .rewards-redeem .rewards-redeem-result .rewards-redeem-text {
-  margin-bottom: 25px;
+  margin-bottom: var(--newport-component-rewards-redeem-result-text-margin-bottom);
 }
 
 .rewards-redeem .rewards-redeem-error .rewards-redeem-heading {
   font-family: var(--newport-component-rewards-redeem-points-font-family);
-  font-size: 18px;
-  line-height: 20px;
+  font-size: var(--newport-component-rewards-redeem-error-heading-font-size);
+  line-height: var(--newport-component-rewards-redeem-error-heading-line-height);
 }
 
 .rewards-redeem .rewards-redeem-error .rewards-redeem-title {
-  margin-bottom: 20px;
+  margin-bottom: var(--newport-component-rewards-redeem-error-title-margin-bottom);
 }
 
 /* receipt after redeeming: label and value on one line, ruled like the value list */
 .rewards-redeem .rewards-redeem-receipt {
   display: grid;
   grid-template-columns: max-content 1fr;
-  margin: 0 0 25px;
-  font-size: 13px;
-  line-height: 18px;
+  margin: 0 0 var(--newport-component-rewards-redeem-receipt-margin-bottom);
+  font-size: var(--newport-component-rewards-redeem-receipt-font-size);
+  line-height: var(--newport-component-rewards-redeem-receipt-line-height);
   text-align: left;
 }
 
 .rewards-redeem .rewards-redeem-receipt-label,
 .rewards-redeem .rewards-redeem-receipt-value {
   margin: 0;
-  padding: 8px 0;
-  border-bottom: 1px solid var(--newport-component-rewards-redeem-receipt-rule-color);
+  padding: var(--newport-component-rewards-redeem-receipt-label-padding-block) 0;
+  border-bottom: var(--newport-component-rewards-redeem-receipt-label-border-bottom-width) solid var(--newport-component-rewards-redeem-receipt-rule-color);
 }
 
 .rewards-redeem .rewards-redeem-receipt-label {
-  padding-right: 12px;
+  padding-right: var(--newport-component-rewards-redeem-receipt-label-padding-right);
   font-family: var(--newport-component-rewards-redeem-label-font-family);
 }
 
@@ -335,10 +335,10 @@
 .rewards-redeem .rewards-redeem-claim {
   display: flex;
   flex-direction: column;
-  gap: 10px;
+  gap: var(--newport-component-rewards-redeem-claim-gap);
   align-items: center;
-  margin: 0 0 25px;
-  padding: 20px;
+  margin: 0 0 var(--newport-component-rewards-redeem-claim-margin-bottom);
+  padding: var(--newport-component-rewards-redeem-claim-padding);
   border-radius: var(--newport-component-rewards-redeem-image-border-radius);
   background: var(--newport-component-rewards-redeem-claim-background);
   color: var(--newport-component-rewards-redeem-claim-color);
@@ -346,47 +346,47 @@
 
 .rewards-redeem .rewards-redeem-claim-label {
   font-family: var(--newport-component-rewards-redeem-label-font-family);
-  font-size: 14px;
+  font-size: var(--newport-component-rewards-redeem-claim-label-font-size);
   text-transform: uppercase;
 }
 
 .rewards-redeem .rewards-redeem-claim-code {
   font-family: var(--newport-component-rewards-redeem-claim-font-family);
-  font-size: 20px;
-  line-height: 24px;
+  font-size: var(--newport-component-rewards-redeem-claim-code-font-size);
+  line-height: var(--newport-component-rewards-redeem-claim-code-line-height);
   letter-spacing: 1px;
   overflow-wrap: anywhere;
   user-select: all;
 }
 
 .rewards-redeem .rewards-redeem-claim-copy {
-  padding: 6px 14px;
-  border: 1px solid currentcolor;
+  padding: var(--newport-component-rewards-redeem-claim-copy-padding-block) var(--newport-component-rewards-redeem-claim-copy-padding-inline);
+  border: var(--newport-component-rewards-redeem-claim-copy-border-width) solid currentcolor;
   border-radius: var(--newport-component-rewards-redeem-image-border-radius);
   background: none;
   color: inherit;
   font: inherit;
-  font-size: 13px;
+  font-size: var(--newport-component-rewards-redeem-claim-copy-font-size);
   cursor: pointer;
 }
 
 .rewards-redeem .rewards-redeem-claim-waiting {
-  margin: 0 0 25px;
-  font-size: 14px;
-  line-height: 18px;
+  margin: 0 0 var(--newport-component-rewards-redeem-claim-waiting-margin-bottom);
+  font-size: var(--newport-component-rewards-redeem-claim-waiting-font-size);
+  line-height: var(--newport-component-rewards-redeem-claim-waiting-line-height);
 }
 
 /* the mobile coupon's way to its wallet, where the barcode is shown in store */
 .rewards-redeem .rewards-redeem-wallet {
-  margin: 0 0 25px;
+  margin: 0 0 var(--newport-component-rewards-redeem-wallet-margin-bottom);
 }
 
 .rewards-redeem .rewards-redeem-wallet-error,
 .rewards-redeem .rewards-redeem-sms-error {
-  margin: 10px 0 0;
+  margin: var(--newport-component-rewards-redeem-wallet-error-margin-top) 0 0;
   color: var(--newport-component-rewards-redeem-error-color);
-  font-size: 13px;
-  line-height: 18px;
+  font-size: var(--newport-component-rewards-redeem-wallet-error-font-size);
+  line-height: var(--newport-component-rewards-redeem-wallet-error-line-height);
 }
 
 .rewards-redeem .rewards-redeem-wallet-error[hidden],
@@ -396,16 +396,16 @@
 
 /* SMS sign-up after a mobile coupon, as the live SMS sign-up */
 .rewards-redeem .rewards-redeem-sms {
-  margin: 30px 0 0;
-  padding: 25px 0 0;
-  border-top: 1px solid var(--newport-component-rewards-redeem-receipt-rule-color);
+  margin: var(--newport-component-rewards-redeem-sms-margin-top) 0 0;
+  padding: var(--newport-component-rewards-redeem-sms-padding-top) 0 0;
+  border-top: var(--newport-component-rewards-redeem-sms-border-top-width) solid var(--newport-component-rewards-redeem-receipt-rule-color);
   text-align: left;
 }
 
 .rewards-redeem .rewards-redeem-sms-heading {
-  margin: 0 0 10px;
+  margin: 0 0 var(--newport-component-rewards-redeem-sms-heading-margin-bottom);
   font-family: var(--newport-component-rewards-redeem-heading-font-family);
-  font-size: 28px;
+  font-size: var(--newport-component-rewards-redeem-sms-heading-font-size);
   font-weight: normal;
   line-height: 28px;
   text-transform: uppercase;
@@ -413,29 +413,29 @@
 
 .rewards-redeem .rewards-redeem-sms-intro,
 .rewards-redeem .rewards-redeem-sms-message {
-  margin: 0 0 15px;
-  font-size: 14px;
-  line-height: 18px;
+  margin: 0 0 var(--newport-component-rewards-redeem-sms-intro-margin-bottom);
+  font-size: var(--newport-component-rewards-redeem-sms-intro-font-size);
+  line-height: var(--newport-component-rewards-redeem-sms-intro-line-height);
 }
 
 .rewards-redeem .rewards-redeem-sms-label {
   display: block;
-  margin: 0 0 6px;
+  margin: 0 0 var(--newport-component-rewards-redeem-sms-label-margin-bottom);
   font-family: var(--newport-component-rewards-redeem-label-font-family);
-  font-size: 14px;
+  font-size: var(--newport-component-rewards-redeem-sms-label-font-size);
 }
 
 .rewards-redeem .rewards-redeem-sms-phone {
   box-sizing: border-box;
   width: 100%;
   height: 50px;
-  padding: 0 15px;
-  border: 1px solid var(--newport-component-rewards-redeem-select-border);
+  padding: 0 var(--newport-component-rewards-redeem-sms-phone-padding-inline);
+  border: var(--newport-component-rewards-redeem-sms-phone-border-width) solid var(--newport-component-rewards-redeem-select-border);
   border-radius: var(--newport-component-rewards-redeem-image-border-radius);
   background: var(--newport-component-rewards-redeem-select-background);
   color: var(--newport-component-rewards-redeem-select-color);
   font: inherit;
-  font-size: 20px;
+  font-size: var(--newport-component-rewards-redeem-sms-phone-font-size);
   letter-spacing: 1px;
   text-align: center;
 }
@@ -446,11 +446,11 @@
 
 .rewards-redeem .rewards-redeem-sms-consent {
   display: flex;
-  gap: 10px;
+  gap: var(--newport-component-rewards-redeem-sms-consent-gap);
   align-items: flex-start;
-  margin: 20px 0 0;
-  font-size: 11px;
-  line-height: 15px;
+  margin: var(--newport-component-rewards-redeem-sms-consent-margin-top) 0 0;
+  font-size: var(--newport-component-rewards-redeem-sms-consent-font-size);
+  line-height: var(--newport-component-rewards-redeem-sms-consent-line-height);
 }
 
 .rewards-redeem .rewards-redeem-sms-agree {
@@ -465,18 +465,18 @@
 }
 
 .rewards-redeem .rewards-redeem-sms-submit {
-  margin: 20px 0 0;
+  margin: var(--newport-component-rewards-redeem-sms-submit-margin-top) 0 0;
 }
 
 .rewards-redeem .rewards-redeem-claim-email,
 .rewards-redeem .rewards-redeem-guidance {
-  margin: 0 0 25px;
-  font-size: 14px;
-  line-height: 18px;
+  margin: 0 0 var(--newport-component-rewards-redeem-claim-email-margin-bottom);
+  font-size: var(--newport-component-rewards-redeem-claim-email-font-size);
+  line-height: var(--newport-component-rewards-redeem-claim-email-line-height);
 }
 
 .rewards-redeem .rewards-redeem-error .rewards-redeem-actions {
-  margin-bottom: 20px;
+  margin-bottom: var(--newport-component-rewards-redeem-error-actions-margin-bottom);
 }
 
 /* read out while the redeem runs, not shown */
@@ -497,12 +497,12 @@
 
 .rewards-redeem .rewards-redeem-link {
   min-height: 60px;
-  margin-bottom: 20px;
-  font-size: 18px;
+  margin-bottom: var(--newport-component-rewards-redeem-link-margin-bottom);
+  font-size: var(--newport-component-rewards-redeem-link-font-size);
 }
 
 .rewards-redeem .rewards-redeem-link-primary {
-  margin-bottom: 25px;
+  margin-bottom: var(--newport-component-rewards-redeem-link-primary-margin-bottom);
 }
 
 /* the last link keeps its own height, as on the source */
@@ -557,7 +557,7 @@
 }
 
 .rewards-redeem .rewards-redeem-confirm {
-  padding: 32px 22px 32px 25px;
+  padding: var(--newport-component-rewards-redeem-confirm-padding-top) 22px var(--newport-component-rewards-redeem-confirm-padding-bottom) var(--newport-component-rewards-redeem-confirm-padding-left);
   text-align: center;
 }
 
@@ -575,8 +575,8 @@
 
 /* the image's 20px gap and this margin overlap, as on the source */
 .rewards-redeem .rewards-redeem-confirm .rewards-redeem-title {
-  margin: 27px 0 20px;
-  font-size: 20px;
+  margin: 27px 0 var(--newport-component-rewards-redeem-confirm-title-margin-bottom);
+  font-size: var(--newport-component-rewards-redeem-confirm-title-font-size);
 }
 
 .rewards-redeem .rewards-redeem-amount {
@@ -584,21 +584,21 @@
   flex-direction: column;
   align-items: center;
   width: 176px;
-  margin: 0 auto 20px;
+  margin: 0 auto var(--newport-component-rewards-redeem-amount-margin-bottom);
   font-family: var(--newport-component-rewards-redeem-heading-font-family);
-  font-size: 50px;
+  font-size: var(--newport-component-rewards-redeem-amount-font-size);
   font-style: italic;
   line-height: 42px;
 }
 
 .rewards-redeem .rewards-redeem-amount-label {
   width: 107px;
-  margin: 5px 0 0;
+  margin: var(--newport-component-rewards-redeem-amount-label-margin-top) 0 0;
   font-family: var(--newport-component-rewards-redeem-points-font-family);
-  font-size: 18px;
+  font-size: var(--newport-component-rewards-redeem-amount-label-font-size);
   font-style: normal;
   font-weight: var(--newport-component-rewards-redeem-font-weight);
-  line-height: 22px;
+  line-height: var(--newport-component-rewards-redeem-amount-label-line-height);
   text-transform: uppercase;
 }
 
@@ -607,14 +607,14 @@
 }
 
 .rewards-redeem .rewards-redeem-confirm .rewards-redeem-actions {
-  padding-top: 4px;
+  padding-top: var(--newport-component-rewards-redeem-confirm-actions-padding-top);
 }
 
 /* 2px wider than the panel text, as on the source */
 .rewards-redeem .rewards-redeem-confirm .rewards-redeem-button {
   width: 280px;
   max-width: none;
-  line-height: 18px;
+  line-height: var(--newport-component-rewards-redeem-confirm-button-line-height);
 }
 
 /* hover and keyboard focus of the gold buttons (after every button rule) */
@@ -638,11 +638,11 @@
 
 @media (width >= 768px) {
   .rewards-redeem .rewards-redeem-receipt {
-    font-size: 14px;
+    font-size: var(--newport-component-rewards-redeem-receipt-font-size-md);
   }
 
   .rewards-redeem .rewards-redeem-receipt-label {
-    padding-right: 20px;
+    padding-right: var(--newport-component-rewards-redeem-receipt-label-padding-right-md);
   }
 
   .rewards-redeem {
@@ -651,7 +651,7 @@
   }
 
   .rewards-redeem .rewards-redeem-view {
-    padding: 80px;
+    padding: var(--newport-component-rewards-redeem-view-padding-md);
   }
 
   .rewards-redeem .rewards-redeem-dialog {
@@ -666,8 +666,8 @@
   }
 
   .rewards-redeem .rewards-redeem-confirm {
-    padding-top: 36px;
-    padding-bottom: 36px;
+    padding-top: var(--newport-component-rewards-redeem-confirm-padding-top-md);
+    padding-bottom: var(--newport-component-rewards-redeem-confirm-padding-bottom-md);
   }
 
   .rewards-redeem .rewards-redeem-confirm .rewards-redeem-heading {
@@ -689,16 +689,16 @@
   }
 
   .rewards-redeem .rewards-redeem-confirm .rewards-redeem-actions {
-    padding-top: 8px;
+    padding-top: var(--newport-component-rewards-redeem-confirm-actions-padding-top-md);
   }
 
   /* the source's link slots leave a little room above every link but the main one */
   .rewards-redeem .rewards-redeem-link {
-    margin-top: 3px;
+    margin-top: var(--newport-component-rewards-redeem-link-margin-top-md);
   }
 
   .rewards-redeem .rewards-redeem-link:last-child {
-    margin-top: 4px;
+    margin-top: var(--newport-component-rewards-redeem-link-last-margin-top-md);
   }
 
   .rewards-redeem .rewards-redeem-link-primary {
@@ -715,10 +715,10 @@
   .rewards-redeem .rewards-redeem-view {
     display: grid;
     grid-template-columns: minmax(0, 418px) minmax(0, 359px);
-    column-gap: 80px;
+    column-gap: var(--newport-component-rewards-redeem-view-column-gap-lg);
     justify-content: center;
     align-items: start;
-    padding: 40px;
+    padding: var(--newport-component-rewards-redeem-view-padding-lg);
     text-align: left;
   }
 
@@ -751,23 +751,23 @@
   }
 
   .rewards-redeem .rewards-redeem-success .rewards-redeem-heading {
-    margin-bottom: 25px;
-    font-size: 50px;
+    margin-bottom: var(--newport-component-rewards-redeem-success-heading-margin-bottom-lg);
+    font-size: var(--newport-component-rewards-redeem-success-heading-font-size-lg);
   }
 
   .rewards-redeem .rewards-redeem-title {
-    font-size: 20px;
+    font-size: var(--newport-component-rewards-redeem-title-font-size-lg);
   }
 
   .rewards-redeem .rewards-redeem-cost {
-    font-size: 16px;
+    font-size: var(--newport-component-rewards-redeem-cost-font-size-lg);
   }
 
   .rewards-redeem .rewards-redeem-description,
   .rewards-redeem .rewards-redeem-instructions,
   .rewards-redeem .rewards-redeem-text {
-    font-size: 16px;
-    line-height: 18px;
+    font-size: var(--newport-component-rewards-redeem-description-font-size-lg);
+    line-height: var(--newport-component-rewards-redeem-description-line-height-lg);
   }
 
   .rewards-redeem .rewards-redeem-reward .rewards-redeem-actions {
@@ -779,7 +779,7 @@
   }
 
   .rewards-redeem .rewards-redeem-disclaimer {
-    margin-top: 15px;
+    margin-top: var(--newport-component-rewards-redeem-disclaimer-margin-top-lg);
   }
 
   .rewards-redeem .rewards-redeem-error .rewards-redeem-link {
@@ -788,11 +788,11 @@
 
   /* the main action (Go to coupons) moves after the others */
   .rewards-redeem .rewards-redeem-success .rewards-redeem-link {
-    margin-bottom: 25px;
+    margin-bottom: var(--newport-component-rewards-redeem-success-link-margin-bottom-lg);
   }
 
   .rewards-redeem .rewards-redeem-success .rewards-redeem-link:last-child {
-    margin-bottom: 20px;
+    margin-bottom: var(--newport-component-rewards-redeem-success-link-last-margin-bottom-lg);
   }
 
   .rewards-redeem .rewards-redeem-success .rewards-redeem-link-primary {
@@ -806,13 +806,13 @@
   }
 
   .rewards-redeem .rewards-redeem-error .rewards-redeem-link:only-child {
-    margin-top: 24px;
+    margin-top: var(--newport-component-rewards-redeem-error-link-margin-top-lg);
   }
 
 
   /* the popup keeps its small-screen layout */
   .rewards-redeem .rewards-redeem-confirm .rewards-redeem-title {
-    font-size: 20px;
+    font-size: var(--newport-component-rewards-redeem-confirm-title-font-size-lg);
   }
 }
 

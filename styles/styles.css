@@ -314,7 +314,7 @@ main .section.highlight {
  * screens; from md it is pinned to the bottom of the window across the full width.
  */
 body:has(.registration-wizard):not(:has(.login)) > footer {
-  margin-inline: 15px;
+  margin-inline: var(--newport-system-spacing-inset-field);
 }
 
 @media (width >= 768px) {

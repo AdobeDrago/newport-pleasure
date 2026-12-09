@@ -28,9 +28,9 @@
 .rewards-catalog .rewards-catalog-heading {
   width: 264px;
   margin: 0 auto;
-  padding: 25px 0 0;
+  padding: var(--newport-component-rewards-catalog-heading-padding-top) 0 0;
   font-family: var(--newport-component-rewards-catalog-heading-font-family);
-  font-size: 40px;
+  font-size: var(--newport-component-rewards-catalog-heading-font-size);
   font-weight: var(--newport-component-rewards-catalog-font-weight);
   line-height: 35px;
   letter-spacing: -0.88px;
@@ -40,11 +40,11 @@
 .rewards-catalog .rewards-catalog-balance {
   width: 264px;
   margin: 0 auto;
-  padding: 15px 0 25px;
+  padding: var(--newport-component-rewards-catalog-balance-padding-top) 0 var(--newport-component-rewards-catalog-balance-padding-bottom);
   font-family: var(--newport-component-rewards-catalog-points-font-family);
-  font-size: 26px;
+  font-size: var(--newport-component-rewards-catalog-balance-font-size);
   font-weight: var(--newport-component-rewards-catalog-font-weight);
-  line-height: 24px;
+  line-height: var(--newport-component-rewards-catalog-balance-line-height);
   letter-spacing: -0.572px;
   text-transform: uppercase;
 }
@@ -72,7 +72,7 @@
 
 /* Featured Item */
 .rewards-catalog .rewards-catalog-featured {
-  padding: 20px;
+  padding: var(--newport-component-rewards-catalog-featured-padding);
 }
 
 /* while the rewards load: the height of the band with a featured reward (measured, by
@@ -85,7 +85,7 @@
 .rewards-catalog .rewards-catalog-featured-title {
   margin: 0;
   font-family: var(--newport-component-rewards-catalog-heading-font-family);
-  font-size: 40px;
+  font-size: var(--newport-component-rewards-catalog-featured-title-font-size);
   font-weight: var(--newport-component-rewards-catalog-font-weight);
   line-height: 40px;
   letter-spacing: inherit;
@@ -95,7 +95,7 @@
 .rewards-catalog .rewards-catalog-feature-image {
   display: block;
   width: fit-content;
-  margin: 16px auto;
+  margin: var(--newport-component-rewards-catalog-feature-image-margin-block) auto;
 }
 
 .rewards-catalog .rewards-catalog-feature-image img {
@@ -107,42 +107,42 @@
 }
 
 .rewards-catalog .rewards-catalog-feature-name {
-  margin: 0 0 10px;
+  margin: 0 0 var(--newport-component-rewards-catalog-feature-name-margin-bottom);
   font-family: var(--newport-component-rewards-catalog-points-font-family);
-  font-size: 18px;
-  line-height: 18px;
+  font-size: var(--newport-component-rewards-catalog-feature-name-font-size);
+  line-height: var(--newport-component-rewards-catalog-feature-name-line-height);
   text-transform: uppercase;
 }
 
 .rewards-catalog .rewards-catalog-feature-points {
   font-family: var(--newport-component-rewards-catalog-points-font-family);
-  font-size: 8px;
-  line-height: 16px;
+  font-size: var(--newport-component-rewards-catalog-feature-points-font-size);
+  line-height: var(--newport-component-rewards-catalog-feature-points-line-height);
   text-transform: uppercase;
 }
 
 .rewards-catalog .rewards-catalog-feature-points .rewards-catalog-points {
-  font-size: 16px;
+  font-size: var(--newport-component-rewards-catalog-feature-points-points-font-size);
 }
 
 /* reward list */
 .rewards-catalog .rewards-catalog-list {
-  padding: 24px 0;
+  padding: var(--newport-component-rewards-catalog-list-padding-block) 0;
 }
 
 .rewards-catalog .rewards-catalog-items {
   display: flex;
   flex-wrap: wrap;
   justify-content: center;
-  gap: 25px;
-  margin: 16px 0 0;
+  gap: var(--newport-component-rewards-catalog-items-gap);
+  margin: var(--newport-component-rewards-catalog-items-margin-top) 0 0;
   padding: 0;
   list-style: none;
 }
 
 .rewards-catalog .rewards-catalog-item {
   margin: 0;
-  padding: 5px;
+  padding: var(--newport-component-rewards-catalog-item-padding);
 }
 
 .rewards-catalog .rewards-catalog-image {
@@ -159,31 +159,31 @@
 
 .rewards-catalog .rewards-catalog-name {
   width: 129px;
-  margin: 5px 0 0;
+  margin: var(--newport-component-rewards-catalog-name-margin-top) 0 0;
   font-family: var(--newport-component-rewards-catalog-name-font-family);
-  font-size: 10px;
+  font-size: var(--newport-component-rewards-catalog-name-font-size);
   line-height: 10px;
   letter-spacing: -0.2px;
   text-transform: uppercase;
 }
 
 .rewards-catalog .rewards-catalog-item-points {
-  margin: 5px 0 0;
+  margin: var(--newport-component-rewards-catalog-item-points-margin-top) 0 0;
   font-family: var(--newport-component-rewards-catalog-name-font-family);
-  font-size: 8px;
-  line-height: 16px;
+  font-size: var(--newport-component-rewards-catalog-item-points-font-size);
+  line-height: var(--newport-component-rewards-catalog-item-points-line-height);
   text-transform: uppercase;
 }
 
 .rewards-catalog .rewards-catalog-item-points .rewards-catalog-points {
-  font-size: 12px;
+  font-size: var(--newport-component-rewards-catalog-item-points-points-font-size);
 }
 
 /* the reward's short description and whether it can be redeemed now */
 .rewards-catalog .rewards-catalog-description {
   width: 129px;
-  margin: 5px 0 0;
-  font-size: 9px;
+  margin: var(--newport-component-rewards-catalog-description-margin-top) 0 0;
+  font-size: var(--newport-component-rewards-catalog-description-font-size);
   line-height: 12px;
   text-align: left;
 }
@@ -194,14 +194,14 @@
 
 .rewards-catalog .rewards-catalog-badge {
   display: inline-block;
-  margin: 6px 0 0;
-  padding: 2px 8px;
-  border-radius: 10px;
+  margin: var(--newport-component-rewards-catalog-badge-margin-top) 0 0;
+  padding: 2px var(--newport-component-rewards-catalog-badge-padding-inline);
+  border-radius: var(--newport-component-rewards-catalog-badge-border-radius);
   background: var(--newport-component-rewards-catalog-badge-available-background);
   color: var(--newport-component-rewards-catalog-badge-color);
   font-family: var(--newport-component-rewards-catalog-name-font-family);
-  font-size: 9px;
-  line-height: 14px;
+  font-size: var(--newport-component-rewards-catalog-badge-font-size);
+  line-height: var(--newport-component-rewards-catalog-badge-line-height);
   text-transform: uppercase;
 }
 
@@ -212,24 +212,24 @@
 /* out of reach: the image is dimmed, as a locked reward */
 .rewards-catalog .rewards-catalog-item.locked .rewards-catalog-image img {
   filter: grayscale(0.6);
-  opacity: 0.55;
+  opacity: var(--newport-component-rewards-catalog-item-locked-image-img-opacity);
 }
 
 /* category filter and sort above the list */
 .rewards-catalog .rewards-catalog-controls {
   display: flex;
   flex-wrap: wrap;
-  gap: 12px 20px;
+  gap: var(--newport-component-rewards-catalog-controls-row-gap) var(--newport-component-rewards-catalog-controls-column-gap);
   align-items: flex-end;
   justify-content: center;
-  margin: 0 auto 10px;
-  padding: 0 16px;
+  margin: 0 auto var(--newport-component-rewards-catalog-controls-margin-bottom);
+  padding: 0 var(--newport-component-rewards-catalog-controls-padding-inline);
 }
 
 .rewards-catalog .rewards-catalog-filter {
   display: flex;
   flex-wrap: wrap;
-  gap: 8px;
+  gap: var(--newport-component-rewards-catalog-filter-gap);
   justify-content: center;
   margin: 0;
   padding: 0;
@@ -239,23 +239,23 @@
 .rewards-catalog .rewards-catalog-control-label {
   display: block;
   width: 100%;
-  margin: 0 0 6px;
+  margin: 0 0 var(--newport-component-rewards-catalog-control-label-margin-bottom);
   padding: 0;
   font-family: var(--newport-component-rewards-catalog-name-font-family);
-  font-size: 11px;
-  line-height: 14px;
+  font-size: var(--newport-component-rewards-catalog-control-label-font-size);
+  line-height: var(--newport-component-rewards-catalog-control-label-line-height);
   text-transform: uppercase;
 }
 
 .rewards-catalog .rewards-catalog-filter-option {
   position: relative;
   display: inline-block;
-  padding: 6px 14px;
-  border: 1px solid var(--newport-component-rewards-catalog-filter-border);
-  border-radius: 18px;
+  padding: var(--newport-component-rewards-catalog-filter-option-padding-block) var(--newport-component-rewards-catalog-filter-option-padding-inline);
+  border: var(--newport-component-rewards-catalog-filter-option-border-width) solid var(--newport-component-rewards-catalog-filter-border);
+  border-radius: var(--newport-component-rewards-catalog-filter-option-border-radius);
   font-family: var(--newport-component-rewards-catalog-name-font-family);
-  font-size: 12px;
-  line-height: 18px;
+  font-size: var(--newport-component-rewards-catalog-filter-option-font-size);
+  line-height: var(--newport-component-rewards-catalog-filter-option-line-height);
   text-transform: uppercase;
   cursor: pointer;
 }
@@ -275,16 +275,16 @@
 }
 
 .rewards-catalog .rewards-catalog-filter-option:has(:focus-visible) {
-  outline: 2px solid var(--newport-component-rewards-catalog-filter-border);
-  outline-offset: 2px;
+  outline: var(--newport-component-rewards-catalog-filter-option-focus-has-outline-width) solid var(--newport-component-rewards-catalog-filter-border);
+  outline-offset: var(--newport-component-rewards-catalog-filter-option-focus-has-outline-offset);
 }
 
 .rewards-catalog .rewards-catalog-affordable {
   display: inline-flex;
-  gap: 8px;
+  gap: var(--newport-component-rewards-catalog-affordable-gap);
   align-items: center;
   min-height: 34px;
-  font-size: 13px;
+  font-size: var(--newport-component-rewards-catalog-affordable-font-size);
   cursor: pointer;
 }
 
@@ -297,25 +297,25 @@
 
 .rewards-catalog .rewards-catalog-sort-select {
   height: 34px;
-  padding: 0 10px;
-  border: 1px solid var(--newport-component-rewards-catalog-sort-border);
-  border-radius: 4px;
+  padding: 0 var(--newport-component-rewards-catalog-sort-select-padding-inline);
+  border: var(--newport-component-rewards-catalog-sort-select-border-width) solid var(--newport-component-rewards-catalog-sort-border);
+  border-radius: var(--newport-component-rewards-catalog-sort-select-border-radius);
   background: var(--newport-component-rewards-catalog-sort-background);
   color: var(--newport-component-rewards-catalog-sort-color);
   font: inherit;
-  font-size: 13px;
+  font-size: var(--newport-component-rewards-catalog-sort-select-font-size);
 }
 
 .rewards-catalog .rewards-catalog-count {
-  margin: 0 0 4px;
-  font-size: 12px;
-  line-height: 16px;
+  margin: 0 0 var(--newport-component-rewards-catalog-count-margin-bottom);
+  font-size: var(--newport-component-rewards-catalog-count-font-size);
+  line-height: var(--newport-component-rewards-catalog-count-line-height);
 }
 
 /* nothing matches the filter (or nothing to list at all) */
 .rewards-catalog .rewards-catalog-empty {
-  margin: 20px auto 0;
-  padding: 0 20px;
+  margin: var(--newport-component-rewards-catalog-empty-margin-top) auto 0;
+  padding: 0 var(--newport-component-rewards-catalog-empty-padding-inline);
 }
 
 .rewards-catalog .rewards-catalog-empty[hidden],
@@ -326,18 +326,18 @@
 .rewards-catalog .rewards-catalog-empty-text {
   font-family: var(--newport-component-rewards-catalog-error-font-family);
   font-size: var(--newport-component-rewards-catalog-error-font-size);
-  line-height: 24px;
+  line-height: var(--newport-component-rewards-catalog-empty-text-line-height);
 }
 
 .rewards-catalog .rewards-catalog-empty-reset {
-  margin: 12px 0 0;
-  padding: 6px 14px;
-  border: 1px solid var(--newport-component-rewards-catalog-filter-border);
-  border-radius: 18px;
+  margin: var(--newport-component-rewards-catalog-empty-reset-margin-top) 0 0;
+  padding: var(--newport-component-rewards-catalog-empty-reset-padding-block) var(--newport-component-rewards-catalog-empty-reset-padding-inline);
+  border: var(--newport-component-rewards-catalog-empty-reset-border-width) solid var(--newport-component-rewards-catalog-filter-border);
+  border-radius: var(--newport-component-rewards-catalog-empty-reset-border-radius);
   background: none;
   color: inherit;
   font-family: var(--newport-component-rewards-catalog-name-font-family);
-  font-size: 12px;
+  font-size: var(--newport-component-rewards-catalog-empty-reset-font-size);
   text-transform: uppercase;
   cursor: pointer;
 }
@@ -360,7 +360,7 @@
   margin: 0;
   font-family: var(--newport-component-rewards-catalog-error-font-family);
   font-size: var(--newport-component-rewards-catalog-error-font-size);
-  line-height: 24px;
+  line-height: var(--newport-component-rewards-catalog-error-text-line-height);
   overflow-wrap: break-word;
 }
 
@@ -371,20 +371,20 @@
 
   .rewards-catalog .rewards-catalog-heading {
     width: auto;
-    padding: 50px 100px 0;
+    padding: var(--newport-component-rewards-catalog-heading-padding-top-md) var(--newport-component-rewards-catalog-heading-padding-inline-md) 0;
   }
 
   .rewards-catalog .rewards-catalog-balance {
     width: auto;
-    padding: 15px 100px 25px;
+    padding: var(--newport-component-rewards-catalog-balance-padding-top-md) var(--newport-component-rewards-catalog-balance-padding-inline-md) var(--newport-component-rewards-catalog-balance-padding-bottom-md);
   }
 
   .rewards-catalog .rewards-catalog-featured {
-    padding: 40px;
+    padding: var(--newport-component-rewards-catalog-featured-padding-md);
   }
 
   .rewards-catalog .rewards-catalog-featured-title {
-    font-size: 54px;
+    font-size: var(--newport-component-rewards-catalog-featured-title-font-size-md);
   }
 
   .rewards-catalog .rewards-catalog-feature-image {
@@ -396,18 +396,18 @@
   }
 
   .rewards-catalog .rewards-catalog-feature-name {
-    font-size: 24px;
+    font-size: var(--newport-component-rewards-catalog-feature-name-font-size-md);
     font-weight: var(--newport-component-rewards-catalog-font-weight);
-    line-height: 22px;
+    line-height: var(--newport-component-rewards-catalog-feature-name-line-height-md);
   }
 
   .rewards-catalog .rewards-catalog-feature-points {
-    font-size: 12px;
+    font-size: var(--newport-component-rewards-catalog-feature-points-font-size-md);
     font-weight: var(--newport-component-rewards-catalog-font-weight);
   }
 
   .rewards-catalog .rewards-catalog-feature-points .rewards-catalog-points {
-    font-size: 20px;
+    font-size: var(--newport-component-rewards-catalog-feature-points-points-font-size-md);
   }
 
   .rewards-catalog .rewards-catalog-list {
@@ -415,12 +415,12 @@
   }
 
   .rewards-catalog .rewards-catalog-items {
-    gap: 56px 30px;
+    gap: var(--newport-component-rewards-catalog-items-row-gap-md) var(--newport-component-rewards-catalog-items-column-gap-md);
     margin: 0;
   }
 
   .rewards-catalog .rewards-catalog-item {
-    padding: 0 5px;
+    padding: 0 var(--newport-component-rewards-catalog-item-padding-inline-md);
   }
 
   .rewards-catalog .rewards-catalog-image img {
@@ -430,38 +430,38 @@
 
   .rewards-catalog .rewards-catalog-name {
     width: 380px;
-    margin: 20px 0 0;
-    font-size: 22px;
-    line-height: 18px;
+    margin: var(--newport-component-rewards-catalog-name-margin-top-md) 0 0;
+    font-size: var(--newport-component-rewards-catalog-name-font-size-md);
+    line-height: var(--newport-component-rewards-catalog-name-line-height-md);
     letter-spacing: inherit;
   }
 
   .rewards-catalog .rewards-catalog-item-points {
-    margin: 15px 0 0;
-    font-size: 10px;
+    margin: var(--newport-component-rewards-catalog-item-points-margin-top-md) 0 0;
+    font-size: var(--newport-component-rewards-catalog-item-points-font-size-md);
     line-height: 21px;
   }
 
   .rewards-catalog .rewards-catalog-item-points .rewards-catalog-points {
-    font-size: 18px;
+    font-size: var(--newport-component-rewards-catalog-item-points-points-font-size-md);
   }
 
   .rewards-catalog .rewards-catalog-description {
     width: 380px;
-    margin: 10px 0 0;
-    font-size: 14px;
-    line-height: 18px;
+    margin: var(--newport-component-rewards-catalog-description-margin-top-md) 0 0;
+    font-size: var(--newport-component-rewards-catalog-description-font-size-md);
+    line-height: var(--newport-component-rewards-catalog-description-line-height-md);
   }
 
   .rewards-catalog .rewards-catalog-badge {
-    margin: 10px 0 0;
-    padding: 3px 12px;
-    font-size: 12px;
-    line-height: 18px;
+    margin: var(--newport-component-rewards-catalog-badge-margin-top-md) 0 0;
+    padding: var(--newport-component-rewards-catalog-badge-padding-block-md) var(--newport-component-rewards-catalog-badge-padding-inline-md);
+    font-size: var(--newport-component-rewards-catalog-badge-font-size-md);
+    line-height: var(--newport-component-rewards-catalog-badge-line-height-md);
   }
 
   .rewards-catalog .rewards-catalog-controls {
-    margin-bottom: 30px;
+    margin-bottom: var(--newport-component-rewards-catalog-controls-margin-bottom-md);
   }
 }
 
