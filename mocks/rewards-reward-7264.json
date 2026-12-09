@@ -1,0 +1,49 @@
+{
+  "lookupResult": {
+    "success": true,
+    "data": {
+      "id": 7264,
+      "name": "$1.00 Off Single Pack of Newport Cigarettes",
+      "points": 550,
+      "external_id": "7264-1",
+      "optionsList": [
+        {
+          "value": {
+            "externalId": "7264-1",
+            "optionPoints": 550,
+            "value": "1.00",
+            "title": "Off Single Pack of Newport Cigarettes"
+          }
+        },
+        {
+          "value": {
+            "externalId": "7264-2",
+            "optionPoints": 1100,
+            "value": "2.00",
+            "title": "Off Single Pack of Newport Cigarettes"
+          }
+        },
+        {
+          "value": {
+            "externalId": "7264-3",
+            "optionPoints": 1650,
+            "value": "3.00",
+            "title": "Off Single Pack of Newport Cigarettes"
+          }
+        }
+      ],
+      "content": {
+        "tile_title": "Newport Mobile Coupon",
+        "item_group": "rjr_coupon",
+        "issuance_item_data": {
+          "display": "true",
+          "image_url": "https://s7d2.scene7.com/is/image/reynoldsamerican/newport-catalog-coupon",
+          "description": "<p>Redeem your points for exclusive savings on your favorite Newport products. Explore your options to save on single packs, multiple packs and cartons. Good on any Newport style.</p><p>Once you redeem points for your mobile coupon, make sure you:</p><ul><li>Grab your smartphone</li><li>Select your coupon</li><li>Check the store list to see where your coupon is accepted</li></ul>",
+          "short_description": "",
+          "short_legal_description": "",
+          "legal_description": "<p><i><b>DISCLAIMER</b></i></p><p><i>Offers can only be redeemed at participating stores.</i></p><p><i>COUPON TERMS</i></p><p><i>VOID WHERE PROHIBITED</i></p><p><i>Offer restricted to eligible age 21+ tobacco consumers. Consumer must show valid form of ID. Limited-time offer. Offer is subject to termination or change without notice.</i></p><p><i>Consumer must pay any sales tax.</i></p><p><i>This coupon is good only for the brand specified. Coupon may be used only one time. Void if copied, exchanged or transferred before acceptance by retailer. Participation in this promotion is at the discretion of the retailer. All promotional costs paid by manufacturer. Limited to one coupon per offer specified on coupon and cannot be combined with any other offers, promotions or discounts.</i></p><p><i>Reynolds Marketing Services Company will reimburse retailer the face value ($ OFF) normal retail price or normal retail price minus the dollar value on the coupon, whichever is applicable to this coupon offer, provided retailer and consumer nave compiled with the terms of this offer and our coupon redemption policy. Incorporated by reference (copies available). Cash value 1/20 of 1¢. Good only at retail locations listed in the store locator.</i></p>"
+        }
+      }
+    }
+  }
+}

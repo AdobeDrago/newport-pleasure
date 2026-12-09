@@ -1,0 +1,7 @@
+{
+  "redeemResult": {
+    "success": false,
+    "errorCode": "381",
+    "errorMessage": "Member does not have enough points."
+  }
+}

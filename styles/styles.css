@@ -60,6 +60,7 @@ html:has(meta[name="nav"]) {
   --header-announcement-space: var(--announcement-height, 50px);
 }
 
+
 header .header,
 footer .footer {
   visibility: hidden;
@@ -305,6 +306,21 @@ main .section.highlight {
   background-color: var(--light-color);
   margin: 0;
   padding: var(--newport-component-section-block-spacing) 0;
+}
+
+/*
+ * Sign-up page (the registration wizard on its own, without the sign-in block): as on
+ * www.newport-pleasure.com/registration.html, the footer sits 15px in from each side on small
+ * screens; from md it is pinned to the bottom of the window across the full width.
+ */
+body:has(.registration-wizard):not(:has(.login)) > footer {
+  margin-inline: var(--newport-system-spacing-inset-field);
+}
+
+@media (width >= 768px) {
+  body:has(.registration-wizard):not(:has(.login)) > footer {
+    margin-inline: 0;
+  }
 }
 
 /*

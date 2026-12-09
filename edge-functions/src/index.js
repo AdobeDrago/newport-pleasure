@@ -18,16 +18,15 @@ import { localCorsHeaders } from "./shared/cors/cors.js";
 import { log } from "./shared/logging/log.js";
 import { routes as loginRoutes } from "./modules/login/index.js";
 import { routes as registrationRoutes } from "./modules/registration/index.js";
+import { routes as secureRoutes } from "./modules/secure/index.js";
+import { findRoute } from "./shared/routing/routes.js";
 
 // Every path listed here also needs an originSelectors rule in config/cdn.yaml.
 const routes = [
   ...loginRoutes,
   ...registrationRoutes,
+  ...secureRoutes,
 ];
-
-function findRoute(routeTable, method, pathname) {
-  return routeTable.find((route) => route.method === method && route.path === pathname);
-}
 
 addEventListener("fetch", (event) => event.respondWith(handleRequest(event)));
 

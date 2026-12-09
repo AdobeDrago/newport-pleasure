@@ -1,0 +1,27 @@
+{
+  "lookupResult": {
+    "success": true,
+    "data": [
+      {
+        "status": "complete",
+        "reward": {
+          "id": 9136,
+          "external_id": "9136-1",
+          "itemGroup": "digital_gift_card"
+        },
+        "event": {
+          "created_at": "2026-12-09T10:00:00Z",
+          "detail": "$10.00 Prepaid Mastercard®",
+          "points": 5000
+        },
+        "fulfillments": [
+          {
+            "detail": {
+              "codes": ["PMC-4Q7T-92XK-1M3B"]
+            }
+          }
+        ]
+      }
+    ]
+  }
+}

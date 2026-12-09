@@ -209,9 +209,10 @@ function buildAnnouncement(section) {
  * @param {Element} navWrapper The nav bar
  * @param {Element} status The rewards-status block
  * @param {string} text The button label ("Rewards")
- * @returns {{button: Element, setPoints: (points: number) => void}}
+ * @param {() => void} [onOpen] Called each time the menu opens
+ * @returns {{button: Element, setPoints: (points: number|null) => void}}
  */
-function buildRewardsMenu(nav, navWrapper, status, text) {
+function buildRewardsMenu(nav, navWrapper, status, text, onOpen = () => {}) {
   const button = document.createElement('button');
   button.type = 'button';
   button.className = 'nav-rewards-button';
@@ -241,7 +242,10 @@ function buildRewardsMenu(nav, navWrapper, status, text) {
     if (open && nav.getAttribute('aria-expanded') === 'true') toggleMenu(nav, false);
     panel.hidden = !open;
     button.setAttribute('aria-expanded', open ? 'true' : 'false');
-    if (open) place();
+    if (open) {
+      place();
+      onOpen();
+    }
   };
   closeRewardsMenu = () => toggle(false);
   const close = status.querySelector('.rewards-status-close');
@@ -272,7 +276,10 @@ function buildRewardsMenu(nav, navWrapper, status, text) {
   window.addEventListener('resize', () => { if (!panel.hidden) place(); });
   return {
     button,
-    setPoints: (value) => { points.textContent = `${formatPoints(value)} ${POINTS_LABEL}`; },
+    // null: the balance could not be read (the menu says so)
+    setPoints: (value) => {
+      points.textContent = value === null ? '' : `${formatPoints(value)} ${POINTS_LABEL}`;
+    },
   };
 }
 
@@ -281,7 +288,9 @@ function buildRewardsMenu(nav, navWrapper, status, text) {
  * opens the rewards-status menu under the nav bar; non-members get its Join Rewards link instead,
  * and no Enter Code. A sign-up on the page switches it to the member button at once, with the
  * sign-up's points, and a redeem refreshes the balance. While the balance loads the authored
- * Rewards link stays (marked busy); when the menu or the balance cannot be loaded, it stays.
+ * Rewards link stays (marked busy); when the menu cannot be loaded, it stays. When the balance
+ * cannot be read, the button opens the menu without points, where the card says so (as on the
+ * live site); opening it reads the balance again.
  * @param {Element} nav The nav element
  * @param {Element} navWrapper The nav bar
  */
@@ -311,11 +320,18 @@ async function decorateRewardsStatus(nav, navWrapper) {
   item.removeAttribute('aria-busy');
   const status = fragment && fragment.querySelector('.rewards-status');
   const member = signedUp || loaded;
-  if (!status || !member) return;
+  if (!status) return;
 
   let menu = null;
+  // whether the last read of the balance failed: opening the menu tries again
+  let failed = !member;
   const showMember = (points) => {
-    if (!menu) menu = buildRewardsMenu(nav, navWrapper, status, text);
+    if (!menu) {
+      menu = buildRewardsMenu(nav, navWrapper, status, text, () => {
+        // the card and the button read the balance again (BALANCE_EVENT reaches both)
+        if (failed) window.dispatchEvent(new CustomEvent(BALANCE_EVENT));
+      });
+    }
     menu.setPoints(points);
     if (!item.contains(menu.button)) {
       item.replaceChildren(menu.button);
@@ -329,17 +345,27 @@ async function decorateRewardsStatus(nav, navWrapper) {
     if (!join) return;
     const link = join.cloneNode(true);
     link.className = 'nav-rewards-join';
+    // the Rewards menu may be open (a retry found a visitor who is not a member): close it first,
+    // its button is going away
+    closeRewardsMenu();
     item.replaceChildren(link);
     item.classList.add('nav-rewards-guest');
     if (code) code.hidden = true;
   };
-  // the current balance, read again (after a sign-up or a redeem)
+  // the current balance, read again (after a sign-up, a redeem or a failed read)
   const refresh = () => membership()
     .then((latest) => {
+      const wasFailed = failed;
+      failed = false;
       if (latest.member) showMember(latest.points);
+      else if (wasFailed) showGuest();
     })
-    .catch(() => {});
-  if (member.member) showMember(member.points);
+    .catch(() => {
+      failed = true;
+      if (menu) menu.setPoints(null);
+    });
+  if (!member) showMember(null);
+  else if (member.member) showMember(member.points);
   else showGuest();
   if (signedUp) refresh();
 

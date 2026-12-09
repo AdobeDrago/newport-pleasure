@@ -45,11 +45,27 @@ test('a page that is not secure is shown without asking', async () => {
   assert.deepEqual(location.replaced, []);
 });
 
-test('the preview and origin hosts are not guarded', async () => {
+test('the preview and origin hosts, and the editor, are not guarded', async () => {
   const calls = answer({ status: 'NOT_LOGGED_IN' });
-  const location = page('/secure/lounge', 'main--newport-pleasure--adobedrago.aem.page');
-  assert.equal(await requireLogin(location), true);
+  const hosts = [
+    'main--newport-pleasure--adobedrago.aem.page',
+    'main--newport-pleasure--adobedrago.aem.live',
+    'main--newport-pleasure--adobedrago.preview.da.live',
+    'main--newport-pleasure--adobedrago.hlx.page',
+  ];
+  await Promise.all(hosts.map(async (host) => {
+    const location = page('/secure/lounge', host);
+    assert.equal(await requireLogin(location), true, host);
+    assert.deepEqual(location.replaced, [], host);
+  }));
   assert.equal(calls.length, 0);
+});
+
+test('a look-alike host is still guarded', async () => {
+  answer({ status: 'NOT_LOGGED_IN' });
+  const location = page('/secure', 'evil-aem.page.example.com');
+  assert.equal(await requireLogin(location), false);
+  assert.deepEqual(location.replaced, ['/?resource=%2Fsecure']);
 });
 
 test('a logged in visitor is let through', async () => {

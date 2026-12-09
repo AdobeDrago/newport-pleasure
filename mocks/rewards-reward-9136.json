@@ -1,0 +1,49 @@
+{
+  "lookupResult": {
+    "success": true,
+    "data": {
+      "id": 9136,
+      "name": "$10.00 Prepaid Mastercard®",
+      "points": 5000,
+      "external_id": "9136-1",
+      "optionsList": [
+        {
+          "value": {
+            "externalId": "9136-1",
+            "optionPoints": "5,000",
+            "value": "10.00",
+            "title": "Prepaid Mastercard®"
+          }
+        },
+        {
+          "value": {
+            "externalId": "9136-2",
+            "optionPoints": "10,000",
+            "value": "20.00",
+            "title": "Prepaid Mastercard®"
+          }
+        },
+        {
+          "value": {
+            "externalId": "9136-3",
+            "optionPoints": "25,000",
+            "value": "50.00",
+            "title": "Prepaid Mastercard®"
+          }
+        }
+      ],
+      "content": {
+        "tile_title": "Prepaid Mastercard®",
+        "item_group": "digital_gift_card",
+        "issuance_item_data": {
+          "display": "true",
+          "image_url": "https://s7d2.scene7.com/is/image/reynoldsamerican/Mastercard_Prepaid_Card",
+          "description": "<p>Use your Prepaid Mastercard anywhere Mastercard is accepted in the U.S. 6-month expiration. Digital only.</p>",
+          "short_description": "",
+          "short_legal_description": "",
+          "legal_description": "<p><i><b>TERMS AND CONDITIONS</b></i></p><p><i>Use your card anywhere Mastercard is accepted in the U.S. This card is issued by The Bancorp Bank, N.A., pursuant to license by Mastercard International. Mastercard and the circles design are registered trademarks of Mastercard International Incorporated. The Bancorp Bank, N.A.; Member FDIC. This is not a gift card. This card is issued for loyalty, award or promotional purposes.</i></p><p><i><b>DISCLAIMER</b></i></p><p><i>The goods and services available as rewards in this catalog (“Rewards”) are provided by the merchants associated with the Rewards, not by R.J. Reynolds Tobacco Company. R.J. Reynolds Tobacco Company does not warrant, endorse or recommend any of the Rewards and the inclusion of Rewards in this catalog should not be construed as such. Rewards may be subject to merchant terms and conditions. Some Rewards may require a merchant account to redeem.</i></p>"
+        }
+      }
+    }
+  }
+}
