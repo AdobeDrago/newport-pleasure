@@ -49,17 +49,20 @@ body.appear {
 }
 
 /* the header's space is held before the header block loads, so the page never jumps: the 75px
-   nav bar plus the 50px announcement bar, on the pages that have a header (secure pages, or any
-   page naming its nav). The public pages (sign-in, sign-up) have none, as on the live site.
+   nav bar, plus the 50px announcement bar on pages with their own nav (the secure pages).
    header.js sets --announcement-height to 0 when the bar is closed or the nav has none. */
 header {
   height: var(--nav-height);
-  min-height: 0;
+  min-height: calc(75px + var(--header-announcement-space, 0px));
 }
 
-html.secure-page header,
-html:has(meta[name="nav"]) header {
-  min-height: calc(75px + var(--announcement-height, 50px));
+html:has(meta[name="nav"]) {
+  --header-announcement-space: var(--announcement-height, 50px);
+}
+
+/* a page authored without a header (page metadata nav: false, the sign-in page): no room */
+html:has(meta[name="nav"][content="false" i]) header {
+  min-height: 0;
 }
 
 header .header,

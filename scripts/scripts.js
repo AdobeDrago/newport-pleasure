@@ -12,7 +12,7 @@ import {
   buildBlock,
 } from './aem.js';
 import loadDesignTokens from './design-tokens.js';
-import requireLogin, { isSecurePath } from './secure-guard.js';
+import requireLogin from './secure-guard.js';
 
 if (window.trustedTypes && window.trustedTypes.createPolicy) {
   const innerTT = window.trustedTypes.createPolicy('tt-inner', {
@@ -192,10 +192,6 @@ function preloadPanelBackground(main) {
 async function loadEager(doc) {
   document.documentElement.lang = 'en';
   decorateTemplateAndTheme();
-  // secure pages get the member header (styles.css keeps its room before it loads); the public
-  // pages (sign-in, sign-up) have none, as on the live site
-  const path = window.location.pathname.replace(/^\/content(?=\/)/, '').replace(/\.html$/, '');
-  document.documentElement.classList.toggle('secure-page', isSecurePath(path));
   // rewards pages are for members: the gate checks in the background (the header shares its
   // membership request) and sends anyone else to the sign-up page
   if (/^(\/content)?\/secure\/rewards(\/|\.html|$)/.test(window.location.pathname)) {

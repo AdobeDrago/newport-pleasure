@@ -23,10 +23,7 @@ const DESKTOP_QUERY = '(width >= 576px)';
  * @returns {Promise<{html: string, base: string, variant: string}|null>}
  */
 async function fetchFragment() {
-  // the page's `footer` metadata, else, as on the live site, the member footer on secure pages
-  // (scripts.js marks them before any block loads)
-  const secure = document.documentElement.classList.contains('secure-page');
-  const custom = getMetadata('footer') || (secure ? '/secure-footer' : '');
+  const custom = getMetadata('footer');
   if (custom) {
     const { pathname } = new URL(custom, window.location);
     const resp = await fetch(`${pathname}.plain.html`);
