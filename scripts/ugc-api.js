@@ -7,7 +7,7 @@
  *   mock - same response shapes as the live service, read from /mocks/*.json (a block can name
  *          its own file). Likes are kept for the browser session, so a reload
  *          shows them. `?ugc=reset` clears them.
- *   live - calls the brandsite-api middleware. `ugc-api-base` (page metadata) is its base URL.
+ *   live - calls the brandsite-api middleware through api.js.
  *          Only the anonymous reads are wired. Writes (like) need the signed-in
  *          session contract (secure.js), which is not built yet, so they throw in live mode.
  *
@@ -21,6 +21,7 @@
  */
 
 import { getMetadata } from './aem.js';
+import { secureGet } from './api.js';
 
 const MOCK_PATH = '/mocks';
 const MOCK_STATE_KEY = 'ugc-mock-state';
@@ -55,14 +56,17 @@ async function loadMock(file) {
 }
 
 async function getLive(path, params = {}) {
-  const base = getMetadata('ugc-api-base') || window.location.origin;
-  const url = new URL(path.replace(/^\//, ''), `${base.replace(/\/$/, '')}/`);
+  const query = {};
   Object.entries(params).forEach(([key, value]) => {
-    if (value !== undefined && value !== null && value !== '') url.searchParams.set(key, value);
+    if (value !== undefined && value !== null && value !== '') query[key] = value;
   });
-  const resp = await fetch(url, { credentials: 'include' });
-  if (!resp.ok) throw new Error(`${path} ${resp.status}`);
-  const json = await resp.json();
+  let resp;
+  try {
+    resp = await secureGet(path, query);
+  } catch (cause) {
+    throw new Error(`${path} ${cause.response?.status ?? 'network'}`);
+  }
+  const json = resp.data;
   return json?.data ?? json;
 }
 

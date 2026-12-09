@@ -31,9 +31,9 @@
  *   | terms-submit | Panel button (default "Submit")                       |
  */
 
-const API_ORIGIN = 'https://api.newport-pleasure.com';
+import { secureGet, securePost } from '../../scripts/api.js';
+
 const SITE_ORIGIN = 'https://www.newport-pleasure.com';
-const SITE_KEY = 'newport';
 
 /** Local dev server or an *.aem.page preview. */
 function isDevHost() {
@@ -42,48 +42,38 @@ function isDevHost() {
 }
 
 /**
- * Turns author-supplied values into safe API settings: only the known API origin is used
- * (any origin on dev/preview hosts), and mock data is never chosen outside dev/preview.
+ * Turns author-supplied values into safe API settings: mock data is never chosen outside
+ * dev/preview. The API itself (endpoint, site-key) is set in scripts/api.js.
  */
 function resolveApiConfig(authored = {}) {
   const dev = isDevHost();
-  let api = API_ORIGIN;
-  if (authored.api) {
-    try {
-      const url = new URL(authored.api, window.location.href);
-      if (url.origin === API_ORIGIN || dev) api = url.origin;
-    } catch (e) { /* keep default */ }
-  }
   const mode = dev && (authored.mode || '').toLowerCase() !== 'live' ? 'mock' : 'live';
-  const siteKey = dev && authored['site-key'] ? authored['site-key'] : SITE_KEY;
-  return { api, mode, siteKey };
+  return { mode };
 }
 
-/** GET JSON from the Newport API with the site's credentials and headers. */
-async function apiGet({ api, siteKey }, path, params = {}, aemPath = '') {
-  const url = new URL(path, api);
-  Object.entries(params).forEach(([k, v]) => url.searchParams.set(k, v));
-  const resp = await fetch(url, {
-    credentials: 'include',
-    headers: { 'site-key': siteKey, 'x-aem-path': aemPath },
-  });
-  if (!resp.ok) throw new Error(`${path} ${resp.status}`);
-  return resp.json();
+/** GET JSON from the Newport API (api.js sets the site's credentials and headers). */
+async function apiGet(live, path, params = {}, aemPath = '') {
+  try {
+    const resp = await secureGet(path, params, { headers: { 'x-aem-path': aemPath } });
+    return resp.data;
+  } catch (cause) {
+    throw new Error(`${path} ${cause.response?.status ?? 'network'}`);
+  }
 }
 
 /**
  * POST JSON to the Newport API. The payload shape comes from the live comments component;
  * the transport (JSON body) has not been verified against the live endpoint yet.
  */
-async function apiPost({ api, siteKey }, path, body = {}, aemPath = '') {
-  const resp = await fetch(new URL(path, api), {
-    method: 'POST',
-    credentials: 'include',
-    headers: { 'site-key': siteKey, 'x-aem-path': aemPath, 'content-type': 'application/json' },
-    body: JSON.stringify(body),
-  });
-  if (!resp.ok) throw new Error(`${path} ${resp.status}`);
-  return resp.json();
+async function apiPost(live, path, body = {}, aemPath = '') {
+  try {
+    const resp = await securePost(path, JSON.stringify(body), {
+      headers: { 'x-aem-path': aemPath, 'content-type': 'application/json' },
+    });
+    return resp.data;
+  } catch (cause) {
+    throw new Error(`${path} ${cause.response?.status ?? 'network'}`);
+  }
 }
 
 // Temporary: always use /mocks/*.json and never call the API.
@@ -423,10 +413,9 @@ function buildCompose(profile, cfg, submit) {
 export default function decorate(block) {
   const cfg = readConfig(block);
   const resolved = resolveApiConfig(cfg);
-  const { api, siteKey } = resolved;
   const mode = MOCK_ONLY ? 'mock' : resolved.mode;
   const aemPath = window.location.pathname.replace(/\.html$/, '');
-  const live = { api, siteKey };
+  const live = null; // the API settings live in scripts/api.js
 
   let sort = SORTS.some(([v]) => v === cfg.sort) ? cfg.sort : SORTS[0][0];
   let states = [];
