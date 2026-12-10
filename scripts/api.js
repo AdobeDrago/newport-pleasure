@@ -11,9 +11,14 @@
  * and the browser must allow it).
  */
 
-import { API_ENDPOINT, SITE_KEY } from './api-config.js';
+import {
+  API_ENDPOINT, SITE_KEY, IDENTITY_ENDPOINT, IDENTITY_COOKIE,
+} from './api-config.js';
 
 const DEFAULT_TIMEOUT = 30000;
+
+// a 500 answer with one of these words is tried again; the value is the longest wait in ms
+const RETRY_AFTER = { THROTTLED: 3000, INT_HTTP_TIMEOUT: 1500 };
 
 /** The middleware's base URL, without a trailing slash. */
 export function endpoint() {
@@ -24,10 +29,6 @@ export function endpoint() {
 export function siteKey() {
   return SITE_KEY;
 }
-
-const loginStateListeners = [];
-let lastLoggedIn = null;
-let notifying = false;
 
 // "system unstable" overlay, shown while the middleware keeps failing
 let unstableSeen;
@@ -69,15 +70,30 @@ async function readBody(resp) {
   }
 }
 
-// One attempt. Resolves { status, data } for a 2xx answer. Every failure rejects with an Error
-// shaped the same way, so callers never have to unpick it:
+// Every failure is an Error of the same shape, so callers never have to unpick it:
 //   message   `<uri> <status>` for an answer, `<uri> network` when none came (offline, timeout)
 //   status    the HTTP status, undefined when no answer came
 //   response  { status, data } of the answer, undefined when none came
+function failure(uri, status, data, cause) {
+  const error = new Error(`${uri} ${status === undefined ? 'network' : status}`, { cause });
+  error.status = status;
+  if (status !== undefined) error.response = { status, data };
+  return error;
+}
+
+function buildUrl(base, uri, params) {
+  const url = new URL(`${base.replace(/\/+$/, '')}/${uri.replace(/^\//, '')}`);
+  Object.entries(params || {}).forEach(([key, value]) => {
+    if (value !== undefined && value !== null) url.searchParams.set(key, value);
+  });
+  return url.href;
+}
+
+// One attempt. Resolves { status, data } for a 2xx answer, rejects with failure() otherwise.
 async function send(config) {
   const controller = new AbortController();
   const timer = setTimeout(() => controller.abort(), config.timeout);
-  if (config.signal) config.signal.addEventListener('abort', () => controller.abort());
+  if (config.signal) config.signal.addEventListener('abort', () => controller.abort(), { once: true });
   try {
     let resp;
     try {
@@ -89,17 +105,10 @@ async function send(config) {
         signal: controller.signal,
       });
     } catch (cause) {
-      const error = new Error(`${config.uri} network`, { cause });
-      error.status = undefined;
-      throw error;
+      throw failure(config.uri, undefined, undefined, cause);
     }
     const data = await readBody(resp);
-    if (!resp.ok) {
-      const error = new Error(`${config.uri} ${resp.status}`);
-      error.status = resp.status;
-      error.response = { status: resp.status, data };
-      throw error;
-    }
+    if (!resp.ok) throw failure(config.uri, resp.status, data);
     return { status: resp.status, data };
   } finally {
     clearTimeout(timer);
@@ -110,23 +119,16 @@ async function requestWithRetry(config) {
   const start = Date.now();
   let lastError;
   while (Date.now() - start < config.timeout) {
-    lastError = null;
     try {
       // eslint-disable-next-line no-await-in-loop
       return await send(config);
     } catch (error) {
       const { response } = error;
-      if (response && response.status === 500 && response.data === 'THROTTLED') {
-        // eslint-disable-next-line no-await-in-loop
-        await sleep(500 + Math.round(3000 * Math.random()));
-        lastError = error;
-      } else if (response && response.status === 500 && response.data === 'INT_HTTP_TIMEOUT') {
-        // eslint-disable-next-line no-await-in-loop
-        await sleep(500 + Math.round(1500 * Math.random()));
-        lastError = error;
-      } else {
-        throw error;
-      }
+      const longest = response && response.status === 500 ? RETRY_AFTER[response.data] : undefined;
+      if (!longest) throw error;
+      lastError = error;
+      // eslint-disable-next-line no-await-in-loop
+      await sleep(500 + Math.round(longest * Math.random()));
     }
   }
   if (lastError) {
@@ -137,23 +139,16 @@ async function requestWithRetry(config) {
 }
 
 /**
- * @param {string} method get|post|put|delete
+ * @param {string} method get|post
  * @param {string} uri path below the endpoint, e.g. `/profile/profile-info`
  * @param {Object} [params] query string parameters
- * @param {FormData|Object} [data] body; a plain object is sent as FormData
+ * @param {FormData|Object|string} [data] body; a plain object is sent as FormData
  * @param {{headers?: Object, timeout?: number, abortController?: AbortController}} [options]
  * @param {boolean} [withCredentials] true for secure calls (sends the session cookie)
  * @returns {Promise<{status: number, data: *}>}
  */
-async function call(method, uri, params, data, options, withCredentials) {
+function call(method, uri, params, data, options, withCredentials) {
   const { headers = {}, timeout = DEFAULT_TIMEOUT, abortController } = options || {};
-  const base = endpoint();
-  if (!base) throw new Error(`Container endpoint is not set up and API was used: ${uri}`);
-
-  const url = new URL(`${base}/${uri.replace(/^\//, '')}`);
-  Object.entries(params || {}).forEach(([key, value]) => {
-    if (value !== undefined && value !== null) url.searchParams.set(key, value);
-  });
 
   // as on the AEM site: a plain object becomes FormData, unless query parameters come with it,
   // then it is sent as it is (JSON, which is what axios did with an object)
@@ -172,7 +167,7 @@ async function call(method, uri, params, data, options, withCredentials) {
   }
 
   return requestWithRetry({
-    url: url.href,
+    url: buildUrl(endpoint(), uri, params),
     uri,
     method: method.toUpperCase(),
     headers: {
@@ -190,24 +185,24 @@ async function call(method, uri, params, data, options, withCredentials) {
 
 const get = (uri, params, options, creds) => call('get', uri, params, null, options, creds);
 const post = (uri, params, data, options, creds) => call('post', uri, params, data, options, creds);
-const put = (uri, params, data, options, creds) => call('put', uri, params, data, options, creds);
-const del = (uri, params, options, creds) => call('delete', uri, params, null, options, creds);
+
+// Resolves for any answer, a refusal included ({ status, data }); rejects only when none came.
+async function answered(request) {
+  try {
+    return await request;
+  } catch (error) {
+    if (error.status === undefined) throw error;
+    return error.response;
+  }
+}
 
 // secure*: the session cookie is sent. anonymous*: it is not.
 export const secureGet = (uri, params, options) => get(uri, params, options, true);
 export const securePost = (uri, data, options) => post(uri, null, data, options, true);
-export const securePut = (uri, data, options) => put(uri, null, data, options, true);
-// the `Json` ones also take query parameters
+// the `Json` one also takes query parameters
 export const secureJsonPost = (uri, params, data, options) => post(uri, params || {}, data, options, true);
-export const secureJsonPut = (uri, params, data, options) => put(uri, params || {}, data, options, true);
-export const secureDelete = (uri, params, options) => del(uri, params, options, true);
-
 export const anonymousGet = (uri, params, options) => get(uri, params, options, false);
 export const anonymousPost = (uri, data, options) => post(uri, null, data, options, false);
-export const anonymousPut = (uri, data, options) => put(uri, null, data, options, false);
-export const anonymousJsonPost = (uri, params, data, options) => post(uri, params || {}, data, options, false);
-export const anonymousJsonPut = (uri, params, data, options) => put(uri, params || {}, data, options, false);
-export const anonymousDelete = (uri, params, options) => del(uri, params, options, false);
 
 /**
  * The login status (POST /login/status/v2): { loggedIn, mfaMode }. A 401 means no session and
@@ -215,14 +210,20 @@ export const anonymousDelete = (uri, params, options) => del(uri, params, option
  * @returns {Promise<{loggedIn: boolean, mfaMode: string}>}
  */
 export async function loginStatus() {
-  let response;
-  try {
-    response = await post('/login/status/v2', null, new FormData(), null, true);
-  } catch (error) {
-    if (error.status !== 401) throw error;
-  }
-  const data = response && response.status === 200 && response.data ? response.data : {};
-  return { loggedIn: data.status === 'LOGGED_IN', mfaMode: data.mfaMode || 'off' };
+  const { status, data } = await answered(post('/login/status/v2', null, new FormData(), null, true));
+  if (status >= 300 && status !== 401) throw failure('/login/status/v2', status, data);
+  const body = status === 200 && data ? data : {};
+  return { loggedIn: body.status === 'LOGGED_IN', mfaMode: body.mfaMode || 'off' };
+}
+
+/**
+ * Whether the visitor is logged in (POST /login/status/v2). Rejects when the middleware cannot
+ * be reached or answers an error.
+ * @returns {Promise<boolean>}
+ */
+export async function isLoggedIn() {
+  if (document.querySelector('meta[property=securityDisabled]')) return false;
+  return (await loginStatus()).loggedIn;
 }
 
 /**
@@ -232,12 +233,8 @@ export async function loginStatus() {
  * @returns {Promise<Object|null>}
  */
 export async function autoLogin(form) {
-  try {
-    return (await post('/login/auto', null, form, null, true)).data;
-  } catch (error) {
-    if (error.status === undefined) throw error;
-    return null;
-  }
+  const { status, data } = await answered(post('/login/auto', null, form, null, true));
+  return status < 300 ? data : null;
 }
 
 /**
@@ -247,48 +244,13 @@ export async function autoLogin(form) {
  * @returns {Promise<Object|null>}
  */
 export async function ssoLogin(token) {
-  try {
-    return (await post('/login/sso-login', { token }, null, null, true)).data;
-  } catch (error) {
-    if (error.status === undefined) throw error;
-    return null;
-  }
+  const { status, data } = await answered(post('/login/sso-login', { token }, null, null, true));
+  return status < 300 ? data : null;
 }
 
 /** Tells the middleware a new browser session started (POST /login/mark-new-browser-session). */
 export async function markNewBrowserSession() {
-  try {
-    await post('/login/mark-new-browser-session', null, null, null, true);
-  } catch (error) {
-    if (error.status === undefined) throw error;
-  }
-}
-
-/**
- * Whether the visitor is logged in (POST /login/status/v2). Listeners are told when the answer
- * changes between two calls. Rejects when the middleware cannot be reached or answers an error.
- * @returns {Promise<boolean>}
- */
-export async function isLoggedIn() {
-  let loggedIn = false;
-  if (!document.querySelector('meta[property=securityDisabled]')) {
-    loggedIn = (await loginStatus()).loggedIn;
-    if (lastLoggedIn !== null && lastLoggedIn !== loggedIn && !notifying) {
-      notifying = true;
-      setTimeout(() => {
-        loginStateListeners.forEach((listener) => {
-          try {
-            listener(lastLoggedIn);
-          } catch (e) {
-            // a failing listener must not stop the others
-          }
-        });
-        notifying = false;
-      }, 200);
-    }
-    lastLoggedIn = loggedIn;
-  }
-  return loggedIn;
+  await answered(post('/login/mark-new-browser-session', null, null, null, true));
 }
 
 /**
@@ -302,15 +264,10 @@ export async function isLoggedIn() {
  * @returns {Promise<{status: number, data: Object|null}>}
  */
 export async function signIn(username, password) {
-  let result;
-  try {
-    result = await secureJsonPost('/login/soa-login', { j_username: username, j_password: password });
-  } catch (error) {
-    if (error.status === undefined) throw error;
-    result = error.response;
-  }
-  const data = result.data && typeof result.data === 'object' ? result.data : null;
-  return { status: result.status, data };
+  const { status, data } = await answered(
+    secureJsonPost('/login/soa-login', { j_username: username, j_password: password }),
+  );
+  return { status, data: data && typeof data === 'object' ? data : null };
 }
 
 /**
@@ -322,22 +279,43 @@ export async function signIn(username, password) {
  * @returns {Promise<{ok: boolean, duplicateUser: boolean, code?: string}>}
  */
 export async function verifyEmail(email) {
-  let result;
-  try {
-    result = await anonymousPost('/profile/verify-email', { regEmail: email, userExistCheck: true });
-  } catch (error) {
-    if (error.status !== 400) throw error;
-    result = error.response;
-  }
-  const data = result.data && typeof result.data === 'object' ? result.data : {};
+  const { status, data } = await answered(
+    anonymousPost('/profile/verify-email', { regEmail: email, userExistCheck: true }),
+  );
+  if (status >= 300 && status !== 400) throw failure('/profile/verify-email', status, data);
+  const body = data && typeof data === 'object' ? data : {};
   return {
-    ok: result.status === 200 && data.success === true,
-    duplicateUser: data.additionalData?.duplicateUser === true || data.duplicateUser === true,
-    code: typeof data.code === 'string' ? data.code : undefined,
+    ok: status === 200 && body.success === true,
+    duplicateUser: body.additionalData?.duplicateUser === true || body.duplicateUser === true,
+    code: typeof body.code === 'string' ? body.code : undefined,
   };
 }
 
-/** Calls `listener(loggedIn)` when the login state changes. */
-export function registerLoginStateListener(listener) {
-  loginStateListeners.push(listener);
+function readCookie(name) {
+  const pair = document.cookie.split('; ').find((entry) => entry.startsWith(`${name}=`));
+  return pair ? decodeURIComponent(pair.slice(name.length + 1)) : '';
+}
+
+/**
+ * GET on the rewards host that is called with the member's token: the `identity-key` header is
+ * the value of the login cookie (api-config.js IDENTITY_COOKIE), and no cookie is sent. Only
+ * `site-key` and `identity-key` are sent, so the call stays as simple as the service expects.
+ * Rejects like every other call; with no token (not logged in, or the cookie is not readable by
+ * the page) it rejects at once with status 401 and without a request.
+ * @param {string} uri path below the identity host, e.g. `/rewards/customer/catalog-list`
+ * @param {Object} [params] query string parameters
+ * @param {{timeout?: number}} [options]
+ * @returns {Promise<{status: number, data: *}>}
+ */
+export async function identityGet(uri, params, options = {}) {
+  const token = readCookie(IDENTITY_COOKIE);
+  if (!token) throw failure(uri, 401, null);
+  return requestWithRetry({
+    url: buildUrl(IDENTITY_ENDPOINT, uri, params),
+    uri,
+    method: 'GET',
+    headers: { 'site-key': siteKey(), 'identity-key': token },
+    timeout: options.timeout || DEFAULT_TIMEOUT,
+    withCredentials: false,
+  });
 }

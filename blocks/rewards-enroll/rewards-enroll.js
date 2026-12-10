@@ -28,7 +28,7 @@
 
 import {
   enroll, membership, returnPath, DEFAULT_ERROR,
-} from '../../scripts/rewards-api.js';
+} from '../../scripts/rewards.js';
 import createCarousel from '../../scripts/rewards-carousel.js';
 import createRewardsDialog from '../../scripts/rewards-dialog.js';
 import {

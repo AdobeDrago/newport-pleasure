@@ -3,7 +3,7 @@
  * comment counts, and the like action. The comments block has its own API code.
  *
  * Two modes, picked by the page metadata `ugc-api` (mock on local and *.aem.page previews,
- * live everywhere else, when the setting is missing), as in rewards-api.js:
+ * live everywhere else, when the setting is missing), as in api.js:
  *   mock - same response shapes as the live service, read from /mocks/*.json (a block can name
  *          its own file). Likes are kept for the browser session, so a reload
  *          shows them. `?ugc=reset` clears them.

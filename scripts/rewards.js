@@ -14,7 +14,7 @@
  *          A mock sign-up is remembered for the browser
  *          session, so a reload shows the member view. The visitor is a non-member on the enroll
  *          page (rewards-profile-info.json) and a member on every other page.
- *   live - calls the brandsite middleware through api.js (its endpoint is set there).
+ *   live - calls the brandsite middleware through scripts/api.js (its endpoint is set in api-config.js).
  *
  * Live endpoints, as used by www.newport-pleasure.com:
  *   GET  profile/profile-info                                  -> { accountId, rewards: {
@@ -36,8 +36,14 @@
  *        item_group, item_order, issuance_item_data: { image_url } } }] } }
  */
 
-import { getMetadata } from './aem.js';
-import { secureGet, securePost } from './api.js';
+import { secureGet, securePost, identityGet } from './api.js';
+
+// aem.js is not imported: it sets up the page when loaded, and this module is also used by code
+// that only needs the API
+function getMetadata(name) {
+  const meta = document.head.querySelector(`meta[name="${name}"]`);
+  return (meta && meta.content) || '';
+}
 
 const MOCK_PATH = '/mocks';
 const MOCK_MEMBER_KEY = 'rewards-mock-member';
@@ -184,7 +190,7 @@ export function membership() {
 export async function catalog() {
   let data;
   if (mode() === 'live') {
-    data = await callLive('rewards/customer/catalog-list');
+    data = (await identityGet('rewards/customer/catalog-list')).data;
     // the live site's client wraps responses in `data`
     data = data?.data || data;
   } else {

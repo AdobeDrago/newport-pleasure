@@ -9,7 +9,7 @@
  */
 
 import { getMetadata } from './aem.js';
-import { membership, returnPath, ENROLL_PAGE } from './rewards-api.js';
+import { membership, returnPath, ENROLL_PAGE } from './rewards.js';
 
 // local previews serve pages under /content
 const PREFIX = /^\/content(?=\/)/;

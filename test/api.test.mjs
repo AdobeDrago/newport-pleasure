@@ -3,7 +3,7 @@ import assert from 'node:assert/strict';
 import test from 'node:test';
 import {
   anonymousGet, endpoint, isLoggedIn, secureGet, securePost, secureJsonPost,
-  signIn, verifyEmail, loginStatus,
+  signIn, verifyEmail, loginStatus, identityGet,
 } from '../scripts/api.js';
 
 // A browser with the given page and a middleware that answers from `replies`, one per call
@@ -125,4 +125,22 @@ test('verifyEmail: 400 resolves as refused, a server error rejects', async () =>
 test('loginStatus reads the mfa mode', async () => {
   browser('localhost', [[200, { status: 'LOGGED_IN', mfaMode: 'on' }]]);
   assert.deepEqual(await loginStatus(), { loggedIn: true, mfaMode: 'on' });
+});
+
+test('identityGet sends only site-key and the cookie token to the identity host, no cookies', async () => {
+  const calls = browser('www.newport-pleasure.com', [[200, { lookupResult: {} }]]);
+  globalThis.document.cookie = 'a=1; aem-user-login=tok%2Fen; b=2';
+  const resp = await identityGet('/rewards/customer/catalog-list');
+  assert.deepEqual(resp.data, { lookupResult: {} });
+  assert.equal(calls[0].url, 'https://api-stage.raimktg.com/rewards/customer/catalog-list');
+  assert.equal(calls[0].method, 'GET');
+  assert.equal(calls[0].credentials, 'omit');
+  assert.deepEqual(calls[0].headers, { 'site-key': 'newport', 'identity-key': 'tok/en' });
+});
+
+test('identityGet without the cookie rejects with 401 and makes no request', async () => {
+  const calls = browser('www.newport-pleasure.com', [[200, {}]]);
+  globalThis.document.cookie = 'a=1';
+  await assert.rejects(identityGet('/rewards/customer/catalog-list'), (e) => e.status === 401);
+  assert.equal(calls.length, 0);
 });

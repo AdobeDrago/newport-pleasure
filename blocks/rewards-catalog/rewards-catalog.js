@@ -1,6 +1,6 @@
 /*
  * rewards-catalog: the Rewards catalog. The rewards and the member's points come from the
- * rewards service (scripts/rewards-api.js); the block only holds the authored text and images.
+ * rewards service (scripts/api.js); the block only holds the authored text and images.
  *
  * Content model: one row per part, a label then its content; authors may leave out any row.
  *   | Featured Background | (image)                        |  Featured Item band image
@@ -27,7 +27,7 @@
  * points are missing. When no reward matches, a message says so with a way back to every reward.
  */
 
-import { catalog, membership, DEFAULT_ERROR } from '../../scripts/rewards-api.js';
+import { catalog, membership, DEFAULT_ERROR } from '../../scripts/rewards.js';
 import {
   el, formatPoints, labelledRow, pointsLine, redeemLink, rewardImage, safeRichText, POINTS_LABEL,
 } from '../../scripts/rewards-ui.js';

@@ -2,7 +2,7 @@
  * rewards-status: the member's Rewards balance with the Rewards tabs, as in the header's Rewards
  * menu on the live site. The header loads it from a fragment (page metadata `rewards-status`,
  * /secure/fragments/rewards-status by default) and opens it from its Rewards button; it can also
- * sit on a page. The balance comes from the rewards service (scripts/rewards-api.js).
+ * sit on a page. The balance comes from the rewards service (scripts/api.js).
  *
  * Content model (one column; authors may leave out any row, each row is recognised by what it
  * holds):
@@ -20,7 +20,7 @@
  * the sign-up's points at once, before the profile is read again.
  */
 
-import { membership, BALANCE_EVENT, MEMBERSHIP_EVENT } from '../../scripts/rewards-api.js';
+import { membership, BALANCE_EVENT, MEMBERSHIP_EVENT } from '../../scripts/rewards.js';
 import { el, formatPoints, POINTS_LABEL } from '../../scripts/rewards-ui.js';
 
 const PREFIX = 'rewards-status';

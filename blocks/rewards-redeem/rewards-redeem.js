@@ -1,7 +1,7 @@
 /*
  * rewards-redeem: the redeem page of one reward (mobile coupon, digital gift card, ...). The
  * reward, its values and the member's points come from the rewards service
- * (scripts/rewards-api.js); the block only holds the authored text, so one block serves every
+ * (scripts/api.js); the block only holds the authored text, so one block serves every
  * redeem page.
  *
  * The reward is the one in the page address (`?id=7264`), as linked from rewards-catalog.
@@ -45,7 +45,7 @@
 import {
   catalog, fulfilledCode, membership, openCouponWallet, redeem, reward, isMock, smsOptIn,
   textSubscription, DEFAULT_ERROR,
-} from '../../scripts/rewards-api.js';
+} from '../../scripts/rewards.js';
 import createRewardsDialog from '../../scripts/rewards-dialog.js';
 import { loginUrl } from '../../scripts/secure-guard.js';
 import {
@@ -72,7 +72,7 @@ const PHONE_PATTERN = /^\d{3}-\d{3}-\d{4}$/;
 const HISTORY_PAGE = '/secure/rewards/redemption-history';
 
 /*
- * What a failed redeem tells the member, by kind (scripts/rewards-api.js redeem()). The heading
+ * What a failed redeem tells the member, by kind (scripts/rewards.js redeem()). The heading
  * is the service's message when it sends one (as on the live site), else the authored error
  * heading or the one here. `retry` offers a way back to the reward (Try Again, or the label
  * given; `valuesOnly` when that only helps a reward with several values); never after a dropped

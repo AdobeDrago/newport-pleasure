@@ -1,5 +1,5 @@
 import { getMetadata } from '../../scripts/aem.js';
-import { membership, BALANCE_EVENT, MEMBERSHIP_EVENT } from '../../scripts/rewards-api.js';
+import { membership, BALANCE_EVENT, MEMBERSHIP_EVENT } from '../../scripts/rewards.js';
 import { formatPoints, POINTS_LABEL } from '../../scripts/rewards-ui.js';
 import { loadFragment } from '../fragment/fragment.js';
 
