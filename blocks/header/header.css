@@ -23,7 +23,7 @@ header {
 
   /* the same space styles/styles.css holds before the block loads: the nav bar, plus the
      announcement bar on pages with their own nav (--header-announcement-space) */
-  min-height: calc(75px + var(--header-announcement-space, 0px));
+  min-height: calc(var(--newport-component-header-nav-size-75, 75px) + var(--header-announcement-space, 0px));
 }
 
 header.header-no-nav {
@@ -34,6 +34,9 @@ header.header-no-nav {
 .header .nav-wrapper {
   position: relative;
   width: 100%;
+
+  /* the popups slide in from outside the window: no sideways scroll meanwhile */
+  overflow-x: clip;
   background-color: var(--newport-component-header-bar-background);
 }
 
@@ -42,10 +45,10 @@ header.header-no-nav {
   box-sizing: border-box;
   display: flex;
   align-items: center;
-  max-width: 1640px;
-  height: 75px;
+  max-width: var(--newport-component-header-nav-size-1640, 1640px);
+  height: var(--newport-component-header-nav-size-75, 75px);
   margin: auto;
-  padding: 0 12px 0 16px;
+  padding: 0 var(--newport-component-header-nav-space-12, 12px) 0 var(--newport-component-header-nav-space-16, 16px);
   font-family: var(--newport-component-header-text-font-family);
 }
 
@@ -76,7 +79,7 @@ header.header-no-nav {
 .header nav .nav-brand {
   position: absolute;
   top: 50%;
-  left: calc(50% + 7px);
+  left: calc(50% + var(--newport-component-header-nav-space-7, 7px));
   transform: translate(-50%, -50%);
 }
 
@@ -84,7 +87,7 @@ header.header-no-nav {
   display: block;
 
   /* 99px from 375px up; narrower phones shrink it so it never runs into the tools */
-  width: min(99px, calc(100vw - 266px));
+  width: min(var(--newport-component-header-nav-size-99, 99px), calc(100vw - var(--newport-component-header-nav-size-266, 266px)));
   height: auto;
   aspect-ratio: 99 / 50;
   object-fit: contain;
@@ -101,7 +104,7 @@ header.header-no-nav {
   box-sizing: border-box;
   font-family: var(--newport-component-header-link-font-family);
   font-weight: var(--newport-component-header-strong-font-weight);
-  letter-spacing: 0.32px;
+  letter-spacing: var(--newport-component-header-nav-track-0-32, 0.32px);
   text-transform: capitalize;
 }
 
@@ -112,7 +115,7 @@ header.header-no-nav {
 
 .header nav .nav-tools ul {
   align-items: center;
-  gap: 5px;
+  gap: var(--newport-component-header-nav-space-5, 5px);
 }
 
 .header nav .nav-tools li {
@@ -120,9 +123,9 @@ header.header-no-nav {
   display: flex;
   flex-direction: column;
   align-items: center;
-  font-size: 8px;
-  line-height: 10px;
-  letter-spacing: 0.3px;
+  font-size: var(--newport-component-header-nav-font-8, 8px);
+  line-height: var(--newport-component-header-nav-lh-10, 10px);
+  letter-spacing: var(--newport-component-header-nav-track-0-3, 0.3px);
   text-transform: uppercase;
   white-space: nowrap;
 }
@@ -130,30 +133,32 @@ header.header-no-nav {
 .header nav .nav-tools li.nav-rewards a,
 .header nav .nav-tools .nav-rewards-label {
   font-family: var(--newport-component-header-rewards-font-family);
-  font-size: 12px;
+  font-size: var(--newport-component-header-nav-font-12, 12px);
   font-weight: 400;
-  letter-spacing: -0.2px;
+  letter-spacing: calc(var(--newport-component-header-nav-track-0-2, 0.2px) * -1);
 }
 
 /* lines up with the code brackets; on the source the points balance sits below it */
 .header nav .nav-tools li.nav-rewards {
-  top: -8px;
+  top: calc(var(--newport-component-header-nav-space-8, 8px) * -1);
 }
 
 .header nav .nav-tools li.nav-code {
-  font-size: 7px;
+  font-size: var(--newport-component-header-code-tab-font-size, 7px);
   letter-spacing: 0;
+  cursor: pointer;
+  transition: color var(--newport-component-header-code-motion-duration, 200ms) var(--newport-component-header-code-motion-easing, ease);
 }
 
 .header nav .nav-tools li.nav-rewards a:not(.nav-rewards-join)::after,
 .header nav .nav-tools .nav-rewards-label::after {
   content: '';
   display: inline-block;
-  width: 5px;
-  height: 5px;
-  margin: 0 0 3px 4px;
-  border-right: 2px solid var(--newport-component-header-icon-border-color);
-  border-bottom: 2px solid var(--newport-component-header-icon-border-color);
+  width: var(--newport-component-header-nav-size-5, 5px);
+  height: var(--newport-component-header-nav-size-5, 5px);
+  margin: 0 0 var(--newport-component-header-nav-space-3, 3px) var(--newport-component-header-nav-space-4, 4px);
+  border-right: var(--newport-component-header-nav-bw-2, 2px) solid var(--newport-component-header-icon-border-color);
+  border-bottom: var(--newport-component-header-nav-bw-2, 2px) solid var(--newport-component-header-icon-border-color);
   transform: rotate(45deg);
 }
 
@@ -174,12 +179,12 @@ header.header-no-nav {
 }
 
 .header nav .nav-tools .nav-rewards-points {
-  margin-top: 2px;
-  padding-top: 5px;
+  margin-top: var(--newport-component-header-nav-space-2, 2px);
+  padding-top: var(--newport-component-header-nav-space-5, 5px);
   font-family: var(--newport-component-header-rewards-points-font-family);
-  font-size: 8px;
-  line-height: 10px;
-  letter-spacing: -0.4px;
+  font-size: var(--newport-component-header-nav-font-8, 8px);
+  line-height: var(--newport-component-header-nav-lh-10, 10px);
+  letter-spacing: calc(var(--newport-component-header-nav-track-0-4, 0.4px) * -1);
 }
 
 /* open: dark on the gold card, as on the source */
@@ -202,21 +207,21 @@ header.header-no-nav {
 }
 
 .header nav .nav-tools li.nav-rewards-guest {
-  margin-right: -4px;
+  margin-right: calc(var(--newport-component-header-nav-space-4, 4px) * -1);
 }
 
 .header nav .nav-tools a.nav-rewards-join:any-link {
   display: flex;
   align-items: center;
   box-sizing: border-box;
-  height: 31px;
-  padding: 5px 4px 6px;
-  border: 5px solid transparent;
-  border-radius: 10px;
+  height: var(--newport-component-header-nav-size-31, 31px);
+  padding: var(--newport-component-header-nav-space-5, 5px) var(--newport-component-header-nav-space-4, 4px) var(--newport-component-header-nav-space-6, 6px);
+  border: var(--newport-component-header-nav-bw-5, 5px) solid transparent;
+  border-radius: var(--newport-component-header-nav-radius-10, 10px);
   background: var(--newport-component-header-join-background) border-box;
   color: var(--newport-component-header-text-color);
   font-family: var(--newport-component-header-join-font-family);
-  font-size: 9px;
+  font-size: var(--newport-component-header-nav-font-9, 9px);
   font-weight: var(--newport-component-header-strong-font-weight);
   line-height: normal;
   letter-spacing: var(--newport-component-header-join-letter-spacing);
@@ -228,10 +233,218 @@ header.header-no-nav {
   background: var(--newport-component-header-join-background-hover) padding-box;
 }
 
+/* Enter Code: a button in the tools; its panel (the code-entry block, variant
+   code-entry-nav, styled in blocks/code-entry/code-entry.css) opens over the
+   lower part of the nav bar on small screens and under the button from lg */
+.header nav .nav-tools .nav-code-button {
+  margin: 0;
+  padding: 0;
+  border: 0;
+  background: none;
+  color: inherit;
+  font: inherit;
+  font-size: var(--newport-component-header-code-button-font-size, 8px);
+  letter-spacing: inherit;
+  text-transform: inherit;
+  cursor: pointer;
+}
+
+/* the open tab turns from white to black, brackets and label together */
+.header nav .nav-tools li.nav-code:has(.nav-code-button[aria-expanded='true']) {
+  color: var(--newport-component-header-code-active-color, #004b48);
+}
+
+.header .nav-code-panel {
+  position: absolute;
+  top: calc(100% - var(--newport-component-header-code-panel-overlap, 3px));
+  right: 0;
+  left: 0;
+  z-index: 1;
+  background-color: var(--newport-component-header-code-tab-panel-background, #005920);
+  box-shadow: var(--newport-component-header-panel-shadow, none);
+  animation: nav-code-open var(--newport-component-header-code-motion-duration, 200ms) var(--newport-component-header-code-motion-easing, ease);
+}
+
+.header .nav-code-panel[hidden] {
+  display: none;
+}
+
+/* the bell stays above the open panel, as on the source */
+.header .nav-wrapper:has(.nav-code-panel:not([hidden])) .nav-notifications {
+  z-index: 2;
+}
+
+@keyframes nav-code-open {
+  from {
+    opacity: 0;
+    transform: translateY(-10px);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .header .nav-code-panel {
+    animation: none;
+  }
+}
+
+/* the bell: its button is the icon; the popup (Available Offers) slides in from the right under
+   the nav bar */
+.header nav .nav-tools .nav-offers-button {
+  display: block;
+  width: 100%;
+  height: 100%;
+  margin: 0;
+  padding: 0;
+  border: 0;
+  background: none;
+  color: inherit;
+  cursor: pointer;
+}
+
+/* the item clips its content, so the focus ring is drawn inside */
+.header nav .nav-tools .nav-offers-button:focus-visible {
+  outline: var(--newport-component-header-code-border-width, 2px) solid var(--newport-component-header-focus-color, #fff);
+  outline-offset: calc(var(--newport-component-header-code-outline-offset, 2px) * -1);
+}
+
+/* the offer count: on the Coupons link and in the popup */
+.header .nav-count {
+  display: inline-flex;
+  box-sizing: border-box;
+  align-items: center;
+  justify-content: center;
+  min-width: var(--newport-component-header-offers-badge-size, 22px);
+  height: var(--newport-component-header-offers-badge-size, 22px);
+  padding: 0 var(--newport-component-header-offers-badge-padding, 6px);
+  border-radius: var(--newport-component-header-offers-badge-radius, 999px);
+  background-color: var(--newport-component-header-offers-badge-background, #ff5000);
+  color: var(--newport-component-header-offers-badge-color, #fff);
+  font-family: var(--newport-component-header-text-font-family, sans-serif);
+  font-size: var(--newport-component-header-offers-badge-font-size, 14px);
+  font-style: normal;
+  font-weight: var(--newport-component-header-strong-font-weight, 700);
+  letter-spacing: 0;
+  line-height: 1;
+  text-indent: 0;
+}
+
+.header .nav-count[hidden] {
+  display: none;
+}
+
+.header nav .nav-hamburger .nav-hamburger-count {
+  position: absolute;
+  top: var(--newport-component-header-offers-badge-offset-top, 2px);
+  right: calc(var(--newport-component-header-offers-badge-offset-right, 4px) * -1);
+  min-width: var(--newport-component-header-offers-badge-size-compact, 18px);
+  height: var(--newport-component-header-offers-badge-size-compact, 18px);
+  padding: 0 var(--newport-component-header-offers-badge-padding-compact, 5px);
+  font-size: var(--newport-component-header-offers-badge-font-size-compact, 12px);
+  pointer-events: none;
+}
+
+.header nav[aria-expanded='true'] .nav-hamburger .nav-hamburger-count {
+  display: none;
+}
+
+.header nav .nav-sections .nav-coupons-count {
+  margin-left: var(--newport-component-header-offers-badge-padding, 6px);
+}
+
+.header .nav-offers-panel {
+  position: absolute;
+  top: var(--newport-component-header-offers-panel-offset-top, 115px);
+  right: 0;
+  left: 0;
+  z-index: 3;
+  display: flex;
+  box-sizing: border-box;
+  align-items: center;
+  justify-content: flex-end;
+  gap: var(--newport-system-spacing-gap-tight, 8px);
+  min-height: var(--newport-component-header-offers-panel-min-height, 64px);
+  padding: var(--newport-component-header-offers-panel-padding-block, 16px) var(--newport-component-header-offers-panel-padding-end, 56px) var(--newport-component-header-offers-panel-padding-block, 16px) var(--newport-component-header-offers-panel-padding-start, 20px);
+  background-color: var(--newport-component-header-offers-panel-background, #fff);
+  box-shadow: var(--newport-component-header-panel-shadow, none);
+  animation: nav-offers-open var(--newport-component-header-offers-motion-duration, 300ms) var(--newport-component-header-offers-motion-easing, ease-out);
+}
+
+.header .nav-offers-panel[hidden] {
+  display: none;
+}
+
+.header .nav-offers-panel a.nav-offers-link:any-link {
+  color: var(--newport-component-header-offers-title-color, #00b140);
+  font-family: var(--newport-component-header-rewards-font-family, sans-serif);
+  font-size: var(--newport-component-header-offers-title-size, 22px);
+  font-style: italic;
+  font-weight: var(--newport-component-header-code-text-weight, 400);
+  letter-spacing: 0;
+  line-height: 1;
+  text-decoration: none;
+  text-transform: uppercase;
+}
+
+.header .nav-offers-panel a.nav-offers-link:hover {
+  text-decoration: underline;
+}
+
+.header .nav-offers-panel .nav-offers-close {
+  position: absolute;
+  top: var(--newport-component-header-offers-close-top, 6px);
+  right: var(--newport-component-header-offers-close-right, 14px);
+  width: var(--newport-component-header-offers-close-size, 26px);
+  height: var(--newport-component-header-offers-close-size, 26px);
+  padding: 0;
+  border: 0;
+  background: none;
+  color: var(--newport-component-header-offers-title-color, #00b140);
+  cursor: pointer;
+}
+
+.header .nav-offers-panel .nav-offers-close::before,
+.header .nav-offers-panel .nav-offers-close::after {
+  content: '';
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  width: var(--newport-component-header-offers-close-line-width, 24px);
+  height: var(--newport-component-header-offers-close-line-height, 3px);
+  background-color: currentcolor;
+  transform: translate(-50%, -50%) rotate(45deg);
+}
+
+.header .nav-offers-panel .nav-offers-close::after {
+  transform: translate(-50%, -50%) rotate(-45deg);
+}
+
+@keyframes nav-offers-open {
+  from {
+    transform: translateX(100%);
+  }
+}
+
+/* closing: back out to the right (header.js hides it when the slide is over) */
+.header .nav-offers-panel.nav-offers-closing {
+  animation: nav-offers-close var(--newport-component-header-offers-motion-duration, 300ms) var(--newport-component-header-offers-motion-easing, ease-in) forwards;
+}
+
+@keyframes nav-offers-close {
+  to {
+    transform: translateX(100%);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .header .nav-offers-panel {
+    animation: none;
+  }
+}
+
 /* the Rewards menu: across the window under the nav bar, 375px under the button from lg */
 .header .nav-rewards-panel {
   position: absolute;
-  top: calc(100% - 3px);
+  top: calc(100% - var(--newport-component-header-nav-space-3, 3px));
   right: 0;
   left: 0;
   z-index: 1;
@@ -247,17 +460,17 @@ header.header-no-nav {
 
 .header nav .nav-tools li.nav-code::before {
   content: '[··· ···]';
-  margin-bottom: 4px;
-  font-size: 12px;
+  margin-bottom: var(--newport-component-header-nav-space-4, 4px);
+  font-size: var(--newport-component-header-nav-font-12, 12px);
   font-weight: var(--newport-component-header-strong-font-weight);
-  line-height: 14px;
+  line-height: var(--newport-component-header-nav-lh-14, 14px);
   letter-spacing: 0;
 }
 
 .header nav .nav-tools li.nav-notifications,
 .header nav .nav-tools li.nav-profile {
-  width: 30px;
-  height: 36px;
+  width: var(--newport-component-header-nav-size-30, 30px);
+  height: var(--newport-component-header-nav-size-36, 36px);
   overflow: hidden;
   background-repeat: no-repeat;
   background-position: center;
@@ -275,10 +488,10 @@ header.header-no-nav {
 /* small screens: the bell sits next to the menu button */
 .header nav .nav-tools li.nav-notifications {
   position: absolute;
-  top: 20px;
-  left: 81px;
-  width: 26px;
-  height: 35px;
+  top: var(--newport-component-header-nav-space-20, 20px);
+  left: var(--newport-component-header-nav-space-81, 81px);
+  width: var(--newport-component-header-nav-size-26, 26px);
+  height: var(--newport-component-header-nav-size-35, 35px);
   background-image: url('data:image/svg+xml;utf8,<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 28"><path fill="%23fff" d="M12 28a3.2 3.2 0 0 0 3.1-2.5H8.9A3.2 3.2 0 0 0 12 28zm9.5-8.2V12c0-4.6-2.8-8.2-7-9.2V1.7a2.5 2.5 0 0 0-5 0v1.1c-4.2 1-7 4.6-7 9.2v7.8L0 22v1.5h24V22z"/></svg>');
 }
 
@@ -291,15 +504,16 @@ header.header-no-nav {
 .header nav .nav-hamburger {
   position: absolute;
   top: 50%;
-  left: 18px;
+  left: var(--newport-component-header-nav-space-18, 18px);
   transform: translateY(-50%);
 }
 
 .header nav .nav-hamburger button {
+  position: relative;
   display: flex;
   align-items: center;
-  width: 40px;
-  height: 44px;
+  width: var(--newport-component-header-nav-size-40, 40px);
+  height: var(--newport-component-header-nav-size-44, 44px);
   padding: 0;
   border: 0;
   background: transparent;
@@ -311,34 +525,34 @@ header.header-no-nav {
 .header nav .nav-hamburger-icon::after {
   display: block;
   position: relative;
-  width: 40px;
-  height: 4px;
-  border-radius: 2px;
+  width: var(--newport-component-header-nav-size-40, 40px);
+  height: var(--newport-component-header-nav-size-4, 4px);
+  border-radius: var(--newport-component-header-nav-radius-2, 2px);
   background-color: var(--newport-component-header-icon-color);
   content: '';
 }
 
 .header nav .nav-hamburger-icon::before {
   position: absolute;
-  top: -11px;
+  top: calc(var(--newport-component-header-nav-space-11, 11px) * -1);
 }
 
 .header nav .nav-hamburger-icon::after {
   position: absolute;
-  top: 11px;
+  top: var(--newport-component-header-nav-space-11, 11px);
 }
 
 /* open: the bars turn into a thin cross */
 .header nav[aria-expanded='true'] .nav-hamburger-icon {
-  height: 3px;
+  height: var(--newport-component-header-nav-size-3, 3px);
   background-color: transparent;
 }
 
 .header nav[aria-expanded='true'] .nav-hamburger-icon::before,
 .header nav[aria-expanded='true'] .nav-hamburger-icon::after {
   top: 0;
-  width: 30px;
-  height: 3px;
+  width: var(--newport-component-header-nav-size-30, 30px);
+  height: var(--newport-component-header-nav-size-3, 3px);
 }
 
 .header nav[aria-expanded='true'] .nav-hamburger-icon::before {
@@ -364,7 +578,7 @@ header.header-no-nav {
   display: flex;
   flex-direction: column;
   box-sizing: border-box;
-  width: 263px;
+  width: var(--newport-component-header-nav-size-263, 263px);
   overflow-y: auto;
   background-color: var(--newport-component-header-bar-background);
 }
@@ -373,7 +587,7 @@ header.header-no-nav {
   flex-direction: column;
 
   /* the source's height (4.5 links at 651px tall), but never under 2.5 links on short screens */
-  max-height: max(calc(100vh - 316px), 185px);
+  max-height: max(calc(100vh - var(--newport-component-header-nav-size-316, 316px)), var(--newport-component-header-nav-size-185, 185px));
   overflow-y: auto;
   scrollbar-width: none;
 }
@@ -389,15 +603,15 @@ header.header-no-nav {
   bottom: 0;
   left: 0;
   width: 100%;
-  height: 1px;
+  height: var(--newport-component-header-nav-size-1, 1px);
   background-color: var(--newport-component-header-panel-divider);
 }
 
 .header nav[aria-expanded='true'] .nav-sections li a {
-  height: 74px;
-  padding: 0 16px;
-  font-size: 20px;
-  line-height: 29px;
+  height: var(--newport-component-header-nav-size-74, 74px);
+  padding: 0 var(--newport-component-header-nav-space-16, 16px);
+  font-size: var(--newport-component-header-nav-font-20, 20px);
+  line-height: var(--newport-component-header-nav-lh-29, 29px);
 }
 
 /* Surgeon General's warning at the foot of the panel */
@@ -416,10 +630,10 @@ header.header-no-nav {
   margin: 0;
   color: var(--newport-component-header-text-color);
   font-family: var(--newport-component-header-warnings-label-font-family);
-  font-size: 12px;
+  font-size: var(--newport-component-header-nav-font-12, 12px);
   font-weight: var(--newport-component-header-strong-font-weight);
-  line-height: 12px;
-  letter-spacing: 2.304px;
+  line-height: var(--newport-component-header-nav-lh-12, 12px);
+  letter-spacing: var(--newport-component-header-nav-track-2-304, 2.304px);
   text-transform: uppercase;
 }
 
@@ -427,19 +641,19 @@ header.header-no-nav {
 .header nav .nav-panel-warnings img {
   display: block;
   flex: 0 0 auto;
-  width: 250px;
+  width: var(--newport-component-header-nav-size-250, 250px);
   max-width: none;
-  height: 73px;
+  height: var(--newport-component-header-nav-size-73, 73px);
 }
 
 @media (width >= 1200px) {
   /* 7px from the bell, as on the source */
   .header nav .nav-tools li.nav-rewards-guest {
-    margin-right: -18px;
+    margin-right: calc(var(--newport-component-header-nav-space-18, 18px) * -1);
   }
 
   .header nav {
-    padding: 0 16px;
+    padding: 0 var(--newport-component-header-nav-space-16, 16px);
   }
 
   .header nav .nav-hamburger,
@@ -460,7 +674,7 @@ header.header-no-nav {
   }
 
   .header nav .nav-brand img {
-    width: calc(100% - 25px);
+    width: calc(100% - var(--newport-component-header-nav-size-25, 25px));
     max-width: var(--nav-logo-width);
     height: auto;
     aspect-ratio: 1313 / 661;
@@ -479,16 +693,16 @@ header.header-no-nav {
   /* links keep a natural width but may shrink (and wrap) down to 80px */
   .header nav .nav-sections li {
     flex: 0 1 auto;
-    min-width: 80px;
-    margin-left: 1px;
+    min-width: var(--newport-component-header-nav-size-80, 80px);
+    margin-left: var(--newport-component-header-nav-space-1, 1px);
   }
 
   .header nav .nav-sections li a {
     justify-content: center;
     width: 100%;
-    height: 75px;
-    padding: 4px 15px 0;
-    font-size: 16px;
+    height: var(--newport-component-header-nav-size-75, 75px);
+    padding: var(--newport-component-header-nav-space-4, 4px) var(--newport-component-header-nav-space-15, 15px) 0;
+    font-size: var(--newport-component-header-nav-font-16, 16px);
     line-height: 1em;
   }
 
@@ -500,23 +714,23 @@ header.header-no-nav {
 
   .header nav .nav-tools {
     flex: 0 0 auto;
-    padding-left: 77px;
+    padding-left: var(--newport-component-header-nav-space-77, 77px);
   }
 
   .header nav .nav-tools li.nav-notifications {
     position: relative;
     top: auto;
     left: auto;
-    width: 30px;
-    height: 36px;
-    margin-left: 19px;
+    width: var(--newport-component-header-nav-size-30, 30px);
+    height: var(--newport-component-header-nav-size-36, 36px);
+    margin-left: var(--newport-component-header-nav-space-19, 19px);
   }
 
   .header nav .nav-tools li.nav-profile {
     display: flex;
 
     /* 10px from the row's end, as the source's profile icon */
-    margin: 0 10px 0 23px;
+    margin: 0 var(--newport-component-header-nav-space-10, 10px) 0 var(--newport-component-header-nav-space-23, 23px);
   }
 }
 
@@ -527,13 +741,13 @@ header.header-no-nav {
   align-items: center;
   justify-content: center;
   box-sizing: border-box;
-  height: 50px;
-  padding: 0 44px 0 12px;
+  height: var(--newport-component-header-nav-size-50, 50px);
+  padding: 0 var(--newport-component-header-nav-space-44, 44px) 0 var(--newport-component-header-nav-space-12, 12px);
   background-color: var(--newport-component-header-announcement-background);
   color: var(--newport-component-header-text-color);
-  font-size: 10.2px;
+  font-size: var(--newport-component-header-nav-font-10-2, 10.2px);
   font-weight: var(--newport-component-header-strong-font-weight);
-  line-height: 22px;
+  line-height: var(--newport-component-header-nav-lh-22, 22px);
   letter-spacing: 0.04em;
   text-align: center;
 }
@@ -550,9 +764,9 @@ header.header-no-nav {
 .header .nav-announcement-close {
   position: absolute;
   top: 50%;
-  right: calc(1.3vw + 7px);
-  width: 20px;
-  height: 20px;
+  right: calc(1.3vw + var(--newport-component-header-nav-space-7, 7px));
+  width: var(--newport-component-header-nav-size-20, 20px);
+  height: var(--newport-component-header-nav-size-20, 20px);
   padding: 0;
   border: 0;
   background: transparent;
@@ -566,8 +780,8 @@ header.header-no-nav {
   position: absolute;
   top: 50%;
   left: 50%;
-  width: 27px;
-  height: 3px;
+  width: var(--newport-component-header-nav-size-27, 27px);
+  height: var(--newport-component-header-nav-size-3, 3px);
   background-color: var(--newport-component-header-icon-color);
 }
 
@@ -579,26 +793,47 @@ header.header-no-nav {
   transform: translate(-50%, -50%) rotate(-45deg);
 }
 
+  /* the doj-warning bar is in main, so the page is what tells: the panels open lower */
+  body:has(.doj-warning) .header .nav-code-panel,
+  body:has(.doj-warning) .header .nav-rewards-panel,
+  body:has(.doj-warning) .header .nav-offers-panel {
+    top: 154%;
+  }
+
 @media (width >= 992px) {
+  .header .nav-code-panel {
+    top: 100%;
+    right: var(--newport-component-header-code-panel-right, 250px);
+    left: auto;
+    width: var(--newport-component-header-code-panel-width, 375px);
+  }
+
   .header .nav-rewards-panel {
     top: 100%;
     right: var(--nav-rewards-right, 0);
     left: auto;
-    width: 375px;
+    width: var(--newport-component-header-nav-size-375, 375px);
+  }
+
+  .header .nav-offers-panel {
+    top: 100%;
+    right: var(--nav-offers-right, 0);
+    left: auto;
+    width: var(--newport-component-header-offers-panel-width, 440px);
   }
 
   .header nav .nav-tools a.nav-rewards-join:any-link {
-    height: 41px;
-    font-size: 14px;
+    height: var(--newport-component-header-nav-size-41, 41px);
+    font-size: var(--newport-component-header-nav-font-14, 14px);
   }
 
   .header .nav-announcement {
-    font-size: 14px;
+    font-size: var(--newport-component-header-nav-font-14, 14px);
   }
 }
 
 /* keyboard focus in the open mobile menu (the source shows no highlight there) */
 .header nav[aria-expanded='true'] .nav-sections li a:focus-visible {
-  outline: 2px solid var(--newport-component-header-focus-color);
-  outline-offset: -4px;
+  outline: var(--newport-component-header-nav-bw-2, 2px) solid var(--newport-component-header-focus-color);
+  outline-offset: calc(var(--newport-component-header-nav-space-4, 4px) * -1);
 }
