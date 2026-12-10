@@ -4,62 +4,25 @@
  * "secure" calls also send the session cookie, and a 500 answer of THROTTLED or INT_HTTP_TIMEOUT
  * is retried until the timeout.
  *
- * Settings (page metadata, as the AEM site had them in <meta property=...>):
- *   brandsite-api-endpoint  base URL of the middleware (default: by host, see defaultEndpoint)
- *   brandsite-api-site-key  the site's key (default: newport)
- * For local work, localStorage `containerEndpoint` overrides the endpoint.
+ * The middleware address and the site-key are set in one place: scripts/api-config.js.
  *
- * The AEM site's endpoint is api-stage.newport-pleasure.com / api.newport-pleasure.com, on the same
- * registrable domain as the site, so its session cookie is first-party on the live domain. On
- * *.aem.live it is a cross-site cookie (SameSite=None; Secure, and the browser must allow it).
  * The middleware must allow this site's origins with credentials (CORS, and its CSRF check on
- * Origin).
+ * Origin). On *.aem.page / *.aem.live the session cookie is cross-site (SameSite=None; Secure,
+ * and the browser must allow it).
  */
 
-// aem.js is not imported here: it sets up the page when loaded, and this module is also used by
-// code that only needs the API
-function getMetadata(name) {
-  const meta = document.head.querySelector(`meta[name="${name}"]`);
-  return (meta && meta.content) || '';
-}
+import { API_ENDPOINT, SITE_KEY } from './api-config.js';
 
-const SITE_KEY = 'newport';
 const DEFAULT_TIMEOUT = 30000;
-
-const ENDPOINTS = {
-  stage: 'https://api-stage.newport-pleasure.com',
-  prod: 'https://api.newport-pleasure.com',
-};
-const PROD_HOSTS = /^(www\.)?newport-pleasure\.com$/;
-
-/** The environment this page runs in: `prod` on the live domain, `stage` everywhere else. */
-export function environment(hostname = window.location.hostname) {
-  return PROD_HOSTS.test(hostname) ? 'prod' : 'stage';
-}
-
-function defaultEndpoint() {
-  return ENDPOINTS[environment()];
-}
-
-function readEndpoint() {
-  let url = null;
-  try {
-    url = localStorage.getItem('containerEndpoint');
-  } catch (e) {
-    // storage can be blocked
-  }
-  url = url || getMetadata('brandsite-api-endpoint') || defaultEndpoint();
-  return url.replace(/\/+$/, '');
-}
 
 /** The middleware's base URL, without a trailing slash. */
 export function endpoint() {
-  return readEndpoint();
+  return API_ENDPOINT.replace(/\/+$/, '');
 }
 
 /** The site-key sent with every call. */
 export function siteKey() {
-  return getMetadata('brandsite-api-site-key') || SITE_KEY;
+  return SITE_KEY;
 }
 
 const loginStateListeners = [];
@@ -106,23 +69,34 @@ async function readBody(resp) {
   }
 }
 
-// One attempt. Resolves { status, data } for a 2xx answer. Rejects with an Error carrying
-// `response: { status, data }` for any other answer, and without `response` when no answer came.
+// One attempt. Resolves { status, data } for a 2xx answer. Every failure rejects with an Error
+// shaped the same way, so callers never have to unpick it:
+//   message   `<uri> <status>` for an answer, `<uri> network` when none came (offline, timeout)
+//   status    the HTTP status, undefined when no answer came
+//   response  { status, data } of the answer, undefined when none came
 async function send(config) {
   const controller = new AbortController();
   const timer = setTimeout(() => controller.abort(), config.timeout);
   if (config.signal) config.signal.addEventListener('abort', () => controller.abort());
   try {
-    const resp = await fetch(config.url, {
-      method: config.method,
-      headers: config.headers,
-      body: config.body,
-      credentials: config.withCredentials ? 'include' : 'omit',
-      signal: controller.signal,
-    });
+    let resp;
+    try {
+      resp = await fetch(config.url, {
+        method: config.method,
+        headers: config.headers,
+        body: config.body,
+        credentials: config.withCredentials ? 'include' : 'omit',
+        signal: controller.signal,
+      });
+    } catch (cause) {
+      const error = new Error(`${config.uri} network`, { cause });
+      error.status = undefined;
+      throw error;
+    }
     const data = await readBody(resp);
     if (!resp.ok) {
-      const error = new Error(`${config.method} ${config.url} ${resp.status}`);
+      const error = new Error(`${config.uri} ${resp.status}`);
+      error.status = resp.status;
       error.response = { status: resp.status, data };
       throw error;
     }
@@ -173,7 +147,7 @@ async function requestWithRetry(config) {
  */
 async function call(method, uri, params, data, options, withCredentials) {
   const { headers = {}, timeout = DEFAULT_TIMEOUT, abortController } = options || {};
-  const base = readEndpoint();
+  const base = endpoint();
   if (!base) throw new Error(`Container endpoint is not set up and API was used: ${uri}`);
 
   const url = new URL(`${base}/${uri.replace(/^\//, '')}`);
@@ -199,6 +173,7 @@ async function call(method, uri, params, data, options, withCredentials) {
 
   return requestWithRetry({
     url: url.href,
+    uri,
     method: method.toUpperCase(),
     headers: {
       ...sendHeaders,
@@ -235,6 +210,61 @@ export const anonymousJsonPut = (uri, params, data, options) => put(uri, params 
 export const anonymousDelete = (uri, params, options) => del(uri, params, options, false);
 
 /**
+ * The login status (POST /login/status/v2): { loggedIn, mfaMode }. A 401 means no session and
+ * resolves to not logged in; any other failure rejects.
+ * @returns {Promise<{loggedIn: boolean, mfaMode: string}>}
+ */
+export async function loginStatus() {
+  let response;
+  try {
+    response = await post('/login/status/v2', null, new FormData(), null, true);
+  } catch (error) {
+    if (error.status !== 401) throw error;
+  }
+  const data = response && response.status === 200 && response.data ? response.data : {};
+  return { loggedIn: data.status === 'LOGGED_IN', mfaMode: data.mfaMode || 'off' };
+}
+
+/**
+ * Auto login (POST /login/auto) with the page's trigger parameters. Resolves to the middleware's
+ * answer (a plain object), or null when it refused.
+ * @param {FormData} form
+ * @returns {Promise<Object|null>}
+ */
+export async function autoLogin(form) {
+  try {
+    return (await post('/login/auto', null, form, null, true)).data;
+  } catch (error) {
+    if (error.status === undefined) throw error;
+    return null;
+  }
+}
+
+/**
+ * Single sign-on login with the token another site gave (POST /login/sso-login). Resolves to the
+ * middleware's answer, or null when it refused.
+ * @param {string} token
+ * @returns {Promise<Object|null>}
+ */
+export async function ssoLogin(token) {
+  try {
+    return (await post('/login/sso-login', { token }, null, null, true)).data;
+  } catch (error) {
+    if (error.status === undefined) throw error;
+    return null;
+  }
+}
+
+/** Tells the middleware a new browser session started (POST /login/mark-new-browser-session). */
+export async function markNewBrowserSession() {
+  try {
+    await post('/login/mark-new-browser-session', null, null, null, true);
+  } catch (error) {
+    if (error.status === undefined) throw error;
+  }
+}
+
+/**
  * Whether the visitor is logged in (POST /login/status/v2). Listeners are told when the answer
  * changes between two calls. Rejects when the middleware cannot be reached or answers an error.
  * @returns {Promise<boolean>}
@@ -242,14 +272,7 @@ export const anonymousDelete = (uri, params, options) => del(uri, params, option
 export async function isLoggedIn() {
   let loggedIn = false;
   if (!document.querySelector('meta[property=securityDisabled]')) {
-    let response;
-    try {
-      response = await post('/login/status/v2', null, new FormData(), null, true);
-    } catch (error) {
-      // the middleware may answer 401 for a visitor without a session
-      if (!error.response || error.response.status !== 401) throw error;
-    }
-    if (response && response.status === 200 && response.data.status === 'LOGGED_IN') loggedIn = true;
+    loggedIn = (await loginStatus()).loggedIn;
     if (lastLoggedIn !== null && lastLoggedIn !== loggedIn && !notifying) {
       notifying = true;
       setTimeout(() => {
@@ -266,6 +289,52 @@ export async function isLoggedIn() {
     lastLoggedIn = loggedIn;
   }
   return loggedIn;
+}
+
+/**
+ * Signs in (POST /login/soa-login). The middleware takes the credentials as query parameters.
+ * Resolves to { status, data }: the HTTP status and the parsed JSON answer (null when the answer
+ * was not JSON). A refused sign-in can be status 200 with `data.failed` and `data.code`; any
+ * other answer of the middleware keeps its status instead of rejecting. Rejects only when the
+ * middleware cannot be reached.
+ * @param {string} username The email address
+ * @param {string} password
+ * @returns {Promise<{status: number, data: Object|null}>}
+ */
+export async function signIn(username, password) {
+  let result;
+  try {
+    result = await secureJsonPost('/login/soa-login', { j_username: username, j_password: password });
+  } catch (error) {
+    if (error.status === undefined) throw error;
+    result = error.response;
+  }
+  const data = result.data && typeof result.data === 'object' ? result.data : null;
+  return { status: result.status, data };
+}
+
+/**
+ * Asks the middleware whether registration can go on for this email (POST /profile/verify-email).
+ * Resolves to { ok, duplicateUser, code? }. A 400 answer means the email itself was refused and
+ * resolves too; anything else that is not 200 (and no answer at all) rejects, so callers can
+ * decide how to continue.
+ * @param {string} email
+ * @returns {Promise<{ok: boolean, duplicateUser: boolean, code?: string}>}
+ */
+export async function verifyEmail(email) {
+  let result;
+  try {
+    result = await anonymousPost('/profile/verify-email', { regEmail: email, userExistCheck: true });
+  } catch (error) {
+    if (error.status !== 400) throw error;
+    result = error.response;
+  }
+  const data = result.data && typeof result.data === 'object' ? result.data : {};
+  return {
+    ok: result.status === 200 && data.success === true,
+    duplicateUser: data.additionalData?.duplicateUser === true || data.duplicateUser === true,
+    code: typeof data.code === 'string' ? data.code : undefined,
+  };
 }
 
 /** Calls `listener(loggedIn)` when the login state changes. */

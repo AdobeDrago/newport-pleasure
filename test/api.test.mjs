@@ -2,7 +2,8 @@
 import assert from 'node:assert/strict';
 import test from 'node:test';
 import {
-  anonymousGet, endpoint, environment, isLoggedIn, secureGet, securePost, secureJsonPost,
+  anonymousGet, endpoint, isLoggedIn, secureGet, securePost, secureJsonPost,
+  signIn, verifyEmail, loginStatus,
 } from '../scripts/api.js';
 
 // A browser with the given page and a middleware that answers from `replies`, one per call
@@ -28,22 +29,20 @@ function browser(hostname, replies) {
   return calls;
 }
 
-test('the live domain uses the production middleware, every other host the stage one', () => {
-  assert.equal(environment('www.newport-pleasure.com'), 'prod');
-  assert.equal(environment('newport-pleasure.com'), 'prod');
-  assert.equal(environment('main--newport-pleasure--adobedrago.aem.live'), 'stage');
-  assert.equal(environment('aem-stage.newport-pleasure.com'), 'stage');
-  browser('aem-stage.newport-pleasure.com', [[200, {}]]);
-  assert.equal(endpoint(), 'https://api-stage.newport-pleasure.com');
+test('every host uses the one middleware address from api-config.js', () => {
+  ['www.newport-pleasure.com', 'main--newport-pleasure--adobedrago.aem.live', 'localhost'].forEach((host) => {
+    browser(host, [[200, {}]]);
+    assert.equal(endpoint(), 'https://api-stage.newport-pleasure.com');
+  });
 });
 
 test('every call carries the site key and the page path; only secure calls send the cookie', async () => {
   const calls = browser('www.newport-pleasure.com', [[200, { ok: true }]]);
   await secureGet('/profile/profile-info');
   await anonymousGet('/games/v2/get-games-by-brand', { gameId: 4 });
-  assert.equal(calls[0].url, 'https://api.newport-pleasure.com/profile/profile-info');
+  assert.equal(calls[0].url, 'https://api-stage.newport-pleasure.com/profile/profile-info');
   assert.equal(calls[0].credentials, 'include');
-  assert.equal(calls[1].url, 'https://api.newport-pleasure.com/games/v2/get-games-by-brand?gameId=4');
+  assert.equal(calls[1].url, 'https://api-stage.newport-pleasure.com/games/v2/get-games-by-brand?gameId=4');
   assert.equal(calls[1].credentials, 'omit');
   calls.forEach((call) => {
     assert.equal(call.headers['site-key'], 'newport');
@@ -62,7 +61,7 @@ test('a plain object is sent as form data, or as JSON when query parameters come
   await securePost('/a', { regEmail: 'a@b.com' });
   assert.deepEqual(calls[0].body.fields, { regEmail: 'a@b.com' });
   await secureJsonPost('/b', { j_username: 'u' }, { x: 1 });
-  assert.equal(calls[1].url, 'https://api.newport-pleasure.com/b?j_username=u');
+  assert.equal(calls[1].url, 'https://api-stage.newport-pleasure.com/b?j_username=u');
   assert.equal(calls[1].body, '{"x":1}');
   assert.equal(calls[1].headers['Content-Type'], 'application/json');
 });
@@ -92,4 +91,38 @@ test('isLoggedIn: LOGGED_IN is true, anything else and a 401 are false, a failur
   assert.equal(await isLoggedIn(), false);
   browser('www.newport-pleasure.com', [[502, 'bad gateway']]);
   await assert.rejects(isLoggedIn());
+});
+
+test('every failure has the same shape: message `<uri> <status|network>`, status, response', async () => {
+  browser('localhost', [[404, { code: 'x' }]]);
+  await assert.rejects(secureGet('/a/b'), (e) => e.message === '/a/b 404' && e.status === 404
+    && e.response.data.code === 'x');
+  browser('localhost', [[200, {}]]);
+  globalThis.fetch = async () => { throw new TypeError('offline'); };
+  await assert.rejects(secureGet('/a/b'), (e) => e.message === '/a/b network'
+    && e.status === undefined && e.response === undefined);
+});
+
+test('signIn resolves with a refused answer and rejects only without an answer', async () => {
+  browser('localhost', [[200, { failed: true, code: 'incorrect-credentials' }]]);
+  assert.deepEqual(await signIn('a@b.co', 'x'), { status: 200, data: { failed: true, code: 'incorrect-credentials' } });
+  browser('localhost', [[403, 'forbidden']]);
+  assert.deepEqual(await signIn('a@b.co', 'x'), { status: 403, data: null });
+  globalThis.fetch = async () => { throw new TypeError('offline'); };
+  await assert.rejects(signIn('a@b.co', 'x'));
+});
+
+test('verifyEmail: 400 resolves as refused, a server error rejects', async () => {
+  const calls = browser('localhost', [[200, { success: true, additionalData: { duplicateUser: true } }]]);
+  assert.deepEqual(await verifyEmail('a@b.co'), { ok: true, duplicateUser: true, code: undefined });
+  assert.equal(calls[0].credentials, 'omit');
+  browser('localhost', [[400, { code: 'invalid-email' }]]);
+  assert.deepEqual(await verifyEmail('bad'), { ok: false, duplicateUser: false, code: 'invalid-email' });
+  browser('localhost', [[500, 'boom']]);
+  await assert.rejects(verifyEmail('a@b.co'));
+});
+
+test('loginStatus reads the mfa mode', async () => {
+  browser('localhost', [[200, { status: 'LOGGED_IN', mfaMode: 'on' }]]);
+  assert.deepEqual(await loginStatus(), { loggedIn: true, mfaMode: 'on' });
 });

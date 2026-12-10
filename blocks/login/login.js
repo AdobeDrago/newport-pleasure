@@ -1,5 +1,5 @@
 import { addFloatingLabel, buildForm } from '../../scripts/form-fields.js';
-import { isLoggedIn, signIn } from '../../scripts/login-api.js';
+import { isLoggedIn, signIn } from '../../scripts/api.js';
 
 const EMAIL_PATTERN = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
 const REMEMBER_COOKIE = 'remember-me';

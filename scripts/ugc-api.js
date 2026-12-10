@@ -60,13 +60,7 @@ async function getLive(path, params = {}) {
   Object.entries(params).forEach(([key, value]) => {
     if (value !== undefined && value !== null && value !== '') query[key] = value;
   });
-  let resp;
-  try {
-    resp = await secureGet(path, query);
-  } catch (cause) {
-    throw new Error(`${path} ${cause.response?.status ?? 'network'}`);
-  }
-  const json = resp.data;
+  const json = (await secureGet(path, query)).data;
   return json?.data ?? json;
 }
 
