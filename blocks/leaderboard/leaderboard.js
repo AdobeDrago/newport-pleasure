@@ -11,16 +11,17 @@
  *   | Leaderboard    |                                   |
  *   | mode           | mock                              |  (mock | live)
  *   | games          | Color Flash:4, Shape Drop:3, Rhythm Beat:2 |
+ *   | api            | https://api.example.com           |  (live mode base URL)
  *   | mock-path      | /mocks                            |
  *   | rows           | 10                                |
  *   | title / description / play-label / play-link        |
  */
 
-import { secureGet } from '../../scripts/api.js';
-
 const DEFAULTS = {
   mode: 'live',
   games: 'Color Flash:4, Shape Drop:3, Rhythm Beat:2',
+  api: 'https://api.newport-pleasure.com',
+  'site-key': 'newport',
   'mock-path': '/mocks',
   rows: '24',
   title: 'Claim Your Spot',
@@ -41,6 +42,7 @@ const TABLES = [
   },
 ];
 
+const API_ORIGIN = new URL(DEFAULTS.api).origin;
 const IS_DEV = ['localhost', '127.0.0.1'].includes(window.location.hostname)
   || window.location.hostname.endsWith('.aem.page');
 
@@ -51,13 +53,19 @@ function readConfig(block) {
     if (k) cfg[k.toLowerCase()] = v;
   });
 
-  // Mock mode is for local/preview only. The API (endpoint, site-key) is set in scripts/api.js.
+  // Credentialed requests: only talk to the known API origin (any host in dev).
+  // Mock mode is for local/preview only; the site key is not author-controlled.
+  try {
+    const { origin } = new URL(cfg.api, window.location.href);
+    if (origin !== API_ORIGIN && !IS_DEV) cfg.api = DEFAULTS.api;
+  } catch (e) { cfg.api = DEFAULTS.api; }
   // Local/preview hosts default to the mock JSON; author `mode | live` to hit the real API.
   const authoredMode = [...block.children].some(
     (row) => row.firstElementChild?.textContent.trim().toLowerCase() === 'mode',
   );
   if (IS_DEV && !authoredMode) cfg.mode = 'mock';
   if (cfg.mode === 'mock' && !IS_DEV) cfg.mode = 'live';
+  if (!IS_DEV) cfg['site-key'] = DEFAULTS['site-key'];
 
   // Only same-site paths or http(s) URLs; blocks javascript: and friends.
   try {
@@ -69,16 +77,16 @@ function readConfig(block) {
 
 function makeApi(cfg) {
   if (cfg.mode === 'live') {
-    // Live endpoints are authenticated; api.js sends the session cookie and the site headers.
+    // Live endpoints are authenticated; credentials/headers are the site's concern.
     const get = async (path, params) => {
-      try {
-        const resp = await secureGet(path, params, {
-          headers: { 'x-aem-path': '/secure/rewards/games/leaderboard' },
-        });
-        return resp.data;
-      } catch (cause) {
-        throw new Error(`${path} ${cause.response?.status ?? 'network'}`);
-      }
+      const url = new URL(path, cfg.api);
+      Object.entries(params || {}).forEach(([k, v]) => url.searchParams.set(k, v));
+      const resp = await fetch(url, {
+        credentials: 'include',
+        headers: { 'site-key': cfg['site-key'], 'x-aem-path': '/secure/rewards/games/leaderboard' },
+      });
+      if (!resp.ok) throw new Error(`${path} ${resp.status}`);
+      return resp.json();
     };
     return {
       versions: (gameId) => get('/games/v2/get-games-by-brand', { gameId }),
