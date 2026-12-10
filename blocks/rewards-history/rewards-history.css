@@ -20,9 +20,10 @@
   display: none;
 }
 
-/* while the activity loads, the room a page of it takes, so the page does not shift */
+/* while the activity loads, the room a full page of it takes (title, filters, 8 rows and Load
+   More, measured by breakpoint), so the page does not shift when it arrives */
 .rewards-history.rewards-history-loading {
-  min-height: 420px;
+  min-height: 956px;
 }
 
 .rewards-history .rewards-history-title {
@@ -343,6 +344,10 @@
 
 /* the table, from sm */
 @media (width >= 576px) {
+  .rewards-history.rewards-history-loading {
+    min-height: 692px;
+  }
+
   .rewards-history .rewards-history-table {
     display: table;
     table-layout: fixed;
@@ -451,6 +456,10 @@
 }
 
 @media (width >= 768px) {
+  .rewards-history.rewards-history-loading {
+    min-height: 652px;
+  }
+
   .rewards-history .rewards-history-filters,
   .rewards-history .rewards-history-table {
     max-width: 640px;
@@ -462,6 +471,10 @@
 }
 
 @media (width >= 992px) {
+  .rewards-history.rewards-history-loading {
+    min-height: 751px;
+  }
+
   .rewards-history .rewards-history-title {
     margin-bottom: var(--newport-component-rewards-history-title-margin-bottom-lg);
     font-size: var(--newport-component-rewards-history-title-font-size-lg);
