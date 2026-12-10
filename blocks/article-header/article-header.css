@@ -42,9 +42,94 @@ main > .section:has(.article-header-wrapper) {
   height: auto;
 }
 
-/* the previous / next bar only shows on desktop */
+/* content toolbar: values and tokens shared with the content-toolbar block (measured from live) */
 .article-header .article-header-bar {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0 8%;
+  box-sizing: border-box;
+  height: var(--newport-system-size-bar-height);
+  padding: 0 var(--newport-system-spacing-inset-field);
+}
+
+.article-header .article-header-previous { order: 1; }
+.article-header .article-header-likes { order: 2; position: relative; }
+.article-header .article-header-comments { order: 3; }
+.article-header .article-header-next { order: 5; flex-direction: row-reverse; }
+
+.article-header .article-header-arrow,
+.article-header .article-header-stat {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--newport-system-spacing-gap-snug);
+  border: 0;
+  padding: 0;
+  background: none;
+  color: var(--newport-system-color-text-primary);
+  font-family: inherit;
+  font-size: var(--newport-system-typography-control-font-size);
+  font-weight: var(--newport-system-typography-body-font-weight);
+  line-height: var(--newport-system-typography-control-line-height);
+  text-decoration: none;
+  text-transform: uppercase;
+  white-space: nowrap;
+}
+
+.article-header button.article-header-stat {
+  cursor: pointer;
+}
+
+.article-header .article-header-stat .ugc-icon {
+  position: relative;
+  z-index: 1;
+  font-size: 36px;
+}
+
+/* liked: green circle behind the icon */
+.article-header .article-header-likes::before {
+  position: absolute;
+  top: 50%;
+  left: 18px;
+  width: 37px;
+  height: 37px;
+  border-radius: 50%;
+  background-color: var(--newport-system-color-brand-secondary);
+  content: '';
+  transform: translate(-50%, -50%) scale(0);
+  transition: transform var(--newport-system-motion-duration-slow) var(--newport-system-motion-easing-ease);
+}
+
+.article-header .article-header-likes[aria-pressed='true']::before {
+  transform: translate(-50%, -50%) scale(1);
+}
+
+.article-header .article-header-arrow[aria-disabled='true'] {
+  color: var(--newport-system-color-text-disabled);
+  pointer-events: none;
+}
+
+.article-header .article-header-text {
   display: none;
+}
+
+.article-header .article-header-arrow::before {
+  width: 11px;
+  height: 11px;
+  border: solid currentcolor;
+  border-width: 0 0 var(--newport-system-border-width-default) var(--newport-system-border-width-default);
+  content: '';
+  transform: rotate(45deg);
+}
+
+.article-header .article-header-next::before {
+  transform: rotate(-135deg);
+}
+
+.article-header .article-header-arrow:focus-visible,
+.article-header .article-header-stat:focus-visible {
+  outline: var(--newport-system-border-width-default) solid var(--newport-system-color-text-primary);
+  outline-offset: 4px;
 }
 
 @media (width >= 576px) {
@@ -93,25 +178,13 @@ main > .section:has(.article-header-wrapper) {
   }
 
   .article-header .article-header-bar {
-    display: flex;
-    align-items: center;
     justify-content: space-between;
-    box-sizing: border-box;
-    height: 60px;
-    padding: 0 15px;
-    background-color: #000;
+    gap: 0;
+    background-color: var(--newport-system-color-surface-default);
   }
 
-  .article-header .article-header-bar a:any-link {
-    display: inline-flex;
-    align-items: center;
-    gap: 17px;
-    color: #fff;
-    font-size: 20px;
-    font-weight: 400;
-    line-height: 20px;
-    text-decoration: none;
-    text-transform: uppercase;
+  .article-header .article-header-text {
+    display: inline;
   }
 
   .article-header .article-header-previous {
@@ -119,21 +192,18 @@ main > .section:has(.article-header-wrapper) {
   }
 
   .article-header .article-header-next {
+    order: 4;
     margin-left: auto;
-    flex-direction: row-reverse;
   }
 
-  /* chevron arrows */
-  .article-header .article-header-bar a::before {
-    width: 11px;
-    height: 11px;
-    border: solid #fff;
-    border-width: 0 0 2px 2px;
-    content: '';
-    transform: rotate(45deg);
+  /* live: like and comments sit together near the centre, about 170px apart */
+  .article-header .article-header-likes {
+    order: 2;
+    margin: 0 85px 0 auto;
   }
 
-  .article-header .article-header-bar .article-header-next::before {
-    transform: rotate(-135deg);
+  .article-header .article-header-comments {
+    order: 3;
+    margin: 0 auto 0 85px;
   }
 }
