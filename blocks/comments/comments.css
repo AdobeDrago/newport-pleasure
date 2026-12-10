@@ -263,8 +263,9 @@ main > .section:has(> div > .comments) > div {
 /* the "State" label shows from 768px */
 .comments .comments-filter-label {
   display: none;
-  font-family: var(--newport-system-typography-emphasis-font-family, "Gotham Bold", gotham-book-fallback, sans-serif);
   font-size: var(--newport-system-typography-body-large-font-size-mobile, 18px);
+  font-weight: var(--newport-system-typography-emphasis-font-weight, 700);
+  letter-spacing: 0;
   line-height: var(--newport-system-typography-dropdown-line-height, 21px);
   text-transform: uppercase;
 }
@@ -279,8 +280,7 @@ main > .section:has(> div > .comments) > div {
 
 .comments .comments-sort {
   flex: none;
-  width: 200px;
-  min-width: 165px;
+  width: 165px;
 }
 
 .comments .comments-toggle {
@@ -333,9 +333,9 @@ main > .section:has(> div > .comments) > div {
   min-width: 143px;
   padding: 0 45px 0 var(--newport-system-spacing-gap-field, 20px);
   font-family: var(--newport-system-typography-body-font-family, "Gotham Book", gotham-book-fallback, sans-serif);
-  font-size: var(--newport-system-typography-body-large-font-size-mobile, 18px);
-  font-weight: var(--newport-system-typography-dropdown-font-weight, 600);
-  line-height: var(--newport-system-typography-line-height-snug, 1.2);
+  font-size: var(--newport-system-typography-dropdown-font-size-mobile, 13px);
+  font-weight: var(--newport-system-typography-emphasis-font-weight, 700);
+  line-height: var(--newport-system-typography-dropdown-line-height, 21px);
   text-align: left;
 }
 
@@ -506,7 +506,7 @@ main > .section:has(> div > .comments) > div {
   }
 
   .comments .comments-sort {
-    min-width: 200px;
+    width: 200px;
   }
 
   .comments .comments-sort .comments-toggle,
@@ -530,6 +530,7 @@ main > .section:has(> div > .comments) > div {
 
   .comments .comments-state .comments-toggle {
     width: 311px;
+    font-size: var(--newport-system-typography-body-font-size, 16px);
     margin-left: var(--newport-system-spacing-gap-minimal, 5px);
     padding: 0 var(--newport-system-spacing-gap-field, 20px);
   }
@@ -665,6 +666,7 @@ main > .section:has(> div > .comments) > div {
 .comments .comments-more {
   display: block;
   margin: var(--newport-system-spacing-gap-default, 16px) 0 0 auto;
+  padding: 0;
   border: 0;
   background: transparent;
   color: var(--newport-system-color-brand-primary, #ff5000);
