@@ -26,17 +26,17 @@ main > .section:has(> div > .leaderboard) > div {
   box-sizing: border-box;
   width: 100%;
   min-height: 100vh;
-  padding: var(--newport-component-leaderboard-padding-block) 0;
+  padding: var(--newport-component-leaderboard-padding-block, 32px) 0;
   background:
     url('./bg-mobile.webp') center / cover no-repeat,
-    var(--newport-component-leaderboard-background) url('./bg-green.jpg') center / cover no-repeat;
-  color: var(--newport-component-leaderboard-color);
+    var(--newport-component-leaderboard-background, #002610) url('./bg-green.jpg') center / cover no-repeat;
+  color: var(--newport-component-leaderboard-color, #fff);
 }
 
 .leaderboard-selector {
   display: flex;
   justify-content: center;
-  padding: var(--newport-component-leaderboard-selector-padding-top-mobile) var(--newport-component-leaderboard-selector-padding-inline) 0;
+  padding: var(--newport-component-leaderboard-selector-padding-top-mobile, 24px) var(--newport-component-leaderboard-selector-padding-inline, 16px) 0;
 }
 
 .leaderboard-select {
@@ -61,15 +61,15 @@ main > .section:has(> div > .leaderboard) > div {
   align-items: center;
   justify-content: center;
   width: 100%;
-  height: var(--newport-component-leaderboard-select-height);
-  padding: 0 58px 0 var(--newport-component-leaderboard-select-padding-start);
+  height: var(--newport-component-leaderboard-select-height, 60px);
+  padding: 0 58px 0 var(--newport-component-leaderboard-select-padding-start, 32px);
   border: 0;
-  border-radius: var(--newport-component-leaderboard-select-radius);
-  background: var(--newport-component-leaderboard-select-background) url('./dropdown-arrow.svg') right 32px center / 14px 17px no-repeat;
-  color: var(--newport-component-leaderboard-select-color);
-  font-family: var(--newport-component-leaderboard-select-font-family);
-  font-size: var(--newport-component-leaderboard-select-font-size);
-  font-weight: var(--newport-component-leaderboard-select-font-weight);
+  border-radius: var(--newport-component-leaderboard-select-radius, 10px);
+  background: var(--newport-component-leaderboard-select-background, #ff5000) url('./dropdown-arrow.svg') right 32px center / 14px 17px no-repeat;
+  color: var(--newport-component-leaderboard-select-color, #fff);
+  font-family: var(--newport-component-leaderboard-select-font-family, "Druk Wide Bold", druk-wide-fallback, sans-serif);
+  font-size: var(--newport-component-leaderboard-select-font-size, 20px);
+  font-weight: var(--newport-component-leaderboard-select-font-weight, 400);
   letter-spacing: 0.02em;
   text-align: left;
   text-transform: uppercase;
@@ -87,15 +87,15 @@ main > .section:has(> div > .leaderboard) > div {
   position: absolute;
   top: 100%;
   left: 0;
-  z-index: var(--newport-component-leaderboard-select-options-layer);
+  z-index: var(--newport-component-leaderboard-select-options-layer, 10);
   box-sizing: border-box;
   width: 100%;
   max-height: 260px;
   margin: 0;
   padding: 0;
   overflow: hidden auto;
-  border-radius: 0 0 var(--newport-component-leaderboard-select-radius) var(--newport-component-leaderboard-select-radius);
-  background: var(--newport-component-leaderboard-select-options-background);
+  border-radius: 0 0 var(--newport-component-leaderboard-select-radius, 10px) var(--newport-component-leaderboard-select-radius, 10px);
+  background: var(--newport-component-leaderboard-select-options-background, #006e28);
   list-style: none;
 }
 
@@ -108,10 +108,10 @@ main > .section:has(> div > .leaderboard) > div {
   align-items: center;
   min-height: 48px;
   margin: 0;
-  padding: 0 var(--newport-component-leaderboard-select-options-padding-inline);
-  color: var(--newport-component-leaderboard-color);
-  font-family: var(--newport-component-leaderboard-select-options-font-family);
-  font-size: var(--newport-component-leaderboard-select-options-font-size);
+  padding: 0 var(--newport-component-leaderboard-select-options-padding-inline, 16px);
+  color: var(--newport-component-leaderboard-color, #fff);
+  font-family: var(--newport-component-leaderboard-select-options-font-family, "Gotham Book", gotham-book-fallback, sans-serif);
+  font-size: var(--newport-component-leaderboard-select-options-font-size, 16px);
   text-transform: uppercase;
   cursor: pointer;
 }
@@ -119,11 +119,11 @@ main > .section:has(> div > .leaderboard) > div {
 .leaderboard-select-options li:hover,
 .leaderboard-select-options li.is-active,
 .leaderboard-select-options li[aria-selected='true'] {
-  background: var(--newport-component-leaderboard-select-options-active-background);
+  background: var(--newport-component-leaderboard-select-options-active-background, #00b140);
 }
 
 .leaderboard-header {
-  margin: var(--newport-component-leaderboard-header-margin-top-mobile) auto 0;
+  margin: var(--newport-component-leaderboard-header-margin-top-mobile, 24px) auto 0;
   text-align: center;
 }
 
@@ -133,10 +133,10 @@ main > .section:has(> div > .leaderboard) > div {
   justify-content: center;
   width: calc(100% - 32px);
   max-width: 375px;
-  margin: 0 auto 22px;
-  font-family: var(--newport-component-leaderboard-title-font-family);
-  font-size: var(--newport-component-leaderboard-title-font-size-mobile);
-  font-weight: var(--newport-component-leaderboard-title-font-weight);
+  margin: 0 auto var(--newport-system-spacing-gap-wide, 22px);
+  font-family: var(--newport-component-leaderboard-title-font-family, "GT America Compressed Italic", gt-america-fallback, sans-serif);
+  font-size: var(--newport-component-leaderboard-title-font-size-mobile, 48px);
+  font-weight: var(--newport-component-leaderboard-title-font-weight, 900);
   min-height: 57px;
   line-height: 57px;
   letter-spacing: 0.02em;
@@ -146,28 +146,28 @@ main > .section:has(> div > .leaderboard) > div {
 .leaderboard-header p {
   max-width: 85%;
   margin: 0 auto;
-  font-size: var(--newport-component-leaderboard-intro-font-size);
+  font-size: var(--newport-component-leaderboard-intro-font-size, 23px);
   line-height: 23px;
   letter-spacing: 0.02em;
 }
 
 .leaderboard-content {
-  padding: 32px 2px 40px;
+  padding: var(--newport-system-spacing-inset-comfortable, 32px) 2px var(--newport-system-spacing-section-block, 40px);
 }
 
 .leaderboard-panel {
   box-sizing: border-box;
-  width: calc(100% - 20px);
+  width: calc(100% - 40px);
   margin: 0 auto;
-  padding: 43px 10px 16px;
-  border: var(--newport-component-leaderboard-panel-border-width-mobile) solid var(--newport-component-leaderboard-panel-border-color);
-  border-radius: var(--newport-component-leaderboard-panel-radius);
-  background: var(--newport-component-leaderboard-panel-background);
+  padding: 43px var(--newport-system-spacing-gap-snug, 10px) var(--newport-system-spacing-gap-default, 16px);
+  border: var(--newport-component-leaderboard-panel-border-width-mobile, 2px) solid var(--newport-component-leaderboard-panel-border-color, #00b140);
+  border-radius: var(--newport-component-leaderboard-panel-radius, 18px);
+  background: var(--newport-component-leaderboard-panel-background, #002610);
 }
 
 .leaderboard-version {
   display: block;
-  margin: 0 auto var(--newport-component-leaderboard-version-margin-bottom);
+  margin: 0 auto var(--newport-component-leaderboard-version-margin-bottom, 24px);
   text-align: center;
 }
 
@@ -179,16 +179,16 @@ main > .section:has(> div > .leaderboard) > div {
   display: flex;
   flex-direction: column;
   align-items: center;
-  gap: var(--newport-component-leaderboard-stats-gap-mobile);
-  margin: 49px auto var(--newport-component-leaderboard-stats-margin-bottom-mobile);
+  gap: var(--newport-component-leaderboard-stats-gap-mobile, 40px);
+  margin: 49px auto var(--newport-component-leaderboard-stats-margin-bottom-mobile, 40px);
 }
 
 .leaderboard-stat {
   box-sizing: border-box;
   width: 100%;
   max-width: 316px;
-  padding: 0 var(--newport-component-leaderboard-stat-padding-inline) 18px;
-  border-bottom: var(--newport-component-leaderboard-stat-rule-width) solid var(--newport-component-leaderboard-stat-rule-color);
+  padding: 0 var(--newport-component-leaderboard-stat-padding-inline, 20px) 18px;
+  border-bottom: var(--newport-component-leaderboard-stat-rule-width, 2px) solid var(--newport-component-leaderboard-stat-rule-color, #698d76);
   text-align: center;
   text-transform: uppercase;
 }
@@ -198,10 +198,10 @@ main > .section:has(> div > .leaderboard) > div {
   align-items: center;
   justify-content: center;
   min-height: 27px;
-  color: var(--newport-component-leaderboard-stat-value-color);
-  font-family: var(--newport-component-leaderboard-stat-value-font-family);
-  font-size: var(--newport-component-leaderboard-stat-value-font-size-mobile);
-  font-weight: var(--newport-component-leaderboard-stat-value-font-weight);
+  color: var(--newport-component-leaderboard-stat-value-color, #00b140);
+  font-family: var(--newport-component-leaderboard-stat-value-font-family, "Druk Wide Bold", druk-wide-fallback, sans-serif);
+  font-size: var(--newport-component-leaderboard-stat-value-font-size-mobile, 38px);
+  font-weight: var(--newport-component-leaderboard-stat-value-font-weight, 400);
   line-height: 1;
   letter-spacing: 0.02em;
   overflow-wrap: anywhere;
@@ -209,18 +209,18 @@ main > .section:has(> div > .leaderboard) > div {
 
 .leaderboard-stat-label {
   display: block;
-  margin-top: var(--newport-component-leaderboard-stat-label-margin-top-mobile);
-  font-family: var(--newport-component-leaderboard-stat-label-font-family);
-  font-size: var(--newport-component-leaderboard-stat-label-font-size-mobile);
-  font-weight: var(--newport-component-leaderboard-stat-label-font-weight);
-  line-height: 21px;
+  margin-top: var(--newport-component-leaderboard-stat-label-margin-top-mobile, 10px);
+  font-family: var(--newport-component-leaderboard-stat-label-font-family, "Gotham Bold", gotham-book-fallback, sans-serif);
+  font-size: var(--newport-component-leaderboard-stat-label-font-size-mobile, 18px);
+  font-weight: var(--newport-component-leaderboard-stat-label-font-weight, 400);
+  line-height: var(--newport-system-typography-copy-line-height, 21px);
   letter-spacing: 0;
 }
 
 .leaderboard-tables {
   display: flex;
   flex-direction: column;
-  gap: var(--newport-component-leaderboard-tables-gap-mobile);
+  gap: var(--newport-component-leaderboard-tables-gap-mobile, 24px);
   max-width: 550px;
   margin: 0 auto;
 }
@@ -232,12 +232,12 @@ main > .section:has(> div > .leaderboard) > div {
   width: calc(100% - 20px);
   min-height: 46px;
   margin: 0;
-  padding: 0 52px 0 var(--newport-component-leaderboard-table-title-padding-start-mobile);
-  background: var(--newport-component-leaderboard-table-title-background) url('./newport-check.svg') right 10px center / 32px 18px no-repeat;
-  color: var(--newport-component-leaderboard-table-title-color);
-  font-family: var(--newport-component-leaderboard-table-title-font-family);
-  font-size: var(--newport-component-leaderboard-table-title-font-size-mobile);
-  font-weight: var(--newport-component-leaderboard-table-title-font-weight);
+  padding: 0 52px 0 var(--newport-component-leaderboard-table-title-padding-start-mobile, 16px);
+  background: var(--newport-component-leaderboard-table-title-background, #00b140) url('./newport-check.svg') right 10px center / 32px 18px no-repeat;
+  color: var(--newport-component-leaderboard-table-title-color, #fff);
+  font-family: var(--newport-component-leaderboard-table-title-font-family, "Druk Wide Bold", druk-wide-fallback, sans-serif);
+  font-size: var(--newport-component-leaderboard-table-title-font-size-mobile, 15px);
+  font-weight: var(--newport-component-leaderboard-table-title-font-weight, 400);
   line-height: 28px;
   letter-spacing: 0.02em;
   text-transform: uppercase;
@@ -259,11 +259,11 @@ main > .section:has(> div > .leaderboard) > div {
 
 .leaderboard-table th {
   height: 20px;
-  padding: 0 var(--newport-component-leaderboard-table-cell-padding-inline-mobile);
-  background: var(--newport-component-leaderboard-table-head-background);
-  font-size: var(--newport-component-leaderboard-table-head-font-size-mobile);
-  font-weight: var(--newport-component-leaderboard-table-head-font-weight);
-  line-height: 21px;
+  padding: 0 var(--newport-component-leaderboard-table-cell-padding-inline-mobile, 15px);
+  background: var(--newport-component-leaderboard-table-head-background, #ff5000);
+  font-size: var(--newport-component-leaderboard-table-head-font-size-mobile, 12px);
+  font-weight: var(--newport-component-leaderboard-table-head-font-weight, 400);
+  line-height: var(--newport-system-typography-copy-line-height, 21px);
   letter-spacing: 0;
   text-transform: uppercase;
 }
@@ -290,8 +290,8 @@ main > .section:has(> div > .leaderboard) > div {
   position: relative;
   flex: 0 0 7px;
   overflow: hidden;
-  border-radius: var(--newport-component-leaderboard-scrollbar-radius);
-  background: var(--newport-component-leaderboard-scrollbar-track);
+  border-radius: var(--newport-component-leaderboard-scrollbar-radius, 999px);
+  background: var(--newport-component-leaderboard-scrollbar-track, #404040);
   visibility: hidden;
 }
 
@@ -300,15 +300,15 @@ main > .section:has(> div > .leaderboard) > div {
   top: 0;
   left: 0;
   width: 100%;
-  border-radius: var(--newport-component-leaderboard-scrollbar-radius);
-  background: var(--newport-component-leaderboard-scrollbar-thumb);
+  border-radius: var(--newport-component-leaderboard-scrollbar-radius, 999px);
+  background: var(--newport-component-leaderboard-scrollbar-thumb, #ff5000);
 }
 
 .leaderboard-table td {
   height: 35px;
-  padding: 0 var(--newport-component-leaderboard-table-cell-padding-inline-mobile);
-  font-size: var(--newport-component-leaderboard-table-cell-font-size-mobile);
-  line-height: 21px;
+  padding: 0 var(--newport-component-leaderboard-table-cell-padding-inline-mobile, 15px);
+  font-size: var(--newport-component-leaderboard-table-cell-font-size-mobile, 13px);
+  line-height: var(--newport-system-typography-copy-line-height, 21px);
   letter-spacing: 0;
   overflow-wrap: break-word;
 }
@@ -330,16 +330,16 @@ main > .section:has(> div > .leaderboard) > div {
 .leaderboard-table tbody tr.is-you td {
   position: sticky;
   top: 0;
-  z-index: var(--newport-component-leaderboard-table-row-current-layer);
-  background: var(--newport-component-leaderboard-table-row-background);
-  color: var(--newport-component-leaderboard-table-row-current-color);
+  z-index: var(--newport-component-leaderboard-table-row-current-layer, 1);
+  background: var(--newport-component-leaderboard-table-row-background, #011e0e);
+  color: var(--newport-component-leaderboard-table-row-current-color, #00b140);
 }
 
-.leaderboard-table tbody tr:nth-child(odd) td { background: var(--newport-component-leaderboard-table-row-background); }
-.leaderboard-table tbody tr:nth-child(even) td { background: var(--newport-component-leaderboard-table-row-background-alt); }
+.leaderboard-table tbody tr:nth-child(odd) td { background: var(--newport-component-leaderboard-table-row-background, #011e0e); }
+.leaderboard-table tbody tr:nth-child(even) td { background: var(--newport-component-leaderboard-table-row-background-alt, #0f0f0f); }
 
 .leaderboard-status {
-  margin: 16px 0 0;
+  margin: var(--newport-system-spacing-gap-default, 16px) 0 0;
   text-align: center;
 }
 
@@ -361,16 +361,16 @@ main > .section:has(> div > .leaderboard) > div {
   box-sizing: border-box;
   width: 281px;
   max-width: calc(100% - 20px);
-  min-height: var(--newport-component-leaderboard-cta-min-height);
-  padding: var(--newport-component-leaderboard-cta-padding-block) 27px;
-  border: var(--newport-component-leaderboard-cta-border-width) solid transparent;
-  border-radius: var(--newport-component-leaderboard-cta-radius);
-  background: var(--newport-component-leaderboard-cta-background);
-  color: var(--newport-component-leaderboard-cta-color);
-  font-family: var(--newport-component-leaderboard-cta-font-family);
-  font-size: var(--newport-component-leaderboard-cta-font-size);
-  font-weight: var(--newport-component-leaderboard-cta-font-weight);
-  line-height: 21px;
+  min-height: var(--newport-component-leaderboard-cta-min-height, 60px);
+  padding: var(--newport-component-leaderboard-cta-padding-block, 15px) var(--newport-system-spacing-gap-relaxed, 27px);
+  border: var(--newport-component-leaderboard-cta-border-width, 5px) solid transparent;
+  border-radius: var(--newport-component-leaderboard-cta-radius, 10px);
+  background: var(--newport-component-leaderboard-cta-background, #ff5000);
+  color: var(--newport-component-leaderboard-cta-color, #fff);
+  font-family: var(--newport-component-leaderboard-cta-font-family, "Druk Wide Bold", druk-wide-fallback, sans-serif);
+  font-size: var(--newport-component-leaderboard-cta-font-size, 21px);
+  font-weight: var(--newport-component-leaderboard-cta-font-weight, 400);
+  line-height: var(--newport-system-typography-copy-line-height, 21px);
   letter-spacing: 0.02em;
   text-align: center;
   text-transform: uppercase;
@@ -379,15 +379,15 @@ main > .section:has(> div > .leaderboard) > div {
 
 .leaderboard-select-trigger:focus-visible,
 .leaderboard .leaderboard-play-cta:focus-visible {
-  outline: 3px solid var(--newport-component-leaderboard-focus-color);
-  outline-offset: 3px;
+  outline: var(--newport-system-border-width-focus, 3px) solid var(--newport-component-leaderboard-focus-color, #fff);
+  outline-offset: var(--newport-system-spacing-offset-focus, 3px);
 }
 
 .leaderboard .leaderboard-play-cta:hover {
   background-clip: padding-box;
-  background-color: var(--newport-component-leaderboard-cta-background-hover);
-  border-color: var(--newport-component-leaderboard-cta-border-hover);
-  color: var(--newport-component-leaderboard-cta-color);
+  background-color: var(--newport-component-leaderboard-cta-background-hover, #cb3600);
+  border-color: var(--newport-component-leaderboard-cta-border-hover, #cb360080);
+  color: var(--newport-component-leaderboard-cta-color, #fff);
   text-decoration: none;
 }
 
@@ -396,26 +396,26 @@ main > .section:has(> div > .leaderboard) > div {
     background-image: url('./bg-desktop.webp'), url('./bg-green.jpg');
   }
 
-  .leaderboard-selector { padding-top: var(--newport-component-leaderboard-selector-padding-top-desktop); }
+  .leaderboard-selector { padding-top: var(--newport-component-leaderboard-selector-padding-top-desktop, 32px); }
 
-  .leaderboard-header { margin-top: var(--newport-component-leaderboard-header-margin-top-desktop); }
+  .leaderboard-header { margin-top: var(--newport-component-leaderboard-header-margin-top-desktop, 32px); }
 
   .leaderboard-header h2 {
     max-width: 614px;
-    margin-bottom: var(--newport-component-leaderboard-title-margin-bottom-desktop);
+    margin-bottom: var(--newport-component-leaderboard-title-margin-bottom-desktop, 32px);
     min-height: 69px;
-    font-size: var(--newport-component-leaderboard-title-font-size-desktop);
+    font-size: var(--newport-component-leaderboard-title-font-size-desktop, 60px);
     line-height: 60px;
   }
 
   .leaderboard-header p { max-width: 587px; }
 
-  .leaderboard-content { padding: 64px 2px 72px; }
+  .leaderboard-content { padding: var(--newport-system-spacing-section-loose, 64px) 2px 72px; }
 
   .leaderboard-panel {
     max-width: 1051px;
-    padding: 36px 24px var(--newport-component-leaderboard-panel-padding-bottom-desktop);
-    border-width: var(--newport-component-leaderboard-panel-border-width-desktop);
+    padding: 36px var(--newport-system-spacing-gap-comfortable, 24px) var(--newport-component-leaderboard-panel-padding-bottom-desktop, 56px);
+    border-width: var(--newport-component-leaderboard-panel-border-width-desktop, 4px);
   }
 
   .leaderboard-stats {
@@ -423,14 +423,14 @@ main > .section:has(> div > .leaderboard) > div {
     gap: 0;
     max-width: 974px;
     min-height: 146px;
-    margin: var(--newport-component-leaderboard-stats-margin-top-desktop) auto var(--newport-component-leaderboard-stats-margin-bottom-desktop);
+    margin: var(--newport-component-leaderboard-stats-margin-top-desktop, 24px) auto var(--newport-component-leaderboard-stats-margin-bottom-desktop, 56px);
   }
 
   .leaderboard-stat {
     flex: 1;
     max-width: none;
     position: relative;
-    padding: 0 var(--newport-component-leaderboard-stat-padding-inline);
+    padding: 0 var(--newport-component-leaderboard-stat-padding-inline, 20px);
     border-bottom: 0;
   }
 
@@ -440,39 +440,39 @@ main > .section:has(> div > .leaderboard) > div {
     top: 50%;
     left: 0;
     height: 146px;
-    border-left: var(--newport-component-leaderboard-stat-divider-width) solid var(--newport-component-leaderboard-stat-divider-color);
+    border-left: var(--newport-component-leaderboard-stat-divider-width, 2px) solid var(--newport-component-leaderboard-stat-divider-color, #595959b1);
     transform: translateY(-50%);
   }
 
   .leaderboard-stat-value {
     min-height: 57px;
-    font-size: var(--newport-component-leaderboard-stat-value-font-size-desktop);
+    font-size: var(--newport-component-leaderboard-stat-value-font-size-desktop, 62px);
   }
 
   .leaderboard-stat-label {
     margin-top: 17px;
-    font-size: var(--newport-component-leaderboard-stat-label-font-size-desktop);
+    font-size: var(--newport-component-leaderboard-stat-label-font-size-desktop, 25px);
     letter-spacing: 0.08em;
   }
 
   .leaderboard-tables {
-    gap: var(--newport-component-leaderboard-tables-gap-desktop);
+    gap: var(--newport-component-leaderboard-tables-gap-desktop, 56px);
     max-width: 651px;
   }
 
   .leaderboard-table h3 {
     width: calc(100% - 24px);
     min-height: 78px;
-    padding: 0 100px 0 var(--newport-component-leaderboard-table-title-padding-start-desktop);
+    padding: 0 100px 0 var(--newport-component-leaderboard-table-title-padding-start-desktop, 30px);
     background-position: right 20px center;
     background-size: 67px 36px;
-    font-size: var(--newport-component-leaderboard-table-title-font-size-desktop);
+    font-size: var(--newport-component-leaderboard-table-title-font-size-desktop, 24px);
     line-height: 26.81px;
   }
 
   .leaderboard-table .leaderboard-head { width: calc(100% - 24px); }
 
-  .leaderboard-scroll-area { gap: var(--newport-component-leaderboard-scroll-gap-desktop); }
+  .leaderboard-scroll-area { gap: var(--newport-component-leaderboard-scroll-gap-desktop, 16px); }
   .leaderboard-scroll { max-height: 292px; }
   .leaderboard-scrollbar { flex-basis: 8px; }
   .leaderboard-table .c-name { width: 65%; }
@@ -480,15 +480,15 @@ main > .section:has(> div > .leaderboard) > div {
 
   .leaderboard-table th {
     height: 34px;
-    padding: 0 var(--newport-component-leaderboard-table-cell-padding-inline-desktop);
-    font-size: var(--newport-component-leaderboard-table-head-font-size-desktop);
-    line-height: 20px;
+    padding: 0 var(--newport-component-leaderboard-table-cell-padding-inline-desktop, 30px);
+    font-size: var(--newport-component-leaderboard-table-head-font-size-desktop, 18px);
+    line-height: var(--newport-system-typography-label-line-height, 20px);
   }
 
   .leaderboard-table td {
     height: 58px;
-    padding: 0 var(--newport-component-leaderboard-table-cell-padding-inline-desktop);
-    font-size: var(--newport-component-leaderboard-table-cell-font-size-desktop);
+    padding: 0 var(--newport-component-leaderboard-table-cell-padding-inline-desktop, 30px);
+    font-size: var(--newport-component-leaderboard-table-cell-font-size-desktop, 16px);
     line-height: 19px;
   }
 }
@@ -497,16 +497,16 @@ main > .section:has(> div > .leaderboard) > div {
 @media (width <= 500px) {
   .leaderboard-table h3 {
     padding-right: 40px;
-    font-size: var(--newport-component-leaderboard-table-title-font-size-small);
+    font-size: var(--newport-component-leaderboard-table-title-font-size-small, 12px);
   }
 
   .leaderboard-table td {
-    font-size: var(--newport-component-leaderboard-table-cell-font-size-small);
+    font-size: var(--newport-component-leaderboard-table-cell-font-size-small, 10px);
     line-height: 18px;
   }
 
   .leaderboard-table td:first-child {
-    padding: 0 2px 0 var(--newport-component-leaderboard-table-cell-padding-inline-mobile);
+    padding: 0 2px 0 var(--newport-component-leaderboard-table-cell-padding-inline-mobile, 15px);
   }
 
   /* Top Loyal Players (the last table): header columns split 50/50, "Plays" right-aligned */
@@ -516,7 +516,7 @@ main > .section:has(> div > .leaderboard) > div {
   }
 
   .leaderboard-tables > .leaderboard-table:last-child .leaderboard-head th:last-child {
-    padding: 0 10px 0 var(--newport-component-leaderboard-table-cell-padding-inline-mobile);
+    padding: 0 var(--newport-system-spacing-gap-snug, 10px) 0 var(--newport-component-leaderboard-table-cell-padding-inline-mobile, 15px);
     text-align: right;
   }
 }

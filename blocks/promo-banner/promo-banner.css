@@ -8,12 +8,16 @@ main > .section:has(> div > .promo-banner) > div {
   padding: 0;
 }
 
-.promo-banner {
-  --pb-text: #fff;
-  --pb-gold-start: #ca9a36;
-  --pb-gold-end: #ffe592;
-  --pb-cta-text: #00302e;
+/* leaderboard page: the banner sits inset on the same green felt as the leaderboard block */
+main:has(.leaderboard) > .section:has(> div > .promo-banner) {
+  background: var(--newport-system-color-surface-game-panel, #002610) url('/blocks/leaderboard/bg-green.jpg') center / cover no-repeat;
+}
 
+main:has(.leaderboard) > .section:has(> div > .promo-banner) > div {
+  padding: var(--newport-system-spacing-section-lead, 30px) var(--newport-system-spacing-inset-panel, 25px);
+}
+
+.promo-banner {
   position: relative;
   box-sizing: border-box;
   display: flex;
@@ -22,11 +26,10 @@ main > .section:has(> div > .promo-banner) > div {
   width: 100%;
   aspect-ratio: 325 / 640;
   min-height: 480px;
-  max-height: 720px;
-  padding: 32px 24px 48px;
+  padding: var(--newport-system-spacing-inset-comfortable, 32px) var(--newport-system-spacing-inset-default, 24px) var(--newport-system-spacing-section-roomy, 48px);
   overflow: hidden;
-  background: #002610;
-  color: var(--pb-text);
+  background: var(--newport-system-color-surface-game-panel, #002610);
+  color: var(--newport-system-color-text-primary, #fff);
 }
 
 .promo-banner-bg {
@@ -41,7 +44,7 @@ main > .section:has(> div > .promo-banner) > div {
   width: 100%;
   height: 100%;
   object-fit: cover;
-  object-position: 30% center;
+  object-position: center;
 }
 
 /* keeps white text legible over any photo */
@@ -49,14 +52,14 @@ main > .section:has(> div > .promo-banner) > div {
   content: '';
   position: absolute;
   inset: 0;
-  z-index: 1;
-  background: linear-gradient(180deg, rgb(0 0 0 / 0%) 35%, rgb(0 0 0 / 65%));
+  z-index: var(--newport-system-elevation-layer-sticky, 1);
+  background: linear-gradient(180deg, transparent 35%, var(--newport-system-color-overlay-shade, #000000a6));
   pointer-events: none;
 }
 
 .promo-banner-content {
   position: relative;
-  z-index: 2;
+  z-index: var(--newport-system-elevation-layer-header, 2);
   box-sizing: border-box;
   display: flex;
   flex-direction: column;
@@ -75,15 +78,15 @@ main > .section:has(> div > .promo-banner) > div {
 }
 
 .promo-banner .promo-banner-heading {
-  margin: 16px 0 24px;
-  color: var(--pb-text);
-  font-family: var(--heading-font-family);
-  font-size: 40px;
+  margin: var(--newport-system-spacing-gap-default, 16px) 0 var(--newport-system-spacing-gap-comfortable, 24px);
+  color: var(--newport-system-color-text-primary, #fff);
+  font-family: var(--newport-system-typography-heading-font-family, "GT America Compressed Italic", gt-america-fallback, sans-serif);
+  font-size: var(--newport-system-typography-display-font-size-mobile, 40px);
   font-style: italic;
-  font-weight: 900;
-  line-height: 1;
+  font-weight: var(--newport-system-typography-heading-font-weight, 900);
+  line-height: var(--newport-system-typography-heading-line-height, 1);
   text-transform: uppercase;
-  text-shadow: 0 2px 8px rgb(0 0 0 / 35%);
+  text-shadow: 0 2px 8px var(--newport-system-color-overlay-shade-light, #00000059);
 }
 
 .promo-banner-actions {
@@ -96,16 +99,16 @@ main > .section:has(> div > .promo-banner) > div {
   justify-content: center;
   box-sizing: border-box;
   min-width: 265px;
-  height: 60px;
-  padding: 0 25px;
+  height: var(--newport-system-size-control-button-height, 60px);
+  padding: 0 var(--newport-system-spacing-inset-panel, 25px);
   border: 0;
-  border-radius: 10px;
-  background: linear-gradient(90deg, var(--pb-gold-start) 43.48%, var(--pb-gold-end));
-  color: var(--pb-cta-text);
-  font-family: var(--heading-font-family);
-  font-size: 18px;
+  border-radius: var(--newport-system-shape-radius-control, 10px);
+  background: linear-gradient(90deg, var(--newport-system-color-action-reward-background-start, #ca9a36) 43.48%, var(--newport-system-color-action-reward-background-end, #ffe592));
+  color: var(--newport-system-color-text-reward-title, #00302e);
+  font-family: var(--newport-system-typography-heading-font-family, "GT America Compressed Italic", gt-america-fallback, sans-serif);
+  font-size: var(--newport-system-typography-action-font-size, 18px);
   font-style: normal;
-  font-weight: 900;
+  font-weight: var(--newport-system-typography-heading-font-weight, 900);
   letter-spacing: 0.02em;
   text-decoration: none;
   text-transform: uppercase;
@@ -113,14 +116,14 @@ main > .section:has(> div > .promo-banner) > div {
 
 .promo-banner .promo-banner-cta:hover,
 .promo-banner .promo-banner-cta:focus-visible {
-  background: linear-gradient(90deg, #a56a17 43%, #d09d3d);
-  color: var(--pb-text);
+  background: linear-gradient(90deg, var(--newport-system-color-action-reward-background-hover-start, #a56a17) 43%, var(--newport-system-color-action-reward-background-hover-end, #d09d3d));
+  color: var(--newport-system-color-text-primary, #fff);
   text-decoration: none;
 }
 
 .promo-banner .promo-banner-cta:focus-visible {
-  outline: 3px solid var(--pb-text);
-  outline-offset: 3px;
+  outline: var(--newport-system-border-width-focus, 3px) solid var(--newport-system-color-text-primary, #fff);
+  outline-offset: var(--newport-system-spacing-offset-focus, 3px);
 }
 
 .promo-banner.no-image {
@@ -134,12 +137,11 @@ main > .section:has(> div > .promo-banner) > div {
     justify-content: flex-end;
     aspect-ratio: 1360 / 560;
     min-height: 0;
-    max-height: none;
-    padding: 48px 64px;
+    padding: var(--newport-system-spacing-section-roomy, 48px) var(--newport-system-spacing-section-loose, 64px);
   }
 
   .promo-banner::after {
-    background: linear-gradient(90deg, rgb(0 0 0 / 0%) 45%, rgb(0 0 0 / 35%));
+    background: linear-gradient(90deg, transparent 45%, var(--newport-system-color-overlay-shade-light, #00000059));
   }
 
   .promo-banner-content {
@@ -153,7 +155,7 @@ main > .section:has(> div > .promo-banner) > div {
   }
 
   .promo-banner .promo-banner-heading {
-    font-size: 56px;
+    font-size: var(--newport-system-typography-display-font-size-desktop, 56px);
   }
 }
 

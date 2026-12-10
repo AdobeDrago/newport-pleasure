@@ -10,7 +10,7 @@ main > .section:has(> div > .comments) > div {
   box-sizing: border-box;
   max-width: var(--newport-system-layout-container-narrow, 920px);
   margin: 0 auto;
-  padding: var(--newport-system-spacing-inset-default, 24px) var(--newport-system-spacing-inset-compact, 16px) var(--newport-system-spacing-section-block, 40px);
+  padding: var(--newport-reference-spacing-31, 31px) var(--newport-system-spacing-inset-medium, 18px) 0;
   background: var(--newport-system-color-surface-default, #000);
   color: var(--newport-system-color-text-primary, #fff);
 }
@@ -40,7 +40,7 @@ main > .section:has(> div > .comments) > div {
   box-sizing: border-box;
   width: 100%;
   min-height: 120px;
-  padding: var(--newport-system-spacing-inset-compact, 16px) 18px;
+  padding: var(--newport-system-spacing-inset-compact, 16px) var(--newport-system-spacing-inset-medium, 18px);
   border: var(--newport-system-border-width-hairline, 1px) solid var(--newport-system-color-border-subtle, #ffffff26);
   border-radius: var(--newport-system-shape-radius-panel-large, 18px);
   background: var(--newport-system-color-surface-inverse, #fff);
@@ -51,8 +51,10 @@ main > .section:has(> div > .comments) > div {
 }
 
 .comments .comments-counter {
-  margin: var(--newport-system-spacing-gap-snug, 10px) 0 0;
-  font-size: var(--newport-system-typography-label-font-size, 14px);
+  margin-top: var(--newport-system-spacing-gap-cozy, 11px);
+  font-size: var(--newport-system-typography-body-font-size, 16px);
+  font-weight: var(--newport-system-typography-emphasis-font-weight, 700);
+  line-height: var(--newport-system-typography-heading-line-height, 1);
   text-align: right;
 }
 
@@ -60,7 +62,7 @@ main > .section:has(> div > .comments) > div {
   align-self: center;
   min-width: 190px;
   height: var(--newport-system-size-control-button-height-compact, 52px);
-  margin-top: var(--newport-system-spacing-gap-field, 20px);
+  margin-top: var(--newport-system-spacing-gap-relaxed, 27px);
   padding: 0 var(--newport-system-spacing-inset-default, 24px);
   border: 0;
   border-radius: var(--newport-system-shape-radius-button, 12px);
@@ -86,7 +88,7 @@ main > .section:has(> div > .comments) > div {
 
 .comments .comments-guidelines {
   align-self: center;
-  margin-top: var(--newport-system-spacing-gap-field, 20px);
+  margin: var(--newport-system-spacing-gap-comfortable, 24px) 0 var(--newport-system-spacing-section-loose, 64px);
   color: var(--newport-system-color-text-primary, #fff);
   font-weight: var(--newport-system-typography-emphasis-font-weight, 700);
   text-decoration: underline;
@@ -242,23 +244,28 @@ main > .section:has(> div > .comments) > div {
   outline-offset: var(--newport-system-spacing-offset-focus, 3px);
 }
 
+/* state filter and sort dropdowns: values measured from the live comments dropdowns */
 .comments .comments-toolbar {
   display: flex;
-  flex-wrap: wrap;
   align-items: center;
   justify-content: space-between;
-  gap: var(--newport-system-spacing-gap-default, 16px);
-  margin-top: var(--newport-system-spacing-inset-comfortable, 32px);
+  gap: var(--newport-system-spacing-gap-minimal, 5px);
+  margin: var(--newport-system-spacing-gap-snug, 10px) 0 var(--newport-system-spacing-inset-panel, 25px);
 }
 
 .comments .comments-filter {
   display: flex;
+  flex: 1;
   align-items: center;
-  gap: var(--newport-system-spacing-gap-compact, 12px);
+  min-width: 150px;
 }
 
+/* the "State" label shows from 768px */
 .comments .comments-filter-label {
+  display: none;
+  font-family: var(--newport-system-typography-emphasis-font-family, "Gotham Bold", gotham-book-fallback, sans-serif);
   font-size: var(--newport-system-typography-body-large-font-size-mobile, 18px);
+  line-height: var(--newport-system-typography-dropdown-line-height, 21px);
   text-transform: uppercase;
 }
 
@@ -266,38 +273,53 @@ main > .section:has(> div > .comments) > div {
   position: relative;
 }
 
+.comments .comments-state {
+  flex: 1;
+}
+
+.comments .comments-sort {
+  flex: none;
+  width: 200px;
+  min-width: 165px;
+}
+
 .comments .comments-toggle {
+  position: relative;
   display: flex;
   align-items: center;
-  justify-content: space-between;
-  gap: var(--newport-system-spacing-gap-default, 16px);
-  min-width: 170px;
-  height: var(--newport-system-size-control-button-height-compact, 52px);
-  padding: 0 var(--newport-system-spacing-inset-default, 24px);
-  border: var(--newport-system-border-width-default, 2px) solid var(--newport-system-color-brand-secondary, #00b140);
+  justify-content: center;
+  gap: var(--newport-system-spacing-gap-snug, 10px);
+  box-sizing: border-box;
+  width: 100%;
+  height: var(--newport-system-size-control-button-height, 60px);
+  padding: 0;
+  border: var(--newport-system-border-width-hairline, 1px) solid var(--newport-system-color-brand-secondary, #00b140);
   border-radius: var(--newport-system-shape-radius-pill, 999px);
-  background: var(--newport-system-color-surface-default, #000);
+  background: transparent;
   color: var(--newport-system-color-text-primary, #fff);
-  font-family: var(--newport-system-typography-body-font-family, "Gotham Book", gotham-book-fallback, sans-serif);
-  font-size: var(--newport-system-typography-body-font-size, 16px);
-  font-weight: var(--newport-system-typography-emphasis-font-weight, 700);
+  font-family: var(--newport-system-typography-emphasis-font-family, "Gotham Bold", gotham-book-fallback, sans-serif);
+  font-size: var(--newport-system-typography-dropdown-font-size-mobile, 13px);
+  font-weight: var(--newport-system-typography-body-font-weight, 400);
+  letter-spacing: 0;
+  line-height: var(--newport-system-typography-dropdown-line-height, 21px);
   text-transform: uppercase;
   cursor: pointer;
 }
 
 .comments .comments-toggle::after {
-  content: '';
-  width: 8px;
-  height: 8px;
+  width: 7px;
+  height: 7px;
   margin-top: -4px;
   border: solid var(--newport-system-color-text-primary, #fff);
   border-width: 0 var(--newport-system-border-width-default, 2px) var(--newport-system-border-width-default, 2px) 0;
+  content: '';
   transform: rotate(45deg);
+  transition: transform var(--newport-system-motion-duration-default, 300ms) var(--newport-system-motion-easing-ease, cubic-bezier(0.25, 0.1, 0.25, 1));
 }
 
 .comments .comments-toggle[aria-expanded='true']::after {
   margin-top: 4px;
-  transform: rotate(-135deg);
+  transform: rotate(225deg);
 }
 
 .comments .comments-toggle:focus-visible {
@@ -305,25 +327,51 @@ main > .section:has(> div > .comments) > div {
   outline-offset: var(--newport-system-spacing-offset-focus, 3px);
 }
 
+/* state toggle: text on the left, the arrow pinned 20px from the right */
+.comments .comments-state .comments-toggle {
+  justify-content: flex-start;
+  min-width: 143px;
+  padding: 0 45px 0 var(--newport-system-spacing-gap-field, 20px);
+  font-family: var(--newport-system-typography-body-font-family, "Gotham Book", gotham-book-fallback, sans-serif);
+  font-size: var(--newport-system-typography-body-large-font-size-mobile, 18px);
+  font-weight: var(--newport-system-typography-dropdown-font-weight, 600);
+  line-height: var(--newport-system-typography-line-height-snug, 1.2);
+  text-align: left;
+}
+
+.comments .comments-state .comments-toggle::after {
+  position: absolute;
+  top: 50%;
+  right: var(--newport-system-spacing-gap-field, 20px);
+  margin: 0;
+  transform: translateY(-50%) rotate(45deg);
+}
+
+.comments .comments-state .comments-toggle[aria-expanded='true']::after {
+  transform: translateY(-50%) rotate(225deg);
+}
+
 .comments .comments-panel {
   position: absolute;
-  top: calc(100% + var(--newport-system-spacing-gap-slim, 6px));
+  top: 100%;
   left: 0;
   z-index: var(--newport-system-elevation-layer-dropdown, 10);
   box-sizing: border-box;
-  min-width: 100%;
-  border: var(--newport-system-border-width-default, 2px) solid var(--newport-system-color-brand-secondary, #00b140);
-  border-radius: var(--newport-system-shape-radius-menu, 14px);
-  background: var(--newport-system-color-surface-default, #000);
-}
-
-.comments .comments-sort .comments-panel {
-  right: 0;
-  left: auto;
+  width: 100%;
+  overflow: hidden;
+  background: var(--newport-system-color-surface-dropdown, #007853);
+  color: var(--newport-system-color-text-primary, #fff);
 }
 
 .comments .comments-panel[hidden] {
   display: none;
+}
+
+/* sort options: square top under the pill, rounded bottom */
+.comments .comments-sort .comments-panel {
+  border: var(--newport-system-border-width-hairline, 1px) solid var(--newport-system-color-surface-dropdown, #007853);
+  border-top: 0;
+  border-radius: var(--newport-system-shape-radius-dropdown, 8px);
 }
 
 .comments .comments-sort-list,
@@ -335,59 +383,164 @@ main > .section:has(> div > .comments) > div {
 
 .comments .comments-sort-list button {
   display: block;
+  box-sizing: border-box;
   width: 100%;
-  padding: var(--newport-system-spacing-gap-compact, 12px) var(--newport-system-spacing-gap-field, 20px);
+  height: var(--newport-system-size-control-button-height, 60px);
+  padding: var(--newport-system-spacing-inset-field, 15px) var(--newport-system-spacing-gap-compact, 12px);
   border: 0;
   background: transparent;
-  color: var(--newport-system-color-text-primary, #fff);
+  color: inherit;
   font-family: var(--newport-system-typography-body-font-family, "Gotham Book", gotham-book-fallback, sans-serif);
-  font-size: var(--newport-system-typography-body-font-size, 16px);
+  font-size: inherit;
+  font-weight: var(--newport-system-typography-dropdown-font-weight, 600);
+  letter-spacing: var(--newport-system-typography-dropdown-letter-spacing, 0.3px);
+  line-height: var(--newport-system-typography-line-height-loose, 1.7);
   text-align: left;
+  text-transform: uppercase;
   white-space: nowrap;
   cursor: pointer;
 }
 
 .comments .comments-sort-list button:hover,
 .comments .comments-sort-list button[aria-pressed='true'] {
-  background: var(--newport-system-color-brand-secondary, #00b140);
+  background: var(--newport-system-color-surface-dropdown-active, #00b140);
+}
+
+/* state options: rounded panel 15px under the toggle, white checkboxes, Apply bar */
+.comments .comments-state .comments-panel {
+  top: calc(100% + var(--newport-system-spacing-inset-field, 15px));
+  width: 312px;
+  max-width: calc(100vw - var(--newport-system-spacing-inset-comfortable, 32px));
+  border-radius: var(--newport-system-shape-radius-popover, 19px);
 }
 
 .comments .comments-state-list {
-  width: 260px;
-  max-width: 80vw;
-  max-height: 240px;
+  max-height: 360px;
   overflow-y: auto;
+  text-transform: uppercase;
+}
+
+.comments .comments-state-list::-webkit-scrollbar {
+  width: 10px;
+  border-radius: var(--newport-system-shape-radius-pill, 999px);
+}
+
+.comments .comments-state-list::-webkit-scrollbar-track {
+  margin: var(--newport-system-spacing-gap-comfortable, 24px) 0 var(--newport-system-spacing-inset-medium, 18px);
+  border-radius: var(--newport-system-shape-radius-pill, 999px);
+  background: var(--newport-system-color-surface-scrollbar-track, #99999980);
+}
+
+.comments .comments-state-list::-webkit-scrollbar-thumb {
+  border-radius: var(--newport-system-shape-radius-pill, 999px);
+  background: var(--newport-system-color-surface-inverse, #fff);
+}
+
+.comments .comments-state-list li:hover,
+.comments .comments-state-list li:has(input:checked) {
+  background: var(--newport-system-color-surface-dropdown-active, #00b140);
 }
 
 .comments .comments-state-list label {
   display: flex;
   align-items: center;
-  gap: var(--newport-system-spacing-gap-snug, 10px);
-  padding: var(--newport-system-spacing-gap-snug, 10px) var(--newport-system-spacing-inset-compact, 16px);
+  gap: var(--newport-system-spacing-gap-comfortable, 24px);
+  box-sizing: border-box;
+  min-height: 59px;
+  padding-left: var(--newport-system-spacing-inset-option, 22px);
+  font-size: var(--newport-system-typography-body-large-font-size-mobile, 18px);
+  font-weight: var(--newport-system-typography-emphasis-font-weight, 700);
+  line-height: var(--newport-system-typography-dropdown-line-height, 21px);
   cursor: pointer;
 }
 
 .comments .comments-state-list input {
-  width: 18px;
-  height: 18px;
+  position: relative;
+  flex: none;
+  width: 31px;
+  height: 31px;
   margin: 0;
-  accent-color: var(--newport-system-color-brand-secondary, #00b140);
+  border: var(--newport-system-border-width-hairline, 1px) solid transparent;
+  background: var(--newport-system-color-surface-inverse, #fff);
+  cursor: pointer;
+  appearance: none;
+}
+
+.comments .comments-state-list input:checked::after {
+  position: absolute;
+  top: 42%;
+  left: 50%;
+  width: 12px;
+  height: 24px;
+  box-sizing: border-box;
+  border: solid var(--newport-system-color-brand-secondary, #00b140);
+  border-width: 0 var(--newport-system-border-width-strong, 4px) var(--newport-system-border-width-strong, 4px) 0;
+  content: '';
+  transform: translate(-50%, -50%) rotate(45deg);
 }
 
 .comments .comments-apply {
   display: block;
-  width: calc(100% - var(--newport-system-spacing-inset-comfortable, 32px));
-  margin: var(--newport-system-spacing-gap-compact, 12px) var(--newport-system-spacing-inset-compact, 16px);
-  padding: var(--newport-system-spacing-gap-snug, 10px);
+  width: 100%;
+  min-height: 70px;
+  margin: 0;
+  padding: 0;
   border: 0;
-  border-radius: var(--newport-system-shape-radius-control, 10px);
-  background: var(--newport-system-color-brand-secondary, #00b140);
+  background: var(--newport-system-color-action-accent-background, #ff5100);
+  box-shadow: var(--newport-system-elevation-shadow-inset, inset 0 15px 19px 0 #0003);
   color: var(--newport-system-color-text-primary, #fff);
   font-family: var(--newport-system-typography-body-font-family, "Gotham Book", gotham-book-fallback, sans-serif);
-  font-size: var(--newport-system-typography-body-font-size, 16px);
+  font-size: var(--newport-system-typography-dropdown-action-font-size, 22px);
   font-weight: var(--newport-system-typography-emphasis-font-weight, 700);
-  text-transform: uppercase;
+  line-height: var(--newport-system-typography-dropdown-line-height, 21px);
   cursor: pointer;
+}
+
+@media (width >= 576px) {
+  .comments .comments-toolbar {
+    gap: var(--newport-system-spacing-gap-compact, 12px);
+  }
+
+  .comments .comments-filter {
+    min-width: 160px;
+  }
+
+  .comments .comments-sort {
+    min-width: 200px;
+  }
+
+  .comments .comments-sort .comments-toggle,
+  .comments .comments-sort-list {
+    font-size: var(--newport-system-typography-body-font-size, 16px);
+  }
+}
+
+@media (width >= 768px) {
+  .comments .comments-filter {
+    flex: none;
+  }
+
+  .comments .comments-filter-label {
+    display: block;
+  }
+
+  .comments .comments-state {
+    flex: none;
+  }
+
+  .comments .comments-state .comments-toggle {
+    width: 311px;
+    margin-left: var(--newport-system-spacing-gap-minimal, 5px);
+    padding: 0 var(--newport-system-spacing-gap-field, 20px);
+  }
+
+  .comments .comments-state .comments-panel {
+    left: var(--newport-system-spacing-gap-minimal, 5px);
+  }
+
+  .comments .comments-sort .comments-toggle {
+    border-width: var(--newport-system-border-width-default, 2px);
+  }
 }
 
 .comments .comments-list {
@@ -401,7 +554,7 @@ main > .section:has(> div > .comments) > div {
   grid-template-columns: 46px minmax(0, 1fr);
   gap: var(--newport-system-spacing-gap-default, 16px);
   margin: 0;
-  padding: var(--newport-system-spacing-gap-comfortable, 24px) 0;
+  padding: 0 0 var(--newport-system-spacing-section-block, 40px);
 }
 
 .comments .comments-avatar {
@@ -451,11 +604,18 @@ main > .section:has(> div > .comments) > div {
   overflow-wrap: anywhere;
 }
 
+.comments .comments-actions {
+  display: flex;
+  align-items: center;
+  gap: var(--newport-system-spacing-inset-label, 3px);
+  margin: var(--newport-system-spacing-gap-compact, 12px) 0 0;
+}
+
 .comments .comments-likes {
   display: flex;
   align-items: center;
   gap: var(--newport-system-spacing-gap-tight, 8px);
-  margin: var(--newport-system-spacing-gap-compact, 12px) 0 0;
+  margin: 0;
   color: var(--newport-system-color-text-primary, #fff);
   font-size: var(--newport-system-typography-body-font-size, 16px);
 }
@@ -466,6 +626,31 @@ main > .section:has(> div > .comments) > div {
   height: 20px;
   background-color: currentcolor;
   mask: url('/icons/like.svg') center / contain no-repeat;
+}
+
+.comments .comments-reply {
+  display: flex;
+  align-items: center;
+  padding: 0;
+  border: 0;
+  background: none;
+  color: var(--newport-system-color-brand-secondary, #00b140);
+  font-family: var(--newport-system-typography-body-font-family, "Gotham Book", gotham-book-fallback, sans-serif);
+  font-size: var(--newport-system-typography-body-font-size, 16px);
+  font-weight: var(--newport-system-typography-body-font-weight, 400);
+  line-height: var(--newport-system-typography-heading-line-height, 1);
+  cursor: pointer;
+}
+
+.comments .comments-reply::before {
+  padding: 0 var(--newport-system-spacing-gap-slim, 6px) 0 var(--newport-system-spacing-inset-label, 3px);
+  color: var(--newport-system-color-text-primary, #fff);
+  content: '•';
+}
+
+.comments .comments-reply:focus-visible {
+  outline: var(--newport-system-border-width-focus, 3px) solid var(--newport-system-color-text-primary, #fff);
+  outline-offset: var(--newport-system-spacing-offset-focus, 3px);
 }
 
 .comments .comments-status {
@@ -488,6 +673,7 @@ main > .section:has(> div > .comments) > div {
   font-weight: var(--newport-system-typography-emphasis-font-weight, 700);
   letter-spacing: var(--newport-system-typography-body-letter-spacing, 0.56px);
   text-decoration: underline;
+  line-height: var(--newport-system-typography-link-line-height, 36px);
   cursor: pointer;
 }
 
@@ -512,10 +698,6 @@ main > .section:has(> div > .comments) > div {
 }
 
 @media (width >= 768px) {
-  .comments {
-    padding: var(--newport-system-spacing-inset-comfortable, 32px) var(--newport-system-spacing-inset-comfortable, 32px) var(--newport-system-spacing-section-wide, 56px);
-  }
-
   .comments .comments-item {
     grid-template-columns: 56px minmax(0, 1fr);
     gap: var(--newport-system-spacing-gap-field, 20px);
