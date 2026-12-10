@@ -168,3 +168,371 @@ main > .section:has(.code-entry-wrapper) {
     font-size: 16px;
   }
 }
+
+/* ---- code-entry-nav variant: the Secure Nav's Enter Code panel (blocks/header opens it).
+   Mobile first; values measured on the 425px recording; colours and motion from header tokens. */
+.code-entry.code-entry-nav .code-entry-content {
+  position: relative;
+  box-sizing: border-box;
+  padding: var(--newport-component-header-code-content-padding-top, 50px) 0 var(--newport-component-header-code-content-padding-bottom, 35px);
+  color: var(--newport-component-header-text-color, #fff);
+  font-family: var(--newport-component-header-text-font-family, sans-serif);
+  text-align: center;
+}
+
+/* close: a white cross at the top right, ringed while it has keyboard focus */
+.code-entry.code-entry-nav .code-entry-content .code-entry-close {
+  position: absolute;
+  top: var(--newport-component-header-code-close-top, 10px);
+  right: var(--newport-component-header-code-close-right, 1px);
+  width: var(--newport-component-header-code-close-size, 20px);
+  height: var(--newport-component-header-code-close-size, 20px);
+  padding: 0;
+  border: 0;
+  border-radius: 50%;
+  background: none;
+  cursor: pointer;
+}
+
+.code-entry.code-entry-nav .code-entry-content .code-entry-close::before {
+  content: '';
+  display: block;
+  width: var(--newport-component-header-code-close-icon-size, 11px);
+  height: var(--newport-component-header-code-close-icon-size, 11px);
+  margin: auto;
+  background-color: var(--newport-component-header-text-color, #fff);
+  mask: url('/icons/close.svg') center / var(--newport-component-header-code-close-icon-size, 11px) var(--newport-component-header-code-close-icon-size, 11px) no-repeat;
+}
+
+.code-entry.code-entry-nav .code-entry-content .code-entry-close:focus-visible {
+  outline: var(--newport-component-header-code-border-width, 2px) solid var(--newport-component-header-text-color, #fff);
+  outline-offset: var(--newport-component-header-code-outline-offset-hairline, 1px);
+}
+
+.code-entry.code-entry-nav .code-entry-content .code-entry-form {
+  display: flex;
+  box-sizing: border-box;
+  width: 100%;
+  padding: 0;
+  flex-direction: column;
+  align-items: center;
+}
+
+/* the authored code-entry block (blocks/code-entry) loses its homepage hero sizing in the panel */
+.code-entry.code-entry-nav {
+  min-height: 0;
+  overflow: visible;
+}
+
+/* white box with the four segments and the camera button */
+.code-entry.code-entry-nav .code-entry-content .code-entry-box {
+  display: flex;
+  box-sizing: border-box;
+  align-items: center;
+  justify-content: space-between;
+  width: min(var(--newport-component-header-code-box-width, 346px), calc(100% - var(--newport-component-header-code-gutter, 30px)));
+  padding: var(--newport-component-header-code-box-padding, 10px);
+  border-radius: var(--newport-component-header-code-field-radius, 8px);
+  background-color: var(--newport-component-header-code-field-background, #fff);
+}
+
+.code-entry.code-entry-nav .code-entry-content .code-entry-field {
+  display: flex;
+  align-items: center;
+  margin: 0;
+  padding: 0;
+  background: none;
+}
+
+.code-entry.code-entry-nav .code-entry-content .code-entry-segment {
+  box-sizing: border-box;
+  width: var(--newport-component-header-code-segment-width, 52px);
+  height: var(--newport-component-header-code-segment-height, 45px);
+  min-width: 0;
+  margin: 0;
+  padding: 0;
+  border: var(--newport-component-header-code-border-width, 2px) solid var(--newport-component-header-code-field-border, #ced4da);
+  border-radius: 0;
+  background-color: var(--newport-component-header-code-field-background, #fff);
+  color: var(--newport-component-header-code-field-color, #009b38);
+  font: inherit;
+  font-size: var(--newport-component-header-code-text-size, 12px);
+  font-weight: var(--newport-component-header-code-field-weight-light, 300);
+  line-height: var(--newport-component-header-code-field-line-height, 22px);
+  text-align: center;
+  text-transform: uppercase;
+  transition: border-color var(--newport-component-header-code-motion-duration, 200ms) var(--newport-component-header-code-motion-easing, ease);
+}
+
+.code-entry.code-entry-nav .code-entry-content .code-entry-segment::placeholder {
+  color: var(--newport-component-header-code-field-color, #009b38);
+  opacity: 1;
+}
+
+.code-entry.code-entry-nav .code-entry-content .code-entry-segment[aria-invalid='true'] {
+  border-color: var(--newport-component-header-code-error-color, #ed1c24);
+}
+
+.code-entry.code-entry-nav .code-entry-content .code-entry-separator {
+  margin: 0 var(--newport-component-header-code-separator-margin, 5px);
+  color: var(--newport-component-header-code-separator-color, #6c757d);
+  font-size: var(--newport-component-header-code-separator-size, 20px);
+  font-weight: var(--newport-component-header-code-text-weight, 400);
+  line-height: 1;
+}
+
+.code-entry.code-entry-nav .code-entry-content .code-entry-camera {
+  flex: none;
+  width: var(--newport-component-header-code-camera-size, 34px);
+  height: var(--newport-component-header-code-camera-size, 34px);
+  margin-left: var(--newport-component-header-code-camera-margin, 6px);
+  padding: 0;
+  border: 0;
+  background-color: var(--newport-component-header-code-field-color, #009b38);
+  mask: url('/icons/camera.svg') center / var(--newport-component-header-code-camera-size, 34px) var(--newport-component-header-code-camera-size, 34px) no-repeat;
+  cursor: pointer;
+}
+
+.code-entry.code-entry-nav .code-entry-content .code-entry-camera:focus-visible {
+  outline: var(--newport-component-header-code-border-width, 2px) solid var(--newport-component-header-code-field-border-focus, #d9922e);
+  outline-offset: var(--newport-component-header-code-outline-offset-outer, 3px);
+}
+
+.code-entry.code-entry-nav .code-entry-content a.code-entry-help:any-link {
+  margin-top: var(--newport-component-header-code-help-margin-top, 14px);
+  font-family: var(--body-font-family, sans-serif);
+  font-weight: var(--newport-component-header-code-text-weight, 400);
+  color: var(--newport-component-header-text-color, #fff);
+  font-size: var(--newport-component-header-code-text-size, 12px);
+  line-height: var(--newport-component-header-code-text-line-height, 15px);
+  text-decoration: underline;
+}
+
+.code-entry.code-entry-nav .code-entry-content .code-entry-message {
+  margin: var(--newport-component-header-code-message-margin-top, 14px) var(--newport-component-header-code-message-margin-inline, 15px) 0;
+  font-size: var(--newport-component-header-code-help-size, 14px);
+  line-height: var(--newport-component-header-code-help-line-height, 18px);
+}
+
+.code-entry.code-entry-nav .code-entry-content .code-entry-message[hidden] {
+  display: none;
+}
+
+/* Redeem Code: shown once all twelve characters are in */
+.code-entry.code-entry-nav .code-entry-content .code-entry-submit {
+  box-sizing: border-box;
+  width: var(--newport-component-header-code-submit-width, 250px);
+  max-width: calc(100% - var(--newport-component-header-code-gutter, 30px));
+  height: var(--newport-component-header-code-submit-height, 42px);
+  margin: var(--newport-component-header-code-submit-margin-top, 27px) 0 var(--newport-component-header-code-submit-margin-bottom, 9px);
+  padding: 0 var(--newport-component-header-code-submit-padding-inline, 30px);
+  border: 0;
+  border-radius: var(--newport-component-header-code-action-radius, 10px);
+  background: linear-gradient(
+    90deg,
+    var(--newport-component-header-code-redeem-background-start, #ca9a36) 43.48%,
+    var(--newport-component-header-code-redeem-background-end, #ffe592)
+  );
+  color: var(--newport-component-header-code-redeem-color, #102a00);
+  font-family: var(--newport-component-header-join-font-family, sans-serif);
+  font-size: var(--newport-component-header-code-action-size, 16px);
+  letter-spacing: var(--newport-component-header-join-letter-spacing, 0);
+  text-transform: uppercase;
+  cursor: pointer;
+}
+
+.code-entry.code-entry-nav .code-entry-content .code-entry-submit[hidden] {
+  display: none;
+}
+
+.code-entry.code-entry-nav .code-entry-content .code-entry-submit:hover,
+.code-entry.code-entry-nav .code-entry-content .code-entry-submit:focus-visible {
+  filter: brightness(1.08);
+}
+
+.code-entry.code-entry-nav .code-entry-content .code-entry-submit:focus-visible {
+  outline: var(--newport-component-header-code-border-width, 2px) solid var(--newport-component-header-text-color, #fff);
+  outline-offset: var(--newport-component-header-code-outline-offset, 2px);
+}
+
+.code-entry.code-entry-nav .code-entry-content .code-entry-submit:disabled {
+  opacity: 0.6;
+  cursor: progress;
+}
+
+/* camera scan dialog */
+.code-entry.code-entry-nav .code-entry-scan {
+  box-sizing: border-box;
+  width: 100%;
+  max-width: 100%;
+  margin: var(--newport-component-header-code-scan-margin-top, 100px) 0 0;
+  padding: 0 var(--newport-component-header-code-scan-padding-inline, 15px);
+  border: 0;
+  background: none;
+  color: var(--newport-component-header-text-color, #fff);
+}
+
+.code-entry.code-entry-nav .code-entry-scan::backdrop {
+  background-color: var(--newport-component-header-code-scan-scrim, rgb(0 0 0 / 80%));
+}
+
+.code-entry.code-entry-nav .code-entry-scan .code-entry-scan-panel {
+  position: relative;
+  display: flex;
+  box-sizing: border-box;
+  flex-direction: column;
+  align-items: center;
+  width: min(var(--newport-component-header-code-box-width, 346px), 100%);
+  margin: 0 auto;
+  padding: var(--newport-component-header-code-scan-panel-padding-top, 45px) 0 var(--newport-component-header-code-scan-panel-padding-bottom, 20px);
+  background-color: var(--newport-component-header-code-scan-panel-background, rgb(255 255 255 / 25%));
+}
+
+.code-entry.code-entry-nav .code-entry-scan .code-entry-scan-close {
+  position: absolute;
+  top: var(--newport-component-header-code-scan-close-offset, 12px);
+  right: var(--newport-component-header-code-scan-close-offset, 12px);
+  width: var(--newport-component-header-code-scan-close-size, 24px);
+  height: var(--newport-component-header-code-scan-close-size, 24px);
+  padding: 0;
+  border: 0;
+  background: none;
+  cursor: pointer;
+}
+
+.code-entry.code-entry-nav .code-entry-scan .code-entry-scan-close::before {
+  content: '';
+  display: block;
+  width: var(--newport-component-header-code-scan-close-icon-size, 16px);
+  height: var(--newport-component-header-code-scan-close-icon-size, 16px);
+  margin: auto;
+  background-color: var(--newport-component-header-text-color, #fff);
+  mask: url('/icons/close.svg') center / var(--newport-component-header-code-scan-close-icon-size, 16px) var(--newport-component-header-code-scan-close-icon-size, 16px) no-repeat;
+}
+
+.code-entry.code-entry-nav .code-entry-scan .code-entry-scan-label {
+  margin: var(--newport-component-header-code-scan-margin-block, 8px) 0;
+  font-size: var(--newport-component-header-code-text-size, 12px);
+  line-height: var(--newport-component-header-code-text-line-height, 15px);
+}
+
+.code-entry.code-entry-nav .code-entry-scan .code-entry-scan-finder {
+  box-sizing: border-box;
+  width: 100%;
+  height: var(--newport-component-header-code-scan-finder-height, 100px);
+  overflow: hidden;
+  border-bottom: var(--newport-component-header-code-hairline-width, 1px) solid var(--newport-component-header-text-color, #fff);
+  background-color: var(--newport-component-header-code-camera-background, #000);
+}
+
+.code-entry.code-entry-nav .code-entry-scan .code-entry-scan-video,
+.code-entry.code-entry-nav .code-entry-scan .code-entry-scan-photo {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.code-entry.code-entry-nav .code-entry-scan .code-entry-scan-video[hidden],
+.code-entry.code-entry-nav .code-entry-scan .code-entry-scan-photo[hidden],
+.code-entry.code-entry-nav .code-entry-scan .code-entry-scan-note[hidden],
+.code-entry.code-entry-nav .code-entry-scan .code-entry-scan-shutter[hidden],
+.code-entry.code-entry-nav .code-entry-scan .code-entry-scan-actions[hidden] {
+  display: none;
+}
+
+.code-entry.code-entry-nav .code-entry-scan .code-entry-scan-note {
+  margin: var(--newport-component-header-code-scan-margin-block, 8px) var(--newport-component-header-code-message-margin-inline, 15px) 0;
+  font-size: var(--newport-component-header-code-text-size, 12px);
+  line-height: var(--newport-component-header-code-text-line-height, 15px);
+  text-align: center;
+}
+
+.code-entry.code-entry-nav .code-entry-scan .code-entry-scan-shutter {
+  width: var(--newport-component-header-code-scan-shutter-size, 86px);
+  height: var(--newport-component-header-code-scan-shutter-size, 86px);
+  margin-top: var(--newport-component-header-code-scan-shutter-margin-top, 16px);
+  padding: 0;
+  border: var(--newport-component-header-code-shutter-border-width, 4px) solid var(--newport-component-header-text-color, #fff);
+  border-radius: 50%;
+  background-color: var(--newport-component-header-text-color, #fff);
+  background-clip: padding-box;
+  cursor: pointer;
+}
+
+.code-entry.code-entry-nav .code-entry-scan .code-entry-scan-shutter:disabled {
+  opacity: 0.4;
+  cursor: default;
+}
+
+.code-entry.code-entry-nav .code-entry-scan .code-entry-scan-actions {
+  display: flex;
+  gap: var(--newport-component-header-code-scan-actions-gap, 24px);
+  margin-top: var(--newport-component-header-code-scan-actions-gap, 24px);
+}
+
+.code-entry.code-entry-nav .code-entry-scan .code-entry-scan-retake,
+.code-entry.code-entry-nav .code-entry-scan .code-entry-scan-submit {
+  box-sizing: border-box;
+  width: var(--newport-component-header-code-scan-submit-width, 140px);
+  height: var(--newport-component-header-code-submit-height, 42px);
+  padding: 0;
+  border: 0;
+  border-radius: var(--newport-component-header-code-action-radius, 10px);
+  font-family: var(--newport-component-header-join-font-family, sans-serif);
+  font-size: var(--newport-component-header-code-action-size, 16px);
+  text-transform: uppercase;
+  cursor: pointer;
+}
+
+.code-entry.code-entry-nav .code-entry-scan .code-entry-scan-retake {
+  background-color: var(--newport-component-header-code-panel-background, #005f26);
+  color: var(--newport-component-header-text-color, #fff);
+}
+
+.code-entry.code-entry-nav .code-entry-scan .code-entry-scan-submit {
+  background: linear-gradient(54deg, var(--newport-component-header-code-redeem-background-start, #ca9a36) 40.79%, var(--newport-component-header-code-redeem-background-end, #ffe592) 62.31%);
+  color: var(--newport-component-header-code-redeem-color, #102a00);
+}
+
+.code-entry.code-entry-nav .code-entry-scan .code-entry-scan-submit:disabled {
+  opacity: 0.6;
+}
+
+.code-entry.code-entry-nav .code-entry-scan button:focus-visible {
+  outline: var(--newport-component-header-code-border-width, 2px) solid var(--newport-component-header-text-color, #fff);
+  outline-offset: var(--newport-component-header-code-outline-offset, 2px);
+}
+
+/* tablet and up: the dialog is a centred card */
+@media (width >= 768px) {
+  .code-entry.code-entry-nav .code-entry-scan {
+    margin: var(--newport-component-header-code-scan-margin-top-wide, 120px) auto 0;
+  }
+}
+
+/* desktop: no camera (scanning a pack code is a phone action) */
+@media (width >= 992px) {
+  .code-entry.code-entry-nav .code-entry-content .code-entry-box {
+    justify-content: center;
+    width: min(var(--newport-component-header-code-box-width-wide, 342px), calc(100% - var(--newport-component-header-code-gutter, 30px)));
+  }
+
+  .code-entry.code-entry-nav .code-entry-content .code-entry-camera {
+    display: none;
+  }
+
+  /* desktop: larger boxes, bold separators and a bigger link, as on the source */
+  .code-entry.code-entry-nav .code-entry-content .code-entry-segment {
+    width: var(--newport-component-header-code-segment-width-wide, 62px);
+  }
+
+  .code-entry.code-entry-nav .code-entry-content .code-entry-separator {
+    margin: 0 var(--newport-component-header-code-separator-margin-wide, 6px);
+    font-weight: var(--newport-component-header-code-text-weight-strong, 700);
+  }
+
+  .code-entry.code-entry-nav .code-entry-content a.code-entry-help:any-link {
+    font-size: var(--newport-component-header-code-help-size, 14px);
+  }
+}
