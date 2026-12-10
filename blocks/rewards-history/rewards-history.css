@@ -157,7 +157,8 @@
 }
 
 .rewards-history .rewards-history-caption,
-.rewards-history .rewards-history-head {
+.rewards-history .rewards-history-head,
+.rewards-history .rewards-history-sr-only {
   position: absolute;
   width: 1px;
   height: 1px;

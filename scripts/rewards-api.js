@@ -646,17 +646,23 @@ export async function pointsHistory({ since }) {
   })).filter((row) => !Number.isNaN(row.date.getTime()));
 
   // a spending event and its fulfilment are one redemption: the fulfilment's status and, when the
-  // event has none, its description
+  // event has none, its description. A fulfilment without points pairs with the closest spending
+  // event of that day; when there is none it is left out (it has no points to show).
   const rows = [...events];
+  const unpaired = (row, redemption) => ['redeemed', 'deducted'].includes(row.type) && !row.status
+    && Math.abs(row.date - redemption.date) <= DAY_MS;
+  const closest = (a, b, redemption) => (
+    Math.abs(a.date - redemption.date) <= Math.abs(b.date - redemption.date) ? a : b);
   redemptions.forEach((redemption) => {
-    const match = rows.find((row) => ['redeemed', 'deducted'].includes(row.type) && !row.status
-      && row.points === redemption.points
-      && Math.abs(row.date - redemption.date) <= DAY_MS);
+    const candidates = rows.filter((row) => unpaired(row, redemption));
+    const match = redemption.points
+      ? candidates.find((row) => row.points === redemption.points)
+      : candidates.reduce((best, row) => (best ? closest(best, row, redemption) : row), null);
     if (match) {
       match.type = 'redeemed';
       match.status = redemption.status;
       if (!match.description) match.description = redemption.description;
-    } else rows.push(redemption);
+    } else if (redemption.points) rows.push(redemption);
   });
   return rows.sort((a, b) => b.date - a.date);
 }

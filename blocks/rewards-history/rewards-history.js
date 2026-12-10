@@ -46,12 +46,14 @@ const TEXT = {
   caption: (range) => `Points activity, ${range}, newest first`,
   count: (shown, total) => `Showing ${shown} of ${total} ${total === 1 ? 'activity' : 'activities'}`,
   showAll: 'Show All Activity',
+  zeroPoints: '0 points',
   types: {
     earned: 'Earned', redeemed: 'Redeemed', deducted: 'Deducted', activity: 'Activity',
   },
   statuses: { pending: 'Pending', fulfilled: 'Fulfilled', canceled: 'Canceled' },
   invalidOrder: 'The From date must be on or before the To date.',
   invalidDate: 'Enter both dates to see activity in a custom range.',
+  chooseDates: 'Choose a From and To date to see activity in a custom range.',
 };
 const RANGES = [
   { id: 'all', label: 'All' },
@@ -161,8 +163,12 @@ function activityRow(row, content) {
 
   const points = cell('points');
   const value = el('span', `${PREFIX}-points-value`, pointsText(row.points, content.zero));
-  if (!row.points) value.setAttribute('aria-label', '0');
   points.append(value);
+  if (!row.points) {
+    // the authored mark (a dash) for screen readers is "0 points"
+    value.setAttribute('aria-hidden', 'true');
+    points.append(el('span', `${PREFIX}-sr-only`, TEXT.zeroPoints));
+  }
 
   tr.append(date, description, type, points);
   return tr;
@@ -237,7 +243,10 @@ function buildFilters(onChange) {
     filters,
     range: () => checked()?.value || 'all',
     rangeLabel: () => checked()?.nextElementSibling.textContent || RANGES[0].label,
-    /** the custom dates, or null (with the reason shown) when they cannot be used yet */
+    /**
+     * { dates } when both custom dates can be used; otherwise { dates: null, shown }, where
+     * `shown` tells whether the reason is on screen (an untouched range shows none)
+     */
     custom: () => {
       [from, to].forEach((input) => {
         input.removeAttribute('aria-invalid');
@@ -261,7 +270,8 @@ function buildFilters(onChange) {
           input.setAttribute('aria-describedby', message.id);
         });
       }
-      return problem ? null : { from: from.value, to: to.value };
+      if (problem) return { dates: null, shown: !!touched };
+      return { dates: { from: from.value, to: to.value } };
     },
     showCustom: (shown) => { custom.hidden = !shown; },
     reset: () => {
@@ -314,20 +324,28 @@ function render(block, rows, content) {
     const range = filters.range();
     filters.showCustom(range === 'custom');
     let custom = {};
+    let waiting = null;
     if (range === 'custom') {
-      custom = filters.custom();
-      // until both dates are usable, the rows of the last filter stay
-      if (!custom) return;
+      const result = filters.custom();
+      custom = result.dates || {};
+      waiting = result.dates ? null : result;
     }
     const { from, to } = bounds(range, custom);
-    matching = rows.filter((row) => (!from || row.date >= from) && (!to || row.date < to));
+    matching = waiting ? []
+      : rows.filter((row) => (!from || row.date >= from) && (!to || row.date < to));
     caption.textContent = TEXT.caption(filters.rangeLabel());
     tbody.replaceChildren();
     shown = 0;
     const none = !matching.length;
     table.hidden = none;
-    empty.hidden = !none;
+    // until both dates are usable, no rows show: the reason under the dates, or a prompt
+    empty.hidden = !none || !!waiting;
     emptyText.textContent = content.empty;
+    if (waiting) {
+      more.hidden = true;
+      status.textContent = waiting.shown ? '' : TEXT.chooseDates;
+      return;
+    }
     if (none) {
       more.hidden = true;
       status.textContent = TEXT.count(0, 0);
