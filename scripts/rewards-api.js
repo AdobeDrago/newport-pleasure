@@ -14,7 +14,7 @@
  *          A mock sign-up is remembered for the browser
  *          session, so a reload shows the member view. The visitor is a non-member on the enroll
  *          page (rewards-profile-info.json) and a member on every other page.
- *   live - calls the live service. `rewards-api-base` (page metadata) is its base URL.
+ *   live - calls the brandsite middleware through api.js (its endpoint is set there).
  *
  * Live endpoints, as used by www.newport-pleasure.com:
  *   GET  profile/profile-info                                  -> { accountId, rewards: {
@@ -37,6 +37,7 @@
  */
 
 import { getMetadata } from './aem.js';
+import { secureGet, securePost } from './api.js';
 
 const MOCK_PATH = '/mocks';
 const MOCK_MEMBER_KEY = 'rewards-mock-member';
@@ -72,21 +73,14 @@ async function loadMock(file) {
 }
 
 async function callLive(path, options = {}) {
-  const base = getMetadata('rewards-api-base') || window.location.origin;
-  const { headers = {}, ...rest } = options;
+  const { method = 'GET', body, headers = {} } = options;
   // like the live site's client, a request without a body sends no Content-Type, so a GET
-  // stays a simple cross-origin request; caller headers are added, not swapped in
-  const resp = await fetch(new URL(path, `${base.replace(/\/$/, '')}/`), {
-    credentials: 'include',
-    ...rest,
-    headers: { ...(rest.body ? { 'Content-Type': 'application/json' } : {}), ...headers },
-  });
-  if (!resp.ok) {
-    const error = new Error(`${path} ${resp.status}`);
-    error.status = resp.status;
-    throw error;
-  }
-  return resp.json();
+  // stays a simple cross-origin request
+  const callHeaders = { ...(body ? { 'Content-Type': 'application/json' } : {}), ...headers };
+  const resp = method === 'GET'
+    ? await secureGet(path, null, { headers: callHeaders })
+    : await securePost(path, body ?? null, { headers: callHeaders });
+  return resp.data;
 }
 
 function previewParam(name) {

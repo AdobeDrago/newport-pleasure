@@ -1,53 +1,5 @@
 import { addFloatingLabel, buildForm } from '../../scripts/form-fields.js';
-
-// The brandsite middleware (stage) is called straight from the browser, no edge function.
-// Endpoint: localStorage `containerEndpoint`, else page metadata `brandsite-api-endpoint`, else stage.
-const SITE_KEY = 'newport';
-const STAGE_ENDPOINT = 'https://api-stage.newport-pleasure.com';
-
-function middlewareUrl(path) {
-  let base = '';
-  try {
-    base = localStorage.getItem('containerEndpoint') || '';
-  } catch (e) { /* storage can be blocked */ }
-  base = base || document.head.querySelector('meta[name="brandsite-api-endpoint"]')?.content
-    || STAGE_ENDPOINT;
-  return new URL(`${base.replace(/\/+$/, '')}${path}`);
-}
-
-async function middlewarePost(path, params, body) {
-  const url = middlewareUrl(path);
-  Object.entries(params || {}).forEach(([k, v]) => url.searchParams.set(k, v));
-  // credentials: the answer sets the session cookie, and the status call needs it
-  const resp = await fetch(url, {
-    method: 'POST',
-    credentials: 'include',
-    headers: { 'site-key': SITE_KEY, 'x-aem-path': window.location.pathname },
-    body,
-  });
-  let data = null;
-  try {
-    data = await resp.json();
-  } catch (e) { /* not JSON: the caller treats it as a technical failure */ }
-  return { status: resp.status, data };
-}
-
-/**
- * Signs in at the middleware. The credentials go as query parameters, which is what it takes.
- * Resolves to { status, data } (data is null when the answer was not JSON). A refused sign-in
- * is status 200 with `data.failed` and `data.code`. Rejects when the middleware is unreachable.
- */
-function signIn(username, password) {
-  return middlewarePost('/login/soa-login', { j_username: username, j_password: password });
-}
-
-/** Whether the visitor is logged in (the session cookie is HttpOnly). Rejects on a failure. */
-async function isLoggedIn() {
-  const { status, data } = await middlewarePost('/login/status/v2', null, new FormData());
-  if (status === 401) return false;
-  if (status !== 200) throw new Error(`HTTP ${status}`);
-  return data?.status === 'LOGGED_IN';
-}
+import { isLoggedIn, signIn } from '../../scripts/api.js';
 
 const EMAIL_PATTERN = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
 const REMEMBER_COOKIE = 'remember-me';
