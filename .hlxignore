@@ -7,3 +7,4 @@ design/*.json
 design/themes/*.json
 test/*
 docs/*
+edge-functions/*

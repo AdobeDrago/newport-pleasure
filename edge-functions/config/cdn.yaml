@@ -1,0 +1,30 @@
+kind: 'CDN'
+version: '1'
+data:
+  originSelectors:
+    rules:
+      - name: route-login-to-edge-function
+        when: { reqProperty: path, equals: "/login" }
+        action:
+          type: selectAemOrigin
+          originName: edgefunction-newport-edge-function
+      - name: route-login-status-to-edge-function
+        when: { reqProperty: path, equals: "/login/status" }
+        action:
+          type: selectAemOrigin
+          originName: edgefunction-newport-edge-function
+      - name: route-registration-login-page-to-edge-function
+        when: { reqProperty: path, equals: "/registration/login-page" }
+        action:
+          type: selectAemOrigin
+          originName: edgefunction-newport-edge-function
+      - name: route-secure-page-to-edge-function
+        when: { reqProperty: path, equals: "/secure" }
+        action:
+          type: selectAemOrigin
+          originName: edgefunction-newport-edge-function
+      - name: route-secure-pages-to-edge-function
+        when: { reqProperty: path, like: "/secure/*" }
+        action:
+          type: selectAemOrigin
+          originName: edgefunction-newport-edge-function

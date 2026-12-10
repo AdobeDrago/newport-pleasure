@@ -1,0 +1,25 @@
+# This file describes a Fastly Compute package. To learn more visit:
+# https://www.fastly.com/documentation/reference/compute/fastly-toml
+
+authors = []
+description = "Newport Pleasure edge functions (login and registration)"
+language = "javascript"
+manifest_version = 3
+name = "newport-edge-function"
+service_id = ""
+
+[scripts]
+  post_init = "npm install"
+  # AOT (weval) breaks when the project path contains spaces, as in "Adobe Drago".
+  # Disable it so the build works from this location.
+  build = "npx js-compute-runtime --disable-aot src/index.js bin/main.wasm"
+
+[local_server]
+  # No [local_server.backends] entry for api-stage.raimktg.com: the code fetches it as a
+  # dynamic backend, and declaring the same host here makes the fetch fail locally.
+  [local_server.config_stores]
+    [local_server.config_stores.config_default]
+      format = "inline-toml"
+    [local_server.config_stores.config_default.contents]
+      LOG_LEVEL = "debug"
+
