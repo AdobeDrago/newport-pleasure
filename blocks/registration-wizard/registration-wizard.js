@@ -1,6 +1,6 @@
 import { addFloatingLabel, buildForm } from '../../scripts/form-fields.js';
 import renderWizard from './wizard.js';
-import { verifyEmail } from './api.js';
+import { verifyEmail } from '../../scripts/api.js';
 
 const EMAIL_RE = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
 

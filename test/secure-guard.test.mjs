@@ -50,7 +50,7 @@ function browser(location, body, { ok = true } = {}) {
   globalThis.fetch = async (url, options = {}) => {
     calls.push({ url, siteKey: options.headers?.['site-key'], credentials: options.credentials });
     if (body instanceof Error) throw body;
-    return { ok, status: ok ? 200 : 502, json: async () => body };
+    return { ok, status: ok ? 200 : 502, text: async () => JSON.stringify(body) };
   };
   return { calls, submitted };
 }
@@ -110,7 +110,7 @@ test('a logged in visitor is let through', async () => {
   assert.equal(await requireLogin(location), true);
   // the middleware is called directly, with the site key and the session cookie
   const [status] = statusCalls(calls);
-  assert.equal(status.url, 'https://api.newport-pleasure.com/login/status/v2');
+  assert.equal(status.url, 'https://api-stage.newport-pleasure.com/login/status/v2');
   assert.equal(status.siteKey, 'newport');
   assert.equal(status.credentials, 'include');
   assert.deepEqual(location.replaced, []);

@@ -53,12 +53,8 @@ function resolveApiConfig(authored = {}) {
 
 /** GET JSON from the Newport API (api.js sets the site's credentials and headers). */
 async function apiGet(live, path, params = {}, aemPath = '') {
-  try {
-    const resp = await secureGet(path, params, { headers: { 'x-aem-path': aemPath } });
-    return resp.data;
-  } catch (cause) {
-    throw new Error(`${path} ${cause.response?.status ?? 'network'}`);
-  }
+  const resp = await secureGet(path, params, { headers: { 'x-aem-path': aemPath } });
+  return resp.data;
 }
 
 /**
@@ -66,14 +62,10 @@ async function apiGet(live, path, params = {}, aemPath = '') {
  * the transport (JSON body) has not been verified against the live endpoint yet.
  */
 async function apiPost(live, path, body = {}, aemPath = '') {
-  try {
-    const resp = await securePost(path, JSON.stringify(body), {
-      headers: { 'x-aem-path': aemPath, 'content-type': 'application/json' },
-    });
-    return resp.data;
-  } catch (cause) {
-    throw new Error(`${path} ${cause.response?.status ?? 'network'}`);
-  }
+  const resp = await securePost(path, JSON.stringify(body), {
+    headers: { 'x-aem-path': aemPath, 'content-type': 'application/json' },
+  });
+  return resp.data;
 }
 
 // Temporary: always use /mocks/*.json and never call the API.

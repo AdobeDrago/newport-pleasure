@@ -77,16 +77,10 @@ async function callLive(path, options = {}) {
   // like the live site's client, a request without a body sends no Content-Type, so a GET
   // stays a simple cross-origin request
   const callHeaders = { ...(body ? { 'Content-Type': 'application/json' } : {}), ...headers };
-  try {
-    const resp = method === 'GET'
-      ? await secureGet(path, null, { headers: callHeaders })
-      : await securePost(path, body ?? null, { headers: callHeaders });
-    return resp.data;
-  } catch (cause) {
-    const error = new Error(`${path} ${cause.response?.status ?? 'network'}`);
-    error.status = cause.response?.status;
-    throw error;
-  }
+  const resp = method === 'GET'
+    ? await secureGet(path, null, { headers: callHeaders })
+    : await securePost(path, body ?? null, { headers: callHeaders });
+  return resp.data;
 }
 
 function previewParam(name) {

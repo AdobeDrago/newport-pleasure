@@ -10,24 +10,21 @@
  * AEM author hosts (cms-*.raimktg.com, :4502).
  */
 
-import { endpoint, siteKey, environment } from './api.js';
+import {
+  siteKey, loginStatus, autoLogin, ssoLogin, markNewBrowserSession,
+} from './api.js';
+import { SSO_ENDPOINT } from './api-config.js';
 
 // A login is not possible on the preview and origin hosts (the session cookie is not first-party
 // there), and authors must be able to open secure pages in them: the Document Authoring editor
 // shows a page in an iframe on *.preview.da.live.
 const UNGUARDED_HOSTS = /\.(aem\.(page|live)|hlx\.(page|live)|da\.live)$/;
 
-const env = () => environment();
-
 // Single sign-on runs through the host that all brand sites share, not the site's own endpoint
-const SSO_HOSTS = {
-  stage: 'https://api-stage.raimktg.com',
-  prod: 'https://api.raimktg.com',
-};
-const ssoEndpoint = () => SSO_HOSTS[env()];
+const ssoEndpoint = () => SSO_ENDPOINT;
 
 function log(message) {
-  if (env() !== 'prod') console.log(message); // eslint-disable-line no-console
+  console.log(message); // eslint-disable-line no-console
 }
 
 /* ---------- URL helpers ---------- */
@@ -94,29 +91,17 @@ export function buildLoginUrl(loginUrl, email) {
 
 /* ---------- middleware calls ---------- */
 
-function middleware(path, options = {}) {
-  return fetch(`${endpoint()}${path}`, {
-    method: 'POST',
-    credentials: 'include',
-    ...options,
-    headers: { 'site-key': siteKey(), ...(options.headers || {}) },
-  });
-}
-
 async function lookupLoginStatus() {
-  let loggedIn = false;
-  let mfaMode = 'off';
-  const response = await middleware('/login/status/v2');
-  if (response.ok) {
-    const json = await response.json();
-    const text = json.status.toLowerCase().replaceAll('"', '');
-    mfaMode = json.mfaMode;
-    log(`secure JS ${text} `);
-    loggedIn = text === 'logged_in';
-  } else {
+  let status = { loggedIn: false, mfaMode: 'off' };
+  try {
+    status = await loginStatus();
+    log(`secure JS ${status.loggedIn ? 'logged_in' : 'not_logged_in'} `);
+  } catch (error) {
+    // an answer that is not a success: not logged in. No answer at all is a real failure.
+    if (error.status === undefined) throw error;
     log('failed secure JS check');
   }
-  return { loggedIn, mfaMode };
+  return status;
 }
 
 /* ---------- SSO: the browser goes to the middleware with a form, which comes back with a token ---------- */
@@ -276,9 +261,8 @@ async function doAutoLogIn() {
     up.set('hostPage', window.location.pathname);
     const body = new FormData();
     up.forEach((value, key) => body.set(key, value));
-    const response = await middleware('/login/auto', { body });
-    if (response.ok) {
-      const json = await response.json();
+    const json = await autoLogin(body);
+    if (json) {
       if (json.controlCookiesCleared) sessionStorage.removeItem('hasAutoControlCookies');
       if (json.startedDppSession) setCookie('dppSession', 'Y', { path: '/' });
       if (json.endedDppSession) {
@@ -324,11 +308,10 @@ export default async function secureSession({ loginPage = '/', secure = true } =
       if (!onLoginPage) hidePleaseWait();
       return true;
     }
-    const response = await middleware(`/login/sso-login?token=${encodeURIComponent(token)}`);
-    if (!response.ok) return false;
+    const json = await ssoLogin(token);
+    if (!json) return false;
     if (window.resourceCache) await window.resourceCache.handleEvent('logout');
     sessionStorage.setItem('loginInteractionSent', 'true');
-    const json = await response.json();
     if (!json.noPageReload) {
       window.location.assign(addLoginSuccess(window.location.href));
     } else if (json.redirectTo) {
@@ -390,7 +373,7 @@ export default async function secureSession({ loginPage = '/', secure = true } =
 
   const { loggedIn, mfaMode } = await lookupLoginStatus();
   if (!sessionStorage.getItem('loginInteractionSent') && loggedIn) {
-    await middleware('/login/mark-new-browser-session');
+    await markNewBrowserSession();
     sessionStorage.setItem('loginInteractionSent', 'true');
   }
 

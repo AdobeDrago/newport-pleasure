@@ -71,14 +71,10 @@ function makeApi(cfg) {
   if (cfg.mode === 'live') {
     // Live endpoints are authenticated; api.js sends the session cookie and the site headers.
     const get = async (path, params) => {
-      try {
-        const resp = await secureGet(path, params, {
-          headers: { 'x-aem-path': '/secure/rewards/games/leaderboard' },
-        });
-        return resp.data;
-      } catch (cause) {
-        throw new Error(`${path} ${cause.response?.status ?? 'network'}`);
-      }
+      const resp = await secureGet(path, params, {
+        headers: { 'x-aem-path': '/secure/rewards/games/leaderboard' },
+      });
+      return resp.data;
     };
     return {
       versions: (gameId) => get('/games/v2/get-games-by-brand', { gameId }),
