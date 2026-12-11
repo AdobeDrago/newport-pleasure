@@ -1,0 +1,55 @@
+{
+  "lookupResult": {
+    "success": true,
+    "data": [
+      {
+        "status": "pending",
+        "days_ago": 9,
+        "reward": {
+          "id": 7264,
+          "itemGroup": "rjr_coupon"
+        },
+        "event": {
+          "detail": "$1.00 Off Single Pack of Newport Cigarettes",
+          "points": 550
+        }
+      },
+      {
+        "status": "complete",
+        "days_ago": 40,
+        "reward": {
+          "id": 9136,
+          "itemGroup": "digital_gift_card"
+        },
+        "event": {
+          "detail": "$10.00 Prepaid Mastercard®",
+          "points": 5000
+        }
+      },
+      {
+        "status": "canceled",
+        "days_ago": 95,
+        "reward": {
+          "id": 7264,
+          "itemGroup": "rjr_coupon"
+        },
+        "event": {
+          "detail": "$2.00 Off Single Pack of Newport Cigarettes",
+          "points": 1100
+        }
+      },
+      {
+        "status": "complete",
+        "days_ago": 160,
+        "reward": {
+          "id": 7264,
+          "itemGroup": "rjr_coupon"
+        },
+        "event": {
+          "detail": "$1.00 Off Single Pack of Newport Cigarettes",
+          "points": 550
+        }
+      }
+    ]
+  }
+}

@@ -1,0 +1,156 @@
+{
+  "lookupResult": {
+    "success": true,
+    "data": [
+      {
+        "event_type": "code_entry",
+        "points": 100,
+        "status": 2,
+        "days_ago": 2,
+        "event_id": "XK7Q2M9P",
+        "display_detail": "Code Entry"
+      },
+      {
+        "event_type": "bonus",
+        "detail": "5 Pack Bonus",
+        "points": 500,
+        "status": 2,
+        "days_ago": 5
+      },
+      {
+        "event_type": "redemption",
+        "detail": "$1.00 Off Single Pack of Newport Cigarettes",
+        "points": -550,
+        "status": 2,
+        "days_ago": 9
+      },
+      {
+        "event_type": "activity",
+        "detail": "Survey: We Want To Hear From You",
+        "points": 0,
+        "status": 2,
+        "days_ago": 14
+      },
+      {
+        "event_type": "code_entry",
+        "points": 100,
+        "status": 2,
+        "days_ago": 21,
+        "event_id": "PL3N8V2R",
+        "display_detail": "Code Entry"
+      },
+      {
+        "event_type": "video",
+        "detail": "Watched: Check out rewards",
+        "points": 150,
+        "status": 2,
+        "days_ago": 27
+      },
+      {
+        "event_type": "redemption",
+        "detail": "$10.00 Prepaid Mastercard®",
+        "points": -5000,
+        "status": 2,
+        "days_ago": 40
+      },
+      {
+        "event_type": "code_entry",
+        "points": 100,
+        "status": 2,
+        "days_ago": 45,
+        "event_id": "QW9E4T6Y",
+        "display_detail": "Code Entry"
+      },
+      {
+        "event_type": "sms",
+        "detail": "Signed up for texts",
+        "points": 300,
+        "status": 2,
+        "days_ago": 52
+      },
+      {
+        "event_type": "code_entry",
+        "points": 100,
+        "status": 1,
+        "days_ago": 63,
+        "event_id": "PENDING1",
+        "display_detail": "Code Entry"
+      },
+      {
+        "event_type": "bonus",
+        "detail": "Lounge: See What Went Down",
+        "points": 100,
+        "status": 2,
+        "days_ago": 70
+      },
+      {
+        "event_type": "code_entry",
+        "points": 100,
+        "status": 2,
+        "days_ago": 88,
+        "event_id": "ZX5C7B1N",
+        "display_detail": "Code Entry"
+      },
+      {
+        "event_type": "redemption",
+        "detail": "$2.00 Off Single Pack of Newport Cigarettes",
+        "points": -1100,
+        "status": 2,
+        "days_ago": 95
+      },
+      {
+        "event_type": "code_entry",
+        "points": 100,
+        "status": 2,
+        "days_ago": 120,
+        "event_id": "MN2B4V6C",
+        "display_detail": "Code Entry"
+      },
+      {
+        "event_type": "bonus",
+        "detail": "Welcome Bonus",
+        "points": 875,
+        "status": 2,
+        "days_ago": 150
+      },
+      {
+        "event_type": "expiration",
+        "detail": "Points expired",
+        "points": -250,
+        "status": 2,
+        "days_ago": 200
+      },
+      {
+        "event_type": "code_entry",
+        "points": 100,
+        "status": 2,
+        "days_ago": 250,
+        "event_id": "HJ8K2L4P",
+        "display_detail": "Code Entry"
+      },
+      {
+        "event_type": "code_entry",
+        "points": 100,
+        "status": 2,
+        "days_ago": 320,
+        "event_id": "TY6U8I0O",
+        "display_detail": "Code Entry"
+      },
+      {
+        "event_type": "code_entry",
+        "points": 100,
+        "status": 2,
+        "days_ago": 380,
+        "event_id": "GF3D5S7A",
+        "display_detail": "Code Entry"
+      },
+      {
+        "event_type": "enrollment",
+        "detail": "Joined Newport Rewards",
+        "points": 0,
+        "status": 2,
+        "days_ago": 400
+      }
+    ]
+  }
+}
