@@ -1,3 +1,5 @@
+import { articleStats, likeArticle } from '../../scripts/ugc-api.js';
+
 /**
  * Builds a responsive <picture> from authored images: first image is the desktop version,
  * an optional second image the mobile version.
@@ -24,6 +26,92 @@ function buildPicture(imgs, className) {
   return picture;
 }
 
+const FALLBACK_STATS = { likes: 0, comments: 0, liked: false };
+
+/**
+ * Counts from the UGC service (mocks/ugc-article-stats.json on local and preview hosts).
+ * The bar still renders, with zeros, if the service fails.
+ */
+async function loadStats() {
+  try {
+    return await articleStats();
+  } catch (e) {
+    // eslint-disable-next-line no-console
+    console.error('article-header: counts failed', e);
+    return FALLBACK_STATS;
+  }
+}
+
+function el(tag, className, text) {
+  const node = document.createElement(tag);
+  if (className) node.className = className;
+  if (text !== undefined) node.textContent = text;
+  return node;
+}
+
+/**
+ * Content toolbar: previous / next links with mock view, comment and like counts.
+ * The like button toggles locally.
+ * @param {Object<string, Element>} config Authored cells by key
+ * @param {{likes: number, comments: number, liked: boolean}} stats UGC counts
+ * @returns {Element}
+ */
+function buildToolbar(config, stats) {
+  const bar = el('div', 'article-header-bar');
+  const arrow = (key) => {
+    const link = config[key] && config[key].querySelector('a[href]');
+    const a = el('a', `article-header-arrow article-header-${key}`);
+    a.append(el('span', 'article-header-text', key === 'previous' ? 'Previous' : 'Next'));
+    if (link) {
+      a.href = link.href;
+      a.title = link.title || link.textContent.trim();
+    } else {
+      a.setAttribute('aria-disabled', 'true');
+    }
+    return a;
+  };
+
+  const stat = (type, tag, value, label) => {
+    const item = el(tag, `article-header-stat article-header-${type}`);
+    if (tag === 'button') item.type = 'button';
+    const icon = el('span', `ugc-icon ugc-icon-${type === 'likes' ? 'like' : 'comment'}`);
+    icon.setAttribute('aria-hidden', 'true');
+    item.append(icon);
+    const num = el('span', 'article-header-value', value);
+    item.append(num);
+    item.setAttribute('aria-label', `${label}: ${value}`);
+    return item;
+  };
+
+  const comments = stat('comments', 'button', stats.comments, 'Comments');
+  const likes = stat('likes', 'button', stats.likes, 'Likes');
+  likes.setAttribute('aria-pressed', String(stats.liked));
+  comments.addEventListener('click', () => {
+    const target = document.getElementById('comments') || document.querySelector('.comments');
+    if (target) target.scrollIntoView({ behavior: 'smooth' });
+  });
+  likes.addEventListener('click', async () => {
+    const liked = likes.getAttribute('aria-pressed') !== 'true';
+    const value = likes.querySelector('.article-header-value');
+    likes.disabled = true;
+    try {
+      await likeArticle(liked);
+      const count = Math.max(0, Number(value.textContent) + (liked ? 1 : -1));
+      value.textContent = count;
+      likes.setAttribute('aria-pressed', String(liked));
+      likes.setAttribute('aria-label', `Likes: ${count}`);
+    } catch (e) {
+      // eslint-disable-next-line no-console
+      console.error('article-header: like failed', e);
+    } finally {
+      likes.disabled = false;
+    }
+  });
+
+  bar.append(arrow('previous'), likes, comments, arrow('next'));
+  return bar;
+}
+
 /**
  * article-header: Lounge article header with the section logo, headline, lead image
  * and a previous / next bar. Authored as key | value rows:
@@ -33,10 +121,10 @@ function buildPicture(imgs, className) {
  *   image | lead image
  *   previous | link to the previous article
  *   next | link to the next article
- * Like and comment counts are personal live data and are not part of the block.
+ * Counts come from scripts/ugc-api.js.
  * @param {Element} block The block element
  */
-export default function decorate(block) {
+export default async function decorate(block) {
   const config = {};
   [...block.children].forEach((row) => {
     const [keyCell, valueCell] = [...row.children];
@@ -75,16 +163,7 @@ export default function decorate(block) {
     content.append(figure);
   }
 
-  const bar = document.createElement('div');
-  bar.className = 'article-header-bar';
-  ['previous', 'next'].forEach((key) => {
-    const link = config[key] && config[key].querySelector('a[href]');
-    if (!link) return;
-    link.classList.add(`article-header-${key}`);
-    link.title = link.title || link.textContent.trim();
-    bar.append(link);
-  });
-  if (bar.children.length) content.append(bar);
+  content.append(buildToolbar(config, await loadStats()));
 
   parts.push(content);
   block.replaceChildren(...parts);

@@ -387,6 +387,67 @@ const MOCK_REDEEM_FILES = {
   claim: 'rewards-redeem-claim.json',
 };
 
+// The pack code service is not part of the live endpoints listed above, so only the mock mode
+// answers; a live call fails and the panel shows the default error.
+function liveCodeUnavailable() {
+  throw new Error('pack code service is not available');
+}
+
+/**
+ * Redeems a pack code (12 letters and digits). On success the balance changes, so BALANCE_EVENT
+ * is fired on window. Mock preview parameter: `?code=error` makes it fail.
+ * @param {string} code
+ * @returns {Promise<{success: boolean, points: number, errorMessage: string}>}
+ */
+export async function redeemCode(code) {
+  if (mode() === 'live') liveCodeUnavailable(code);
+  const data = await loadMock(previewParam('code') === 'error' ? 'rewards-code-redeem-error.json' : 'rewards-code-redeem.json');
+  const result = data?.codeResult || {};
+  const success = Boolean(result.success);
+  const points = toPoints(result.points);
+  if (success) {
+    try {
+      const spent = Number(sessionStorage.getItem(MOCK_POINTS_KEY)) || 0;
+      sessionStorage.setItem(MOCK_POINTS_KEY, String(spent - points));
+    } catch (e) {
+      // storage unavailable: the mock balance stays as it is
+    }
+    forgetMembership();
+    window.dispatchEvent(new CustomEvent(BALANCE_EVENT));
+  }
+  return { success, points, errorMessage: success ? '' : (result.errorMessage || DEFAULT_ERROR) };
+}
+
+/**
+ * How many offers are available to the member: the number on the bell's Available Offers popup
+ * and on the Coupons link. The offers service is not part of the live endpoints listed above
+ * yet, so only the mock mode answers (mocks/rewards-offers.json; `?offers=5` sets the count in
+ * a preview); a live call fails and the header shows no count. When the live endpoint is known,
+ * only this function changes: the header keeps asking for `{ count }`.
+ * @returns {Promise<{count: number}>}
+ */
+export async function availableOffers() {
+  if (mode() === 'live') throw new Error('offers service is not available');
+  const forced = previewParam('offers');
+  if (forced !== null && forced.trim() !== '' && Number.isFinite(Number(forced))) {
+    return { count: Math.max(0, Math.floor(Number(forced))) };
+  }
+  const data = await loadMock('rewards-offers.json');
+  return { count: Math.max(0, Math.floor(Number(data?.offersResult?.count) || 0)) };
+}
+
+/**
+ * Reads the code from a photo of a pack (camera scan).
+ * @param {Blob} image
+ * @returns {Promise<{success: boolean, code: string}>}
+ */
+export async function scanCode(image) {
+  if (mode() === 'live') liveCodeUnavailable(image);
+  const data = await loadMock('rewards-code-scan.json');
+  const result = data?.scanResult || {};
+  return { success: Boolean(result.success), code: String(result.code ?? '') };
+}
+
 /**
  * Redeems a reward value: one request for every reward type, as on the live site (the service
  * fulfils it by type). It never rejects: a failure says why in `kind`. When points may have

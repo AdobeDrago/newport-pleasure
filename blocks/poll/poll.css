@@ -1,48 +1,56 @@
+/* Image poll, matched to the live lounge article poll (cmp-poll) */
 .poll {
   text-align: center;
 }
 
-/* points message: gold text on the left */
+/* "Earn +25 Pts": gold gradient text, spaced like the live .lplus-member__content;
+   sized to the text so the gradient runs across the words, as on live */
 .poll .poll-points {
-  margin: 0;
-  padding: 20px 9px 24px;
+  width: fit-content;
+  margin: 0 var(--newport-system-spacing-inset-narrow, 9px);
+  padding: var(--newport-system-spacing-gap-field, 20px) 0 var(--newport-system-spacing-gap-comfortable, 24px);
   background: linear-gradient(90deg, #ca9a36 43.48%, #ffe592);
-  /* stylelint-disable-next-line property-no-vendor-prefix -- Safari still needs it for text */
+  /* stylelint-disable-next-line property-no-vendor-prefix -- Safari still needs the prefix for text clipping */
   -webkit-background-clip: text;
   background-clip: text;
   color: transparent;
-  font-size: 20px;
-  font-weight: 700;
-  line-height: 22.4px;
+  font-family: var(--newport-system-typography-copy-font-family, "GothamBook", sans-serif);
+  font-size: var(--newport-system-typography-body-medium-font-size, 20px);
+  font-weight: var(--newport-system-typography-heading-font-weight, 900);
+  line-height: var(--newport-system-typography-eyebrow-line-height, 22.4px);
   text-align: left;
 }
 
+/* one question: the live .cmp-poll (margin 40px 0) */
 .poll .poll-question {
-  margin: 40px 0;
+  margin: var(--newport-system-spacing-section-block, 40px) 0;
 }
 
+/* the live .cmp-poll__question sits 15px in from the column on each side */
 .poll .poll-question-text {
-  margin: 0;
-  padding: 0 15px 13px;
-  font-size: 28px;
-  line-height: 32px;
+  margin: 0 var(--newport-system-spacing-inset-field, 15px);
+  padding: 0 0 var(--newport-system-spacing-gap-close, 13px);
+  font-size: var(--newport-system-typography-subheading-font-size-desktop, 28px);
+  line-height: var(--newport-system-typography-prose-line-height-mobile, 32px);
   text-align: center;
 }
 
+/* answers: a centered row of half-width (mobile) or quarter-width (768px+) columns */
 .poll .poll-options {
   display: flex;
   flex-wrap: wrap;
   justify-content: center;
-  margin: 0 -15px 15px;
+  margin: 0 0 var(--newport-system-spacing-inset-field, 15px);
 }
 
 .poll .poll-option {
   position: relative;
   box-sizing: border-box;
   display: block;
-  width: 177px;
-  margin: 5px 0;
-  padding: 0 5px;
+  flex: 0 0 50%;
+  max-width: 50%;
+  margin: var(--newport-system-spacing-gap-minimal, 5px) 0;
+  padding: 0 var(--newport-system-spacing-gap-minimal, 5px);
   cursor: pointer;
   line-height: 0;
 }
@@ -60,17 +68,18 @@
 }
 
 .poll .poll-option:focus-within img {
-  outline: 2px solid #fff;
+  outline: var(--newport-system-border-width-focus, 2px) solid var(--newport-system-color-text-primary, #fff);
 }
 
-@media (width >= 576px) {
+@media (width >= 768px) {
   .poll .poll-question-text {
-    line-height: 36px;
+    line-height: var(--newport-system-typography-lead-line-height-desktop, 36px);
   }
 
   .poll .poll-option {
-    width: 211px;
-    margin: 10px 0;
-    padding: 0 10px;
+    flex-basis: 25%;
+    max-width: 25%;
+    margin: var(--newport-system-spacing-gap-snug, 10px) 0;
+    padding: 0 var(--newport-system-spacing-gap-snug, 10px);
   }
 }

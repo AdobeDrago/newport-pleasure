@@ -1,0 +1,255 @@
+/* gallery: values measured from the live UGC contest gallery (stage, prompt-one).
+   Design values come from design/tokens.css; card geometry stays literal. */
+main > .section:has(> div > .gallery) > div {
+  max-width: none;
+  padding: 0;
+}
+
+.gallery {
+  box-sizing: border-box;
+  max-width: 1200px;
+  margin: 0 auto;
+  padding: 0 var(--newport-system-spacing-gap-default, 16px);
+  color: var(--newport-system-color-text-primary, #fff);
+  font-family: var(--newport-system-typography-body-font-family, sans-serif);
+}
+
+.gallery .gallery-controls {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--newport-system-spacing-gap-default, 16px);
+}
+
+.gallery .gallery-state {
+  position: relative;
+  display: flex;
+  align-items: center;
+  gap: var(--newport-system-spacing-gap-snug, 10px);
+  font-size: 18px;
+  text-transform: uppercase;
+}
+
+.gallery .gallery-state-toggle,
+.gallery .gallery-sort-toggle {
+  display: inline-flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--newport-system-spacing-gap-snug, 10px);
+  box-sizing: border-box;
+  height: 47px;
+  padding: 0 20px;
+  border: 1px solid var(--newport-system-color-brand-secondary, #00b140);
+  border-radius: 24px;
+  background: none;
+  color: inherit;
+  font-family: inherit;
+  font-size: 18px;
+  text-transform: uppercase;
+  cursor: pointer;
+}
+
+.gallery .gallery-state-toggle {
+  min-width: 240px;
+}
+
+.gallery .gallery-sort-toggle {
+  border-color: var(--newport-system-color-text-primary, #fff);
+  font-family: var(--newport-system-typography-emphasis-font-family, sans-serif);
+}
+
+.gallery .gallery-chevron {
+  width: 8px;
+  height: 8px;
+  border: solid currentcolor;
+  border-width: 0 2px 2px 0;
+  transform: translateY(-2px) rotate(45deg);
+}
+
+.gallery .gallery-state-panel,
+.gallery .gallery-sort-options {
+  position: absolute;
+  z-index: 2;
+  box-sizing: border-box;
+  margin: 4px 0 0;
+  border: 1px solid var(--newport-system-color-brand-secondary, #00b140);
+  background: var(--newport-system-color-surface-default, #000);
+}
+
+.gallery .gallery-state-panel {
+  top: 100%;
+  right: 0;
+  left: 0;
+  padding: 8px 0;
+}
+
+.gallery .gallery-state-options {
+  max-height: 240px;
+  margin: 0;
+  padding: 0;
+  overflow-y: auto;
+  list-style: none;
+}
+
+.gallery .gallery-state-options label {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 8px 20px;
+  font-size: 16px;
+  cursor: pointer;
+}
+
+.gallery .gallery-state-apply {
+  display: block;
+  margin: 8px 20px 0;
+  padding: 8px 24px;
+  border: 0;
+  background: var(--newport-system-color-brand-primary, #ff6a13);
+  color: inherit;
+  font-family: inherit;
+  text-transform: uppercase;
+  cursor: pointer;
+}
+
+.gallery .gallery-sort {
+  position: relative;
+}
+
+.gallery .gallery-sort-options {
+  top: 100%;
+  right: 0;
+  min-width: 100%;
+  padding: 8px 0;
+  list-style: none;
+  white-space: nowrap;
+}
+
+.gallery .gallery-sort-options li {
+  padding: 8px 20px;
+  cursor: pointer;
+}
+
+.gallery .gallery-sort-options li.is-active {
+  color: var(--newport-system-color-brand-secondary, #00b140);
+}
+
+.gallery [hidden] {
+  display: none;
+}
+
+.gallery .gallery-list {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 0 40px;
+  margin: 37px 0 0;
+  padding: 0;
+  list-style: none;
+}
+
+.gallery .gallery-item {
+  width: 280px;
+  max-width: 100%;
+  margin: 0 0 60px;
+}
+
+.gallery .gallery-image {
+  aspect-ratio: 1;
+  overflow: hidden;
+}
+
+.gallery .gallery-image img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.gallery .gallery-counts {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-top: 8px;
+}
+
+.gallery .gallery-count {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  border: 0;
+  padding: 0;
+  background: none;
+  color: inherit;
+  font-family: var(--newport-system-typography-emphasis-font-family, sans-serif);
+  font-size: 15px;
+  cursor: pointer;
+}
+
+.gallery .gallery-count .ugc-icon {
+  font-size: 22px;
+}
+
+.gallery .gallery-like[aria-pressed='true'] .ugc-icon {
+  color: var(--newport-system-color-brand-secondary, #00b140);
+}
+
+.gallery .gallery-title {
+  margin-top: 24px;
+  font-family: 'Helvetica Neue', Helvetica, Arial, sans-serif;
+  font-size: 12px;
+  line-height: 21px;
+}
+
+.gallery .gallery-name {
+  margin: 8px 0 0;
+  font-family: inherit;
+  font-size: 16px;
+  font-weight: 400;
+  letter-spacing: normal;
+  line-height: 20px;
+  text-transform: uppercase;
+}
+
+.gallery .gallery-location {
+  display: block;
+  font-size: 16px;
+  line-height: 20px;
+  text-transform: uppercase;
+}
+
+.gallery .gallery-description {
+  margin: 16px 0 0;
+  font-size: 16px;
+  line-height: 18px;
+  overflow-wrap: anywhere;
+}
+
+.gallery .gallery-empty {
+  padding: 40px 0;
+  text-align: center;
+}
+
+.gallery .gallery-sentinel {
+  height: 1px;
+}
+
+.gallery button:focus-visible,
+.gallery .gallery-sort-options li:focus-visible {
+  outline: 2px solid var(--newport-system-color-text-primary, #fff);
+  outline-offset: 4px;
+}
+
+@media (width < 576px) {
+  .gallery .gallery-controls {
+    flex-wrap: wrap;
+  }
+
+  .gallery .gallery-state-toggle {
+    min-width: 0;
+  }
+
+  .gallery .gallery-item {
+    width: 100%;
+  }
+}

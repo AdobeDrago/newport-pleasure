@@ -7,32 +7,51 @@ main > .section:has(.article-header-wrapper) {
   margin: 0;
 }
 
+/* values measured from the Lounge article header (.cmp-enhanced-article-header) */
 .article-header {
   position: relative;
+  max-width: 1920px;
+  margin: 0 auto;
   text-align: center;
 }
 
-/* Lounge logo: stacked on mobile, behind the content on desktop */
-.article-header .article-header-logo,
-.article-header .article-header-logo img {
+/* Lounge logo: a 145px band above the headline on small screens, behind the headline from 768px.
+   The artwork is centred on the band and may overflow it. */
+.article-header .article-header-logo {
+  position: relative;
   display: block;
+  min-height: 145px;
+}
+
+.article-header .article-header-logo img {
+  position: absolute;
+  top: 50%;
+  left: 50%;
   width: 100%;
-  height: 145px;
+  height: auto;
+  min-height: 100%;
   object-fit: cover;
+  transform: translate(-50%, -50%);
 }
 
 .article-header .article-header-content {
+  position: relative;
+  box-sizing: border-box;
+  width: 100%;
+  max-width: 1000px;
   margin: 0 auto;
 }
 
 .article-header h1 {
-  margin: 0;
-  padding: 0 16px 30px;
-  font-family: var(--button-font-family);
-  font-size: 23px;
-  font-weight: 400;
+  margin: 0 16px;
+  padding: 0 0 30px;
+  color: var(--newport-system-color-text-primary, #fff);
+  font-family: var(--newport-system-typography-action-font-family, "Druk Wide Bold", druk-wide-fallback, sans-serif);
+  font-size: var(--newport-system-typography-intro-font-size, 23px);
+  font-weight: var(--newport-system-typography-body-font-weight, 400);
   line-height: 27px;
-  letter-spacing: 0.48px;
+  letter-spacing: var(--newport-system-typography-body-letter-spacing-mobile, 0.48px);
+  text-transform: uppercase;
 }
 
 .article-header .article-header-image picture,
@@ -42,44 +61,122 @@ main > .section:has(.article-header-wrapper) {
   height: auto;
 }
 
-/* the previous / next bar only shows on desktop */
+/* content toolbar: live lays it out on a 12-column grid. Previous / next take 2 columns,
+   like / comments 4 columns (2 from 768px), each centred in its column inside 15px gutters */
 .article-header .article-header-bar {
+  display: grid;
+  grid-template-columns: 16.6667% 33.3333% 33.3333% 16.6667%;
+  align-items: center;
+  justify-content: center;
+  box-sizing: border-box;
+  height: var(--newport-system-size-bar-height, 60px);
+}
+
+.article-header .article-header-previous { order: 1; }
+.article-header .article-header-likes { order: 2; position: relative; }
+.article-header .article-header-comments { order: 3; }
+.article-header .article-header-next { order: 4; flex-direction: row-reverse; }
+
+.article-header .article-header-arrow,
+.article-header .article-header-stat {
+  display: inline-flex;
+  justify-self: safe center;
+  align-items: center;
+  margin: 0 var(--newport-system-spacing-inset-field, 15px);
+  gap: var(--newport-system-spacing-gap-snug);
+  border: 0;
+  padding: 0;
+  background: none;
+  color: var(--newport-system-color-text-primary);
+  font-family: inherit;
+  font-size: var(--newport-system-typography-control-font-size);
+  font-weight: var(--newport-system-typography-body-font-weight);
+  line-height: var(--newport-system-typography-control-line-height);
+  text-decoration: none;
+  text-transform: uppercase;
+  white-space: nowrap;
+}
+
+.article-header button.article-header-stat {
+  cursor: pointer;
+}
+
+.article-header .article-header-stat .ugc-icon {
+  position: relative;
+  z-index: 1;
+  font-size: 36px;
+}
+
+/* liked: green circle behind the icon */
+.article-header .article-header-likes::before {
+  position: absolute;
+  top: 50%;
+  left: 18px;
+  width: 37px;
+  height: 37px;
+  border-radius: 50%;
+  background-color: var(--newport-system-color-brand-secondary);
+  content: '';
+  transform: translate(-50%, -50%) scale(0);
+  transition: transform var(--newport-system-motion-duration-slow) var(--newport-system-motion-easing-ease);
+}
+
+.article-header .article-header-likes[aria-pressed='true']::before {
+  transform: translate(-50%, -50%) scale(1);
+}
+
+.article-header .article-header-arrow[aria-disabled='true'] {
+  color: var(--newport-system-color-text-disabled);
+  pointer-events: none;
+}
+
+.article-header .article-header-text {
   display: none;
 }
 
-@media (width >= 576px) {
-  .article-header {
-    margin-top: 128px;
-  }
+/* 15px-wide arrow icon, then a space and a 10px margin (17px) before the label */
+.article-header .article-header-arrow {
+  gap: 17px;
+}
 
-  /* the Lounge artwork is a full-width 2.43:1 banner (1050px tall at 2554px wide) that starts
-     97px above the nav bar's bottom edge, so the header covers its top edge as on the source */
+.article-header .article-header-arrow::before {
+  width: 11px;
+  height: 11px;
+  margin-inline: 1px;
+  border: solid currentcolor;
+  border-width: 0 0 var(--newport-system-border-width-default) var(--newport-system-border-width-default);
+  content: '';
+  transform: rotate(45deg);
+}
+
+.article-header .article-header-next::before {
+  transform: rotate(-135deg);
+}
+
+.article-header .article-header-arrow:focus-visible,
+.article-header .article-header-stat:focus-visible {
+  outline: var(--newport-system-border-width-default) solid var(--newport-system-color-text-primary);
+  outline-offset: 4px;
+}
+
+/* from 768px: the logo sits behind the headline, the image gets a dark frame and the bar turns black */
+@media (width >= 768px) {
   .article-header .article-header-logo {
     position: absolute;
-    top: -225px;
+    top: 0;
     left: 0;
-    height: auto;
-    aspect-ratio: 1440 / 592;
-    overflow: hidden;
-  }
-
-  .article-header .article-header-logo img {
-    height: 100%;
-    object-fit: cover;
+    width: 100%;
+    min-height: 600px;
   }
 
   .article-header .article-header-content {
-    position: relative;
-    box-sizing: border-box;
-    width: 850px;
-    max-width: 100%;
+    max-width: 850px;
     padding-top: 168px;
   }
 
   .article-header h1 {
+    margin: 0;
     padding: 0 0 20px;
-    font-size: 40px;
-    line-height: 64px;
     letter-spacing: 0.8px;
   }
 
@@ -93,47 +190,42 @@ main > .section:has(.article-header-wrapper) {
   }
 
   .article-header .article-header-bar {
-    display: flex;
-    align-items: center;
+    grid-template-columns: repeat(4, 16.6667%);
+    background-color: var(--newport-system-color-surface-default, #000);
+  }
+
+  .article-header .article-header-text {
+    display: inline;
+  }
+
+  /* it's arrow links sit 3px below the bar's centre line */
+  .article-header .article-header-arrow {
+    position: relative;
+    top: 3px;
+  }
+}
+
+/* it keeps its small-screen logo band, headline size and centred bar up to and including 768px */
+@media (width <= 768px) {
+  .article-header .article-header-logo {
+    min-height: 145px;
+  }
+}
+
+@media (width > 768px) {
+  .article-header h1 {
+    font-size: 40px;
+    line-height: 64px;
+  }
+
+  .article-header .article-header-bar {
     justify-content: space-between;
-    box-sizing: border-box;
-    height: 60px;
-    padding: 0 15px;
-    background-color: #000;
   }
+}
 
-  .article-header .article-header-bar a:any-link {
-    display: inline-flex;
-    align-items: center;
-    gap: 17px;
-    color: #fff;
-    font-size: 20px;
-    font-weight: 400;
-    line-height: 20px;
-    text-decoration: none;
-    text-transform: uppercase;
-  }
-
-  .article-header .article-header-previous {
-    margin-right: auto;
-  }
-
-  .article-header .article-header-next {
-    margin-left: auto;
-    flex-direction: row-reverse;
-  }
-
-  /* chevron arrows */
-  .article-header .article-header-bar a::before {
-    width: 11px;
-    height: 11px;
-    border: solid #fff;
-    border-width: 0 0 2px 2px;
-    content: '';
-    transform: rotate(45deg);
-  }
-
-  .article-header .article-header-bar .article-header-next::before {
-    transform: rotate(-135deg);
+@media (width >= 1920px) {
+  .article-header {
+    max-width: none;
+    margin-top: 5%;
   }
 }

@@ -1,0 +1,71 @@
+{
+  "_note": "Mock UGC contest gallery entries for local and preview pages. Fields follow the live gallery cards on /secure/promotions/fysp/ugc-contest/prompt-one (stage). Sample data.",
+  "data": [
+    {
+      "id": "1705966",
+      "name": "JOE W",
+      "location": "FRISCO, TX",
+      "state": "Texas",
+      "description": "HEIC",
+      "likes": 3,
+      "comments": 1,
+      "image": "https://d3bgfg8rwxznw4.cloudfront.net/NEWPORT/2026/fyspUGCgallery/37562128_Tue Jul 21 18:27:20 UTC 2026_c4869cf7_0b15_41e7_ab70_d38a12e597f3.jpeg",
+      "date": "2026-07-21"
+    },
+    {
+      "id": "1705965",
+      "name": "OHIO R",
+      "location": "VIRGINIA BEACH, VA",
+      "state": "Virginia",
+      "description": "Because it is heic",
+      "likes": 1,
+      "comments": 0,
+      "image": "https://d3bgfg8rwxznw4.cloudfront.net/NEWPORT/2026/fyspUGCgallery/37020959_Tue Jul 21 18:25:08 UTC 2026_c4869cf7_0b15_41e7_ab70_d38a12e597f3.jpeg",
+      "date": "2026-07-21"
+    },
+    {
+      "id": "1705794",
+      "name": "NESA Z",
+      "location": "FREMONT, CA",
+      "state": "California",
+      "description": "regression is going on",
+      "likes": 0,
+      "comments": 0,
+      "image": "https://d3bgfg8rwxznw4.cloudfront.net/NEWPORT/2026/fyspUGCgallery/37568166_Thu Jul 16 12:32:44 UTC 2026_wallpaper_1280x1024.png",
+      "date": "2026-07-16"
+    },
+    {
+      "id": "1705607",
+      "name": "ANGIE W",
+      "location": "DENVER, CO",
+      "state": "Colorado",
+      "description": "Reno, Nevada.",
+      "likes": 0,
+      "comments": 0,
+      "image": "https://d3bgfg8rwxznw4.cloudfront.net/NEWPORT/2026/fyspUGCgallery/37021367_Fri Jul 10 18:54:43 UTC 2026_2720_LS_Reno_BL5I2375_HR_m.png",
+      "date": "2026-07-10"
+    },
+    {
+      "id": "1705387",
+      "name": "LUSSY T",
+      "location": "WHEELER, AR",
+      "state": "Arkansas",
+      "description": "testing it for stage regression",
+      "likes": 1,
+      "comments": 0,
+      "image": "https://d3bgfg8rwxznw4.cloudfront.net/NEWPORT/2026/fyspUGCgallery/37568162_Thu Jul 09 09:04:22 UTC 2026_wallpaper_1280x1024.png",
+      "date": "2026-07-09"
+    },
+    {
+      "id": "1705375",
+      "name": "ANNABEL D",
+      "location": "ARVADA, CO",
+      "state": "Colorado",
+      "description": "Beach day with the dog.",
+      "likes": 1,
+      "comments": 0,
+      "image": "https://d3bgfg8rwxznw4.cloudfront.net/NEWPORT/2026/fyspUGCgallery/37031199_Thu Jul 09 06:58:11 UTC 2026_wallpaper_1280x1024.png",
+      "date": "2026-07-09"
+    }
+  ]
+}

@@ -1,31 +1,41 @@
-/* related-articles: design values come from design/tokens.css (shared system tokens);
-   the container width, image geometry and one-off line-heights / offsets stay literal */
+/* related-articles: matched to the live lounge article's cmp-related-articles.
+   Design values come from design/tokens.css (shared system tokens); the container width,
+   image and button geometry and the column percentages stay literal */
 .related-articles {
   max-width: 1050px;
   margin: 0 auto;
-  text-align: left;
-}
-
-.related-articles .related-articles-heading {
-  margin: 22px 0;
-  color: var(--newport-system-color-text-primary);
-  font-size: var(--newport-system-typography-subheading-font-size-mobile);
-  line-height: 36px;
   text-align: center;
 }
 
+.related-articles .related-articles-heading {
+  margin: var(--newport-system-spacing-gap-wide, 22px) 0;
+  color: var(--newport-system-color-text-primary, #fff);
+  font-family: var(--newport-system-typography-action-font-family, "Druk Wide Bold", druk-wide-fallback, sans-serif);
+  font-size: var(--newport-system-typography-section-title-font-size-mobile, 30px);
+  font-weight: var(--newport-system-typography-heading-font-weight, 900);
+  letter-spacing: inherit;
+  line-height: var(--newport-system-typography-link-line-height, 36px);
+  text-align: center;
+}
+
+/* one column, two from 768px, three from 992px */
 .related-articles .related-articles-list {
-  display: grid;
-  grid-template-columns: minmax(0, 1fr);
-  gap: var(--newport-system-spacing-inset-panel) var(--newport-system-spacing-gap-field);
+  display: flex;
+  flex-wrap: wrap;
   margin: 0;
   padding: 0;
   list-style: none;
 }
 
+/* the live .teaser (0 10px) + .article-teaser__content (margin 16px 0, padding 10px 15px) */
 .related-articles .related-articles-item {
   display: flex;
+  flex: 0 0 100%;
   flex-direction: column;
+  box-sizing: border-box;
+  max-width: 100%;
+  margin: 0 0 var(--newport-system-spacing-inset-panel, 25px);
+  padding: var(--newport-system-spacing-inset-roomy, 26px) var(--newport-system-spacing-inset-panel, 25px);
 }
 
 /* square thumbnail */
@@ -43,45 +53,51 @@
   object-fit: cover;
 }
 
+/* the live page renders the like / comment counts hidden; the row keeps its 5px offset */
 .related-articles .related-articles-counts {
   display: flex;
   justify-content: space-between;
-  margin-top: 5px;
+  margin-top: var(--newport-system-spacing-gap-minimal, 5px);
 }
 
 .related-articles .related-articles-count {
-  display: flex;
+  display: none;
   align-items: center;
-  gap: 6px;
-  margin: 0 var(--newport-system-spacing-inset-field) 0 0;
-  color: var(--newport-system-color-text-primary);
-  font-size: var(--newport-system-typography-label-font-size);
-  font-weight: var(--newport-system-typography-emphasis-font-weight);
-  line-height: 21px;
+  gap: var(--newport-system-spacing-gap-slim, 6px);
+  margin: 0 var(--newport-system-spacing-inset-field, 15px) 0 0;
+  color: var(--newport-system-color-text-primary, #fff);
+  font-size: var(--newport-system-typography-label-font-size, 14px);
+  font-weight: var(--newport-system-typography-emphasis-font-weight, 700);
+  line-height: var(--newport-system-typography-copy-line-height, 21px);
 }
 
 .related-articles .related-articles-count .ugc-icon {
-  font-size: 24px;
+  font-size: var(--newport-system-typography-body-large-font-size-desktop, 24px);
 }
 
 .related-articles .related-articles-body {
   display: flex;
   flex: 1;
   flex-direction: column;
-  gap: var(--newport-system-spacing-inset-field);
+  justify-content: space-between;
+  gap: var(--newport-system-spacing-inset-field, 15px);
 }
 
 .related-articles .related-articles-title {
-  margin: var(--newport-system-spacing-inset-field) 0 5px;
-  font-family: var(--newport-system-typography-action-font-family);
-  font-size: var(--newport-system-typography-title-small-font-size-mobile);
-  font-weight: var(--newport-system-typography-body-font-weight);
-  line-height: 32px;
+  min-height: var(--newport-system-spacing-inset-comfortable, 32px);
+  margin: var(--newport-system-spacing-inset-field, 15px) 0 var(--newport-system-spacing-gap-minimal, 5px);
+  font-family: var(--newport-system-typography-action-font-family, "Druk Wide Bold", druk-wide-fallback, sans-serif);
+  font-size: var(--newport-system-typography-teaser-title-font-size-compact, 20.8px);
+  font-weight: var(--newport-system-typography-heading-font-weight, 900);
+  letter-spacing: inherit;
+  line-height: normal;
   text-align: center;
 }
 
 .related-articles .related-articles-title a:any-link {
-  color: var(--newport-system-color-text-primary);
+  color: var(--newport-system-color-text-primary, #fff);
+  font-weight: inherit;
+  letter-spacing: inherit;
   text-decoration: none;
 }
 
@@ -92,43 +108,79 @@
 
 .related-articles .related-articles-description {
   flex: 1;
-  margin: 0;
-  font-size: var(--newport-system-typography-body-large-font-size-mobile);
-  line-height: 25px;
+  min-height: 50px;
+  margin: 0 0 var(--newport-system-spacing-gap-hairline, 4px);
+  font-size: var(--newport-system-typography-body-large-font-size-mobile, 18px);
+  line-height: var(--newport-system-typography-alert-line-height, 25px);
   text-align: center;
 }
 
 .related-articles .related-articles-cta {
+  display: flex;
+  justify-content: center;
   margin: 0;
-  text-align: center;
+}
+
+/* the live .article-teaser__action-link: 240px minimum, 5px transparent border */
+.related-articles .related-articles-cta .button {
+  display: inline-flex;
+  align-items: center;
+  justify-content: space-around;
+  box-sizing: border-box;
+  min-width: 240px;
+  max-width: 325px;
+  height: var(--newport-system-size-control-button-height, 60px);
+  margin: 0;
+  padding: 0 var(--newport-system-spacing-inset-panel, 25px);
+  border: var(--newport-system-border-width-emphasis, 5px) solid transparent;
+  border-radius: var(--newport-system-shape-radius-control, 10px);
+  background: var(--newport-system-color-action-primary-background-default, #ff5000);
+  background-clip: border-box;
+}
+
+.related-articles .related-articles-cta .button:hover,
+.related-articles .related-articles-cta .button:focus-visible {
+  border-color: var(--newport-system-color-action-primary-ring, #cb360080);
+  background-color: var(--newport-system-color-action-primary-background-hover, #cb3600);
+  background-clip: padding-box;
 }
 
 @media (width >= 768px) {
   .related-articles .related-articles-heading {
-    font-size: var(--newport-system-typography-subheading-font-size-desktop);
+    font-size: var(--newport-system-typography-section-title-font-size-desktop, 28px);
     line-height: 100%;
   }
 
   .related-articles .related-articles-list {
-    grid-template-columns: repeat(2, minmax(0, 1fr));
-    padding: 0 var(--newport-system-spacing-inset-field);
+    padding: 0 var(--newport-system-spacing-inset-field, 15px);
+  }
+
+  .related-articles .related-articles-item {
+    flex-basis: 50%;
+    max-width: 50%;
   }
 
   .related-articles .related-articles-title {
-    font-size: var(--newport-system-typography-title-small-font-size-desktop);
-    line-height: 36px;
+    min-height: 28px;
     text-align: left;
   }
 
   .related-articles .related-articles-description {
-    font-size: var(--newport-system-typography-body-large-font-size-desktop);
-    line-height: 29px;
+    min-height: 65px;
+    font-size: var(--newport-system-typography-body-large-font-size-desktop, 24px);
+    letter-spacing: 0;
+    line-height: var(--newport-system-typography-teaser-copy-line-height-desktop, 29px);
     text-align: left;
   }
 }
 
 @media (width >= 992px) {
   .related-articles .related-articles-list {
-    grid-template-columns: repeat(3, minmax(0, 1fr));
+    flex-wrap: nowrap;
+  }
+
+  .related-articles .related-articles-item {
+    flex-basis: 33.3333%;
+    max-width: 33.3333%;
   }
 }

@@ -651,6 +651,19 @@ main > .section.lounge-comments {
   text-align: center;
 }
 
+/* the live lounge article tracks text at .02em of its 24px mobile body size */
+@media (width < 768px) {
+  main > .section.lounge-article,
+  main > .section.lounge-comments {
+    letter-spacing: var(--newport-system-typography-body-letter-spacing-mobile, 0.48px);
+  }
+}
+
+main > .section.lounge-comments .comments-date,
+main > .section.lounge-comments .comments-text {
+  text-align: left;
+}
+
 /* Lounge articles show the comments on the page's felt background, not the black panel
    the comments block draws elsewhere (the dropdown menus keep theirs) */
 main > .section.lounge-comments .comments,
@@ -658,8 +671,199 @@ main > .section.lounge-comments .comments .comments-toggle {
   background: transparent;
 }
 
+/* Lounge comments: the live lounge article's cmp-comments (the leaderboard keeps the block's own look).
+   Avatar and button dimensions are geometry and stay literal. */
+main > .section.lounge-comments .comments {
+  padding-top: var(--newport-system-spacing-section-spacious, 71px);
+  padding-bottom: var(--newport-system-spacing-section-snug, 45px);
+}
+
+main > .section.lounge-comments .comments .comments-body {
+  text-align: left;
+}
+
+/* 90px under the last comment (its 40px margin collapses into this one), as on the live page */
+main > .section.lounge-comments .comments .comments-more {
+  margin-top: calc(var(--newport-system-spacing-section-block, 40px) + var(--newport-system-spacing-inset-panel-wide, 50px));
+  letter-spacing: inherit;
+  line-height: var(--newport-system-typography-prose-line-height-mobile, 32px);
+}
+
+main > .section.lounge-comments .comments .comments-compose-user {
+  gap: var(--newport-system-spacing-gap-cozy, 11px);
+}
+
+main > .section.lounge-comments .comments .comments-avatar {
+  width: 40px;
+  height: 40px;
+  margin-right: 0;
+}
+
+main > .section.lounge-comments .comments .comments-head {
+  display: block;
+  line-height: normal;
+}
+
+main > .section.lounge-comments .comments .comments-name,
+main > .section.lounge-comments .comments .comments-location {
+  font-family: var(--newport-system-typography-emphasis-font-family, "Gotham Bold", gotham-book-fallback, sans-serif);
+  font-size: var(--newport-system-typography-label-font-size, 14px);
+  font-weight: var(--newport-system-typography-emphasis-font-weight, 700);
+  line-height: normal;
+}
+
+main > .section.lounge-comments .comments .comments-name {
+  padding-right: var(--newport-system-spacing-gap-snug, 10px);
+}
+
+main > .section.lounge-comments .comments .comments-form {
+  margin-top: var(--newport-system-spacing-gap-generous, 21px);
+}
+
+main > .section.lounge-comments .comments .comments-input {
+  height: 178px;
+  min-height: 178px;
+  padding: var(--newport-system-spacing-inset-medium, 18px) var(--newport-system-spacing-inset-icon, 55px) var(--newport-system-spacing-inset-medium, 18px) var(--newport-system-spacing-gap-close, 13px);
+  border-color: var(--newport-system-color-border-control, #767676);
+  border-radius: var(--newport-system-shape-radius-field, 15px);
+  font-size: var(--newport-system-typography-body-font-size, 16px);
+  line-height: var(--newport-system-typography-prose-line-height-mobile, 32px);
+  resize: none;
+}
+
+main > .section.lounge-comments .comments .comments-counter {
+  margin: var(--newport-system-spacing-gap-cozy, 11px) 0 0;
+  font-family: var(--newport-system-typography-emphasis-font-family, "Gotham Bold", gotham-book-fallback, sans-serif);
+}
+
+main > .section.lounge-comments .comments .comments-share {
+  display: inline-flex;
+  align-items: center;
+  justify-content: space-around;
+  box-sizing: border-box;
+  min-width: 240px;
+  max-width: 325px;
+  height: var(--newport-system-size-control-button-height, 60px);
+  padding: 0 var(--newport-system-spacing-inset-panel, 25px);
+  border: var(--newport-system-border-width-emphasis, 5px) solid transparent;
+  border-radius: var(--newport-system-shape-radius-control, 10px);
+  background-clip: border-box;
+  font-family: var(--newport-system-typography-action-font-family, "Druk Wide Bold", druk-wide-fallback, sans-serif);
+  font-size: var(--newport-system-typography-action-font-size, 18px);
+  font-weight: var(--newport-system-typography-action-font-weight, 400);
+  letter-spacing: var(--newport-system-typography-action-letter-spacing, 0.42px);
+  line-height: var(--newport-system-typography-action-line-height, 18px);
+}
+
+main > .section.lounge-comments .comments .comments-share:disabled {
+  border: 0;
+  background: var(--newport-system-color-action-secondary-background, #afafaf);
+  color: var(--newport-system-color-text-primary, #fff);
+}
+
+main > .section.lounge-comments .comments .comments-share:hover:not(:disabled) {
+  border-color: var(--newport-system-color-action-primary-ring, #cb360080);
+  background-color: var(--newport-system-color-action-primary-background-hover, #cb3600);
+  background-clip: padding-box;
+}
+
+main > .section.lounge-comments .comments .comments-guidelines {
+  align-self: stretch;
+  font-family: var(--newport-system-typography-emphasis-font-family, "Gotham Bold", gotham-book-fallback, sans-serif);
+  font-weight: var(--newport-system-typography-body-font-weight, 400);
+  letter-spacing: 0;
+  line-height: var(--newport-system-typography-copy-line-height, 21px);
+  text-align: center;
+}
+
+main > .section.lounge-comments .comments .comments-item {
+  grid-template-columns: 40px minmax(0, 1fr);
+  gap: var(--newport-system-spacing-gap-snug, 10px);
+  margin-bottom: var(--newport-system-spacing-section-block, 40px);
+  padding: 0;
+}
+
+main > .section.lounge-comments .comments .comments-date {
+  font-family: var(--newport-system-typography-emphasis-font-family, "Gotham Bold", gotham-book-fallback, sans-serif);
+  font-weight: var(--newport-system-typography-copy-font-weight, 325);
+  color: var(--newport-system-color-text-primary, #fff);
+  letter-spacing: 0.04em;
+  line-height: var(--newport-system-typography-copy-line-height, 21px);
+}
+
+main > .section.lounge-comments .comments .comments-text {
+  margin: 0 0 var(--newport-system-spacing-inset-field, 15px);
+  padding-top: var(--newport-system-spacing-gap-moderate, 17px);
+  font-weight: var(--newport-system-typography-copy-font-weight, 325);
+  letter-spacing: 0;
+  line-height: var(--newport-system-typography-copy-line-height, 21px);
+}
+
+main > .section.lounge-comments .comments .comments-actions {
+  align-items: stretch;
+  margin: 0;
+  line-height: var(--newport-system-typography-meta-line-height-mobile, 28px);
+}
+
+main > .section.lounge-comments .comments .comments-likes {
+  gap: var(--newport-system-spacing-inset-label, 3px);
+  font-size: var(--newport-system-typography-label-font-size, 14px);
+  font-weight: var(--newport-system-typography-emphasis-font-weight, 700);
+  letter-spacing: 0;
+  line-height: inherit;
+}
+
+main > .section.lounge-comments .comments .comments-likes::before {
+  width: 19px;
+  height: 19px;
+}
+
+main > .section.lounge-comments .comments .comments-reply {
+  font-weight: var(--newport-system-typography-emphasis-font-weight, 700);
+}
+
+@media (width >= 768px) {
+  main > .section.lounge-comments .comments .comments-avatar {
+    width: 46px;
+    height: 46px;
+  }
+
+  main > .section.lounge-comments .comments .comments-item {
+    grid-template-columns: 46px minmax(0, 1fr);
+    gap: var(--newport-system-spacing-gap-snug, 10px);
+  }
+
+  main > .section.lounge-comments .comments .comments-name {
+    font-size: var(--newport-system-typography-body-large-font-size-mobile, 18px);
+  }
+
+  main > .section.lounge-comments .comments .comments-location {
+    font-size: var(--newport-system-typography-body-font-size, 16px);
+  }
+
+  main > .section.lounge-comments .comments .comments-input {
+    font-size: var(--newport-system-typography-input-font-size, 18px);
+    line-height: var(--newport-system-typography-lead-line-height-desktop, 36px);
+  }
+
+  main > .section.lounge-comments .comments .comments-actions,
+  main > .section.lounge-comments .comments .comments-more {
+    line-height: var(--newport-system-typography-link-line-height, 36px);
+  }
+
+  main > .section.lounge-comments .comments .comments-likes {
+    font-size: var(--newport-system-typography-body-large-font-size-mobile, 18px);
+  }
+
+  main > .section.lounge-comments .comments .comments-likes::before {
+    width: 23px;
+    height: 23px;
+  }
+}
+
 /* stylelint-disable-next-line no-descending-specificity -- different sections / exclusive inputs never match the same element */
 main > .section.lounge-comments > .default-content-wrapper {
+  box-sizing: border-box;
   max-width: 925px;
   padding: 0 15px;
 }
@@ -668,14 +872,14 @@ main > .section.lounge-comments h1 {
   margin: 68.5px 0 0;
   color: var(--brand-green);
   font-size: 85px;
+  letter-spacing: inherit;
   line-height: 80px;
-  letter-spacing: 0.48px;
 }
 
 main > .section.lounge-comments > .default-content-wrapper p {
-  margin: 12px 0 0;
-  font-size: 15px;
-  line-height: 18px;
+  margin: 0;
+  font-size: var(--newport-system-typography-body-large-font-size-desktop, 24px);
+  line-height: var(--newport-system-typography-prose-line-height-mobile, 32px);
 }
 
 /* no gap above the first paragraph (the button row keeps its own). In the editor every
@@ -685,19 +889,28 @@ main > .section.rewards-panel > .default-content-wrapper > .prosemirror-editor:f
   margin-top: 0;
 }
 
-@media (width >= 576px) {
+/* the live lounge article keeps its mobile layout up to 767px */
+@media (width >= 768px) {
   main > .section.lounge-article {
     margin-top: 0;
     padding: 50px 40px 56px;
   }
 
   main > .section.lounge-comments h1 {
-    margin-top: 39px;
+    margin-top: var(--newport-system-spacing-heading-offset-tablet, 72.5px);
     font-size: 90px;
   }
+}
 
+@media (width > 768px) {
+  main > .section.lounge-comments h1 {
+    margin-top: var(--newport-system-spacing-heading-offset-desktop, 39.27px);
+  }
+}
+
+@media (width >= 1200px) {
   main > .section.lounge-comments > .default-content-wrapper p {
-    font-size: 18px;
+    font-size: var(--newport-system-typography-subheading-font-size-desktop, 28px);
     line-height: normal;
   }
 }
