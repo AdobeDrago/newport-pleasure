@@ -456,7 +456,9 @@ function decorateOffers(nav, navWrapper, offers) {
   close.type = 'button';
   close.className = 'nav-offers-close';
   close.setAttribute('aria-label', 'Close');
-  panel.append(link, buildCountBadge('nav-offers-count'), close);
+  // the count sits inside the link: a click on the number goes to the offers page as well
+  link.append(buildCountBadge('nav-offers-count'));
+  panel.append(link, close);
   navWrapper.append(panel);
 
   let hideTimer = 0;
@@ -694,6 +696,39 @@ async function decorateRewardsStatus(nav, navWrapper) {
 }
 
 /**
+ * On every screen size the header slides away while the page scrolls down and comes back while
+ * it scrolls up (the class header-hidden moves it, see header.css). It stays in view near the
+ * top of the page, while a menu or panel is open and while it holds the focus.
+ * @param {Element} block The header block element
+ */
+function decorateAutoHide(block) {
+  const header = block.closest('header');
+  if (!header) return;
+  const THRESHOLD = 6; // px of scrolling that count as a direction
+  let lastY = window.scrollY;
+  let ticking = false;
+
+  const busy = () => header.matches(':focus-within, :hover')
+    || block.querySelector('.nav-code-panel:not([hidden]), .nav-rewards-panel:not([hidden]), .nav-offers-panel:not([hidden]), nav[aria-expanded="true"]');
+  const update = () => {
+    ticking = false;
+    const y = Math.max(window.scrollY, 0);
+    const delta = y - lastY;
+    if (Math.abs(delta) < THRESHOLD) return;
+    lastY = y;
+    // near the top the header always shows; otherwise the direction decides
+    const hide = delta > 0 && y > header.offsetHeight && !busy();
+    header.classList.toggle('header-hidden', hide);
+  };
+  const onScroll = () => {
+    if (ticking) return;
+    ticking = true;
+    window.requestAnimationFrame(update);
+  };
+  window.addEventListener('scroll', onScroll, { passive: true });
+}
+
+/**
  * loads and decorates the header: announcement bar and nav
  * @param {Element} block The header block element
  */
@@ -821,4 +856,5 @@ export default async function decorate(block) {
   decorateOffers(nav, navWrapper, offersLink);
   decorateCouponCount(nav);
   decorateRewardsStatus(nav, navWrapper);
+  decorateAutoHide(block);
 }
