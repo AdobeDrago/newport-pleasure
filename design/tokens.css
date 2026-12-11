@@ -652,7 +652,6 @@
   --newport-system-size-code-offers-panel-offset-top: var(--newport-reference-size-115);
   --newport-system-size-code-offers-panel-min-height: var(--newport-reference-size-64);
   --newport-system-size-code-offers-close-size: var(--newport-reference-size-26);
-  --newport-system-size-code-offers-close-line-width: var(--newport-reference-size-24);
   --newport-system-size-code-offers-close-line-height: var(--newport-reference-size-3);
   --newport-system-size-code-panel-width: var(--newport-reference-size-375);
   --newport-system-size-code-offers-panel-width: var(--newport-reference-size-440);
@@ -872,8 +871,8 @@
   --newport-component-header-offers-close-top: var(--newport-system-spacing-gap-slim);
   --newport-component-header-offers-close-right: var(--newport-system-spacing-code-offers-close-right);
   --newport-component-header-offers-close-size: var(--newport-system-size-code-offers-close-size);
-  --newport-component-header-offers-close-line-width: var(--newport-system-size-code-offers-close-line-width);
-  --newport-component-header-offers-close-line-height: var(--newport-system-size-code-offers-close-line-height);
+  --newport-component-header-offers-close-line-width: var(--newport-system-size-header-31);
+  --newport-component-header-offers-close-line-height: var(--newport-system-size-header-4);
   --newport-component-header-code-panel-overlap: var(--newport-system-spacing-code-panel-overlap);
   --newport-component-header-code-panel-right: var(--newport-system-spacing-code-panel-right);
   --newport-component-header-code-panel-width: var(--newport-system-size-code-panel-width);
@@ -963,6 +962,8 @@
   --newport-component-header-nav-font-14: var(--newport-system-typography-label-font-size);
   --newport-component-header-nav-size-25: var(--newport-system-size-header-25);
   --newport-component-header-nav-space-10: var(--newport-system-spacing-gap-snug);
+  --newport-component-header-hide-motion-duration: var(--newport-system-motion-duration-default);
+  --newport-component-header-hide-motion-easing: var(--newport-system-motion-easing-default);
   --newport-component-footer-color: var(--newport-system-color-text-primary);
   --newport-component-footer-band-background: var(--newport-system-color-surface-default);
   --newport-component-footer-band-layer: var(--newport-system-elevation-layer-footer-band);

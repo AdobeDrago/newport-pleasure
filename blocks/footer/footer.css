@@ -13,6 +13,10 @@
   position: relative;
   color: var(--newport-component-footer-color);
   font-family: var(--newport-component-footer-font-family);
+
+  /* thinner strokes on macOS and iOS, as on the live site */
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
 }
 
 /* bright green strip above the band */
@@ -313,7 +317,7 @@
   display: block;
   width: 36px;
   height: 46px;
-  background: url('data:image/svg+xml;utf8,<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 36 46"><g fill="none" stroke="%23fff" stroke-width="3"><rect x="1.5" y="1.5" width="24" height="43" rx="4"/><path d="M1.5 8h24M1.5 34h24"/></g><circle cx="13.5" cy="39.5" r="2" fill="%23fff"/><path fill="%23fff" d="M17 11h17a2 2 0 0 1 2 2v12a2 2 0 0 1-2 2H23l-5 4v-4h-1a2 2 0 0 1-2-2V13a2 2 0 0 1 2-2z"/><g fill="%2300b140"><circle cx="20.5" cy="19" r="1.8"/><circle cx="25.5" cy="19" r="1.8"/><circle cx="30.5" cy="19" r="1.8"/></g></svg>') center / contain no-repeat;
+  background: url('data:image/svg+xml;utf8,<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 35 47"><defs><mask id="m"><rect width="35" height="47" fill="%23fff"/><path d="M18.6 15.1h13.9a1.8 1.8 0 0 1 1.8 1.8v8.6a1.8 1.8 0 0 1-1.8 1.8H24l-4.2 3.5v-3.5h-1.2a1.8 1.8 0 0 1-1.8-1.8v-8.6a1.8 1.8 0 0 1 1.8-1.8z" fill="%23000" stroke="%23000" stroke-width="3.4" stroke-linejoin="round"/></mask></defs><path mask="url(%23m)" fill="%23fff" fill-rule="evenodd" d="M5 0h16.7a5 5 0 0 1 5 5v36.3a5 5 0 0 1-5 5H5a5 5 0 0 1-5-5V5a5 5 0 0 1 5-5zM2.7 7.8v30.5H24V7.8zM9.9 2.8v2h7.1v-2zM13.3 39.7a2.5 2.5 0 1 0 0 5 2.5 2.5 0 1 0 0-5z"/><path fill="%23fff" fill-rule="evenodd" d="M18.6 15.1h13.9a1.8 1.8 0 0 1 1.8 1.8v8.6a1.8 1.8 0 0 1-1.8 1.8H24l-4.2 3.5v-3.5h-1.2a1.8 1.8 0 0 1-1.8-1.8v-8.6a1.8 1.8 0 0 1 1.8-1.8zM20 20v1.9h1.9V20zM24.5 20v1.9h1.9V20zM29 20v1.9h1.9V20z"/></svg>') center / contain no-repeat;
 }
 
 @media (width >= 1200px) {

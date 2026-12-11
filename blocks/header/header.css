@@ -20,6 +20,7 @@ header {
   top: calc(-1 * var(--announcement-height, 50px));
   z-index: 100;
   height: auto;
+  transition: transform var(--newport-component-header-hide-motion-duration, 300ms) var(--newport-component-header-hide-motion-easing, ease);
 
   /* the same space styles/styles.css holds before the block loads: the nav bar, plus the
      announcement bar on pages with their own nav (--header-announcement-space) */
@@ -28,6 +29,18 @@ header {
 
 header.header-no-nav {
   min-height: 0;
+}
+
+/* on every screen size the header slides out of the window while the page scrolls down and back
+   in while it scrolls up (header.js sets header-hidden) */
+header.header-hidden {
+  transform: translateY(-100%);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  header {
+    transition: none;
+  }
 }
 
 /* nav bar; it also anchors the Rewards menu */
@@ -243,7 +256,7 @@ header.header-no-nav {
   background: none;
   color: inherit;
   font: inherit;
-  font-size: var(--newport-component-header-code-button-font-size, 8px);
+  font-size: inherit;
   letter-spacing: inherit;
   text-transform: inherit;
   cursor: pointer;
@@ -353,7 +366,7 @@ header.header-no-nav {
 
 .header .nav-offers-panel {
   position: absolute;
-  top: var(--newport-component-header-offers-panel-offset-top, 115px);
+  top: calc(100% - var(--newport-component-header-code-panel-overlap, 3px));
   right: 0;
   left: 0;
   z-index: 3;
@@ -385,8 +398,10 @@ header.header-no-nav {
   text-transform: uppercase;
 }
 
-.header .nav-offers-panel a.nav-offers-link:hover {
-  text-decoration: underline;
+/* the count is part of the link, so a click on it opens the offers page too */
+.header .nav-offers-panel a.nav-offers-link .nav-offers-count {
+  margin-left: var(--newport-component-header-nav-space-8, 8px);
+  vertical-align: middle;
 }
 
 .header .nav-offers-panel .nav-offers-close {
@@ -408,8 +423,8 @@ header.header-no-nav {
   position: absolute;
   top: 50%;
   left: 50%;
-  width: var(--newport-component-header-offers-close-line-width, 24px);
-  height: var(--newport-component-header-offers-close-line-height, 3px);
+  width: var(--newport-component-header-offers-close-line-width, 31px);
+  height: var(--newport-component-header-offers-close-line-height, 4px);
   background-color: currentcolor;
   transform: translate(-50%, -50%) rotate(45deg);
 }
@@ -460,6 +475,7 @@ header.header-no-nav {
 
 .header nav .nav-tools li.nav-code::before {
   content: '[··· ···]';
+  font-family: var(--newport-component-header-link-font-family, sans-serif);
   margin-bottom: var(--newport-component-header-nav-space-4, 4px);
   font-size: var(--newport-component-header-nav-font-12, 12px);
   font-weight: var(--newport-component-header-strong-font-weight);
@@ -492,7 +508,7 @@ header.header-no-nav {
   left: var(--newport-component-header-nav-space-81, 81px);
   width: var(--newport-component-header-nav-size-26, 26px);
   height: var(--newport-component-header-nav-size-35, 35px);
-  background-image: url('data:image/svg+xml;utf8,<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 28"><path fill="%23fff" d="M12 28a3.2 3.2 0 0 0 3.1-2.5H8.9A3.2 3.2 0 0 0 12 28zm9.5-8.2V12c0-4.6-2.8-8.2-7-9.2V1.7a2.5 2.5 0 0 0-5 0v1.1c-4.2 1-7 4.6-7 9.2v7.8L0 22v1.5h24V22z"/></svg>');
+  background-image: url('data:image/svg+xml;utf8,<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 27 35"><g fill="%23fff"><circle cx="13.5" cy="2.6" r="2.6"/><path d="M9 5.2h9c3 1 5.2 3.4 5.2 7.3v10c0 2 1.5 3.2 3.8 5.5V30H0v-2c2.3-2.3 3.8-3.5 3.8-5.5v-10C3.8 8.6 6 6.2 9 5.2z"/><path d="M8.9 29.6h9.2c0 3-2 5.4-4.6 5.4s-4.6-2.4-4.6-5.4z"/></g></svg>');
 }
 
 .header nav .nav-tools li.nav-profile {
@@ -665,7 +681,7 @@ header.header-no-nav {
   /* as on the source, the logo grows with the window (69.3px at 1200, 72.5px at 1440, 74.5px
      from 1640) and sits 25px before the links; it gives up width only if the row is too tight */
   .header nav .nav-brand {
-    --nav-logo-width: min(calc(55.12px + 1.1818vw), 74.5px);
+    --nav-logo-width: min(calc(55.12px + 1.1818vw), 66.5px);
 
     position: static;
     flex: 0 1 calc(var(--nav-logo-width) + 25px);
@@ -724,9 +740,12 @@ header.header-no-nav {
     width: var(--newport-component-header-nav-size-30, 30px);
     height: var(--newport-component-header-nav-size-36, 36px);
     margin-left: var(--newport-component-header-nav-space-19, 19px);
+    background-size: var(--newport-component-header-nav-size-27, 27px) var(--newport-component-header-nav-size-35, 35px);
   }
 
   .header nav .nav-tools li.nav-profile {
+    position: relative;
+    top: calc(var(--newport-component-header-nav-space-2, 2px) * -1);
     display: flex;
 
     /* 10px from the row's end, as the source's profile icon */
