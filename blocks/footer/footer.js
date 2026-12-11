@@ -8,31 +8,29 @@
  *   - text and pictures             -> label + warning images (1st desktop, 2nd mobile)
  *   - text only                     -> copyright line
  *   - a lone link to the SMS opt-in -> SMS icon (secure footer)
- * A page can swap in another fragment with a `footer` metadata path (e.g. /secure-footer);
- * the block then also gets a `footer-<name>` class (footer-secure). Without it, /footer is used.
+ * Secure pages (URL path /secure or /secure/...) use the /secure-footer fragment and the block
+ * gets a `footer-secure` class; every other page uses /footer. No page metadata is involved.
  */
 
-import { getMetadata } from '../../scripts/aem.js';
+import { isSecurePath } from '../../scripts/secure-guard.js';
+
+// the footer of the secure pages; every other page (404s included) gets the default /footer
+const SECURE_FOOTER_PATH = '/secure-footer';
 
 // sm breakpoint: the desktop background takes over from 576px (mobile first)
 const DESKTOP_QUERY = '(width >= 576px)';
 
 /**
- * Fetches the footer fragment: the page's `footer` metadata path first, then /content (local
- * preview), then the site root (DA/EDS).
+ * Fetches the footer fragment: on a secure page (by URL path) /secure-footer first, then the
+ * default footer from /content (local preview) or the site root (DA/EDS). A footer always shows.
  * @returns {Promise<{html: string, base: string, variant: string}|null>}
  */
 async function fetchFragment() {
-  const custom = getMetadata('footer');
-  if (custom) {
-    const { pathname } = new URL(custom, window.location);
-    const resp = await fetch(`${pathname}.plain.html`);
-    if (resp.ok) {
-      const variant = pathname.split('/').pop().replace(/-?footer$/, '');
-      return { html: await resp.text(), base: resp.url, variant };
-    }
+  if (isSecurePath(window.location.pathname)) {
+    const resp = await fetch(`${SECURE_FOOTER_PATH}.plain.html`);
+    if (resp.ok) return { html: await resp.text(), base: resp.url, variant: 'secure' };
   }
-  // metadata-independent: /content first (localhost), then root (DA/EDS prod)
+  // the default footer: /content first (localhost), then root (DA/EDS prod)
   let resp = await fetch('/content/footer.plain.html');
   if (!resp.ok) resp = await fetch('/footer.plain.html');
   if (!resp.ok) return null;

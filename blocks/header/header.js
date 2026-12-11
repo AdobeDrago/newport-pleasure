@@ -11,6 +11,8 @@ const isDesktop = window.matchMedia('(width >= 1200px)');
 // the panels sit under their buttons from this width (lg)
 const isLarge = window.matchMedia('(width >= 992px)');
 
+// the navigation fragment of the secure pages, the only pages with a header
+const NAV_PATH = '/secure-nav';
 const ANNOUNCEMENT_KEY = 'announcement-closed';
 // fragment with the rewards-status block opened by the Rewards button (page metadata overrides it)
 const REWARDS_STATUS_PATH = '/secure/fragments/rewards-status';
@@ -698,10 +700,8 @@ async function decorateRewardsStatus(nav, navWrapper) {
  * @param {Element} block The header block element
  */
 export default async function decorate(block) {
-  // load nav as fragment
-  const navMeta = getMetadata('nav');
-  const navPath = navMeta ? new URL(navMeta, window.location).pathname : '/nav';
-  const fragment = await loadFragment(navPath);
+  // load nav as fragment (scripts.js only loads the header block on secure pages)
+  const fragment = await loadFragment(NAV_PATH);
   if (!fragment) {
     // no navigation for this page (e.g. the logged-out sign-in page): take no space
     const header = block.closest('header');
