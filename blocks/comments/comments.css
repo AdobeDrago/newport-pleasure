@@ -10,7 +10,7 @@ main > .section:has(> div > .comments) > div {
   box-sizing: border-box;
   max-width: var(--newport-component-comments-block-max-width);
   margin: 0 auto;
-  padding: var(--newport-reference-spacing-31, 31px) var(--newport-component-comments-padding-inset-medium) 0;
+  padding: var(--newport-component-comments-block-padding-top) var(--newport-component-comments-padding-inset-medium) 0;
   background: var(--newport-component-comments-background-surface-default);
   color: var(--newport-component-comments-color-text-primary);
 }
@@ -624,7 +624,7 @@ main > .section:has(> div > .comments) > div {
 .comments .comments-likes {
   display: flex;
   align-items: center;
-  gap: var(--newport-component-comments-likes-gap);
+  gap: var(--newport-component-comments-padding-inset-label);
   margin: 0;
   padding: 0;
   border: 0;
