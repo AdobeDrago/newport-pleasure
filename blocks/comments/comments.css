@@ -8,18 +8,18 @@ main > .section:has(> div > .comments) > div {
 
 .comments {
   box-sizing: border-box;
-  max-width: var(--newport-system-layout-container-narrow, 920px);
+  max-width: var(--newport-component-comments-block-max-width);
   margin: 0 auto;
-  padding: var(--newport-reference-spacing-31, 31px) var(--newport-system-spacing-inset-medium, 18px) 0;
-  background: var(--newport-system-color-surface-default, #000);
-  color: var(--newport-system-color-text-primary, #fff);
+  padding: var(--newport-reference-spacing-31, 31px) var(--newport-component-comments-padding-inset-medium) 0;
+  background: var(--newport-component-comments-background-surface-default);
+  color: var(--newport-component-comments-color-text-primary);
 }
 
 .comments .comments-title {
-  margin: 0 0 var(--newport-system-spacing-gap-tight, 8px);
-  color: var(--newport-system-color-text-primary, #fff);
-  font-family: var(--newport-system-typography-heading-font-family, "GT America Compressed Italic", gt-america-fallback, sans-serif);
-  font-size: var(--newport-system-typography-heading-2-font-size-mobile, 28px);
+  margin: 0 0 var(--newport-component-comments-margin-gap-tight);
+  color: var(--newport-component-comments-color-text-primary);
+  font-family: var(--newport-component-comments-title-font-family);
+  font-size: var(--newport-component-comments-title-font-size);
   text-transform: uppercase;
 }
 
@@ -27,75 +27,75 @@ main > .section:has(> div > .comments) > div {
   display: flex;
   flex-wrap: wrap;
   align-items: center;
-  gap: var(--newport-system-spacing-gap-hairline, 4px) var(--newport-system-spacing-gap-snug, 10px);
+  gap: var(--newport-component-comments-gap-hairline) var(--newport-component-comments-gap-snug);
 }
 
 .comments .comments-form {
   display: flex;
   flex-direction: column;
-  margin-top: var(--newport-system-spacing-gap-field, 20px);
+  margin-top: var(--newport-component-comments-gap-field);
 }
 
 .comments .comments-input {
   box-sizing: border-box;
   width: 100%;
   min-height: 120px;
-  padding: var(--newport-system-spacing-inset-compact, 16px) var(--newport-system-spacing-inset-medium, 18px);
-  border: var(--newport-system-border-width-hairline, 1px) solid var(--newport-system-color-border-subtle, #ffffff26);
-  border-radius: var(--newport-system-shape-radius-panel-large, 18px);
-  background: var(--newport-system-color-surface-inverse, #fff);
-  color: var(--newport-system-color-text-inverse, #000);
-  font-family: var(--newport-system-typography-body-font-family, "Gotham Book", gotham-book-fallback, sans-serif);
-  font-size: var(--newport-system-typography-input-font-size, 18px);
+  padding: var(--newport-component-comments-input-padding-1) var(--newport-component-comments-padding-inset-medium);
+  border: var(--newport-component-comments-border-width-hairline) solid var(--newport-component-comments-input-border-2);
+  border-radius: var(--newport-component-comments-input-border-radius);
+  background: var(--newport-component-comments-background-surface-inverse);
+  color: var(--newport-component-comments-color-text-inverse);
+  font-family: var(--newport-component-comments-font-family-body);
+  font-size: var(--newport-component-comments-input-font-size);
   resize: vertical;
 }
 
 .comments .comments-counter {
-  margin-top: var(--newport-system-spacing-gap-cozy, 11px);
-  font-size: var(--newport-system-typography-body-font-size, 16px);
-  font-weight: var(--newport-system-typography-emphasis-font-weight, 700);
-  line-height: var(--newport-system-typography-heading-line-height, 1);
+  margin-top: var(--newport-component-comments-counter-margin-top);
+  font-size: var(--newport-component-comments-font-size-body);
+  font-weight: var(--newport-component-comments-font-weight-emphasis);
+  line-height: var(--newport-component-comments-line-height-heading);
   text-align: right;
 }
 
 .comments .comments-share {
   align-self: center;
   min-width: 190px;
-  height: var(--newport-system-size-control-button-height-compact, 52px);
-  margin-top: var(--newport-system-spacing-gap-relaxed, 27px);
-  padding: 0 var(--newport-system-spacing-inset-default, 24px);
+  height: var(--newport-component-comments-share-height);
+  margin-top: var(--newport-component-comments-share-margin-top);
+  padding: 0 var(--newport-component-comments-share-padding);
   border: 0;
-  border-radius: var(--newport-system-shape-radius-button, 12px);
-  background: var(--newport-system-color-action-primary-background-default, #ff5000);
-  color: var(--newport-system-color-action-primary-foreground, #fff);
-  font-family: var(--newport-system-typography-body-font-family, "Gotham Book", gotham-book-fallback, sans-serif);
-  font-size: var(--newport-system-typography-action-font-size, 18px);
-  font-weight: var(--newport-system-typography-emphasis-font-weight, 700);
+  border-radius: var(--newport-component-comments-share-border-radius);
+  background: var(--newport-component-comments-share-background);
+  color: var(--newport-component-comments-share-color);
+  font-family: var(--newport-component-comments-font-family-body);
+  font-size: var(--newport-component-comments-share-font-size);
+  font-weight: var(--newport-component-comments-font-weight-emphasis);
   text-transform: uppercase;
   cursor: pointer;
 }
 
 .comments .comments-share:disabled {
-  background: var(--newport-system-color-action-disabled-background-muted, #b0b0b0);
+  background: var(--newport-component-comments-share-disabled-background);
   cursor: not-allowed;
 }
 
 .comments .comments-share:focus-visible,
 .comments .comments-input:focus-visible {
-  outline: var(--newport-system-border-width-focus, 3px) solid var(--newport-system-color-brand-secondary, #00b140);
-  outline-offset: var(--newport-system-spacing-offset-focus, 3px);
+  outline: var(--newport-component-comments-outline-width-focus) solid var(--newport-component-comments-outline-color-brand-secondary);
+  outline-offset: var(--newport-component-comments-outline-offset-focus);
 }
 
 .comments .comments-guidelines {
   align-self: center;
-  margin: var(--newport-system-spacing-gap-comfortable, 24px) 0 var(--newport-system-spacing-section-loose, 64px);
-  color: var(--newport-system-color-text-primary, #fff);
-  font-weight: var(--newport-system-typography-emphasis-font-weight, 700);
+  margin: var(--newport-component-comments-gap-comfortable) 0 var(--newport-component-comments-guidelines-margin-2);
+  color: var(--newport-component-comments-color-text-primary);
+  font-weight: var(--newport-component-comments-font-weight-emphasis);
   text-decoration: underline;
 }
 
 .comments .comments-notice {
-  margin: var(--newport-system-spacing-gap-default, 16px) 0 0;
+  margin: var(--newport-component-comments-gap-default) 0 0;
   text-align: center;
 }
 
@@ -103,21 +103,22 @@ main > .section:has(> div > .comments) > div {
   display: none;
 }
 
-/* comment sent for moderation: the live site's success alert */
+/* comment sent for moderation: the live site's success alert (alert-success) */
 .comments .comments-notice-pending {
-  padding: var(--newport-system-spacing-gap-compact, 12px) var(--newport-system-spacing-gap-field, 20px);
-  border-radius: var(--newport-system-shape-radius-alert, 4px);
-  background: var(--newport-system-color-feedback-success-surface, #d7e5dd);
-  color: var(--newport-system-color-feedback-success-text, #009647);
-  font-size: var(--newport-system-typography-alert-font-size, 17px);
-  line-height: var(--newport-system-typography-alert-line-height, 25px);
+  margin: var(--newport-component-comments-margin-inset-panel) 0;
+  padding: var(--newport-component-comments-notice-pending-padding);
+  background: var(--newport-component-comments-notice-pending-background);
+  color: var(--newport-component-comments-notice-pending-color);
+  font-size: var(--newport-component-comments-notice-pending-font-size);
+  line-height: var(--newport-component-comments-notice-pending-line-height);
+  text-align: start;
 }
 
 .comments .comments-notice-pending::before {
   display: inline-block;
   width: 18px;
   height: 18px;
-  margin-right: var(--newport-system-spacing-gap-tight, 8px);
+  margin-right: var(--newport-component-comments-margin-gap-tight);
   background-color: currentcolor;
   content: '';
   vertical-align: -3px;
@@ -125,62 +126,62 @@ main > .section:has(> div > .comments) > div {
 }
 
 .comments .comments-notice-error {
-  color: var(--newport-system-color-brand-primary, #ff5000);
+  color: var(--newport-component-comments-color-brand-primary);
 }
 
 /* Terms & Conditions panel: values measured from the live comments T&C panel */
 .comments .comments-terms {
   box-sizing: border-box;
-  width: calc(100% - var(--newport-system-spacing-section-block, 40px));
-  max-width: var(--newport-system-layout-container-dialog, 700px);
+  width: calc(100% - var(--newport-component-comments-terms-width));
+  max-width: var(--newport-component-comments-terms-max-width);
   border: 0;
-  border-radius: var(--newport-system-shape-radius-panel, 16px);
-  padding: var(--newport-system-spacing-section-block, 40px) var(--newport-system-spacing-inset-comfortable, 32px);
-  background: var(--newport-system-color-surface-default, #000);
-  box-shadow: var(--newport-system-elevation-shadow-panel, 0 16px 32px 0 #00000059);
-  color: var(--newport-system-color-text-primary, #fff);
+  border-radius: var(--newport-component-comments-terms-radius);
+  padding: var(--newport-component-comments-terms-width) var(--newport-component-comments-padding-inset-comfortable);
+  background: var(--newport-component-comments-background-surface-default);
+  box-shadow: var(--newport-component-comments-terms-shadow);
+  color: var(--newport-component-comments-color-text-primary);
   text-align: center;
 }
 
 .comments .comments-terms::backdrop {
-  background: var(--newport-system-color-overlay-scrim, #0009);
+  background: var(--newport-component-comments-terms-backdrop);
 }
 
 .comments .comments-terms-form {
   display: flex;
   flex-direction: column;
   align-items: center;
-  gap: var(--newport-system-spacing-gap-minimal, 5px);
+  gap: var(--newport-component-comments-gap-minimal);
   max-height: 70vh;
   overflow-y: auto;
 }
 
 .comments .comments-terms-title {
   margin: 0;
-  color: var(--newport-system-color-text-primary, #fff);
-  font-size: var(--newport-system-typography-heading-1-font-size-mobile, 36px);
-  font-weight: var(--newport-system-typography-title-font-weight, 800);
-  line-height: var(--newport-system-typography-line-height-tight, 1.1);
+  color: var(--newport-component-comments-color-text-primary);
+  font-size: var(--newport-component-comments-terms-title-font-size-mobile);
+  font-weight: var(--newport-component-comments-terms-title-font-weight);
+  line-height: var(--newport-component-comments-terms-title-line-height);
   text-transform: uppercase;
 }
 
 .comments .comments-terms-text {
-  margin-bottom: var(--newport-system-spacing-inset-comfortable, 32px);
-  font-size: var(--newport-system-typography-lead-font-size-mobile, 18px);
-  line-height: var(--newport-system-typography-lead-line-height-mobile, 26px);
+  margin-bottom: var(--newport-component-comments-terms-text-margin-bottom);
+  font-size: var(--newport-component-comments-terms-text-font-size-mobile);
+  line-height: var(--newport-component-comments-terms-text-line-height);
 }
 
 .comments .comments-terms-text p {
-  margin: var(--newport-system-spacing-gap-compact, 12px) 0 0;
+  margin: var(--newport-component-comments-gap-compact) 0 0;
 }
 
 .comments .comments-terms-check {
   display: flex;
   align-items: center;
   justify-content: center;
-  gap: var(--newport-system-spacing-gap-compact, 12px);
-  font-size: var(--newport-system-typography-callout-font-size-mobile, 29px);
-  font-weight: var(--newport-system-typography-title-font-weight, 800);
+  gap: var(--newport-component-comments-gap-compact);
+  font-size: var(--newport-component-comments-terms-check-font-size-mobile);
+  font-weight: var(--newport-component-comments-terms-title-font-weight);
   text-transform: uppercase;
   cursor: pointer;
 }
@@ -190,8 +191,8 @@ main > .section:has(> div > .comments) > div {
   width: 25px;
   height: 25px;
   margin: 0;
-  border-radius: var(--newport-system-shape-radius-checkbox, 3px);
-  background: var(--newport-system-color-surface-inverse, #fff) center / 19px no-repeat;
+  border-radius: var(--newport-component-comments-terms-input-border-radius);
+  background: var(--newport-component-comments-background-surface-inverse) center / 19px no-repeat;
   cursor: pointer;
   appearance: none;
 }
@@ -203,45 +204,45 @@ main > .section:has(> div > .comments) > div {
 .comments .comments-terms-submit {
   width: 180px;
   height: 64px;
-  margin: var(--newport-system-spacing-gap-tight, 8px) auto 0;
+  margin: var(--newport-component-comments-margin-gap-tight) auto 0;
   border: 0;
-  border-radius: var(--newport-system-shape-radius-pill, 999px);
-  background: var(--newport-system-color-surface-inverse, #fff);
-  color: var(--newport-system-color-text-inverse, #000);
+  border-radius: var(--newport-component-comments-radius-pill);
+  background: var(--newport-component-comments-background-surface-inverse);
+  color: var(--newport-component-comments-color-text-inverse);
   font-family: inherit;
-  font-size: var(--newport-system-typography-control-font-size, 20px);
-  font-weight: var(--newport-system-typography-emphasis-font-weight, 700);
+  font-size: var(--newport-component-comments-terms-submit-font-size-mobile);
+  font-weight: var(--newport-component-comments-font-weight-emphasis);
   text-transform: uppercase;
   cursor: pointer;
 }
 
 .comments .comments-terms-submit:disabled {
-  background: var(--newport-system-color-action-disabled-background, #a7a7a7);
+  background: var(--newport-component-comments-terms-submit-disabled-background);
   cursor: not-allowed;
 }
 
 .comments .comments-terms-cancel {
-  margin-top: var(--newport-system-spacing-gap-tight, 8px);
+  margin-top: var(--newport-component-comments-margin-gap-tight);
   border: 0;
   padding: 0;
   background: none;
-  color: var(--newport-system-color-text-primary, #fff);
-  font-family: var(--newport-system-typography-secondary-action-font-family, "Roboto", "Arial", sans-serif);
-  font-size: var(--newport-system-typography-body-font-size, 16px);
-  font-weight: var(--newport-system-typography-emphasis-font-weight, 700);
+  color: var(--newport-component-comments-color-text-primary);
+  font-family: var(--newport-component-comments-terms-cancel-font-family);
+  font-size: var(--newport-component-comments-font-size-body);
+  font-weight: var(--newport-component-comments-font-weight-emphasis);
   text-decoration: underline;
   cursor: pointer;
 }
 
 .comments .comments-terms-cancel:hover {
-  opacity: var(--newport-system-opacity-hover, 0.5);
+  opacity: var(--newport-component-comments-terms-cancel-hover-opacity);
 }
 
 .comments .comments-terms-input:focus-visible,
 .comments .comments-terms-submit:focus-visible,
 .comments .comments-terms-cancel:focus-visible {
-  outline: var(--newport-system-border-width-focus, 3px) solid var(--newport-system-color-brand-secondary, #00b140);
-  outline-offset: var(--newport-system-spacing-offset-focus, 3px);
+  outline: var(--newport-component-comments-outline-width-focus) solid var(--newport-component-comments-outline-color-brand-secondary);
+  outline-offset: var(--newport-component-comments-outline-offset-focus);
 }
 
 /* state filter and sort dropdowns: values measured from the live comments dropdowns */
@@ -249,8 +250,8 @@ main > .section:has(> div > .comments) > div {
   display: flex;
   align-items: center;
   justify-content: space-between;
-  gap: var(--newport-system-spacing-gap-minimal, 5px);
-  margin: var(--newport-system-spacing-gap-snug, 10px) 0 var(--newport-system-spacing-inset-panel, 25px);
+  gap: var(--newport-component-comments-gap-minimal);
+  margin: var(--newport-component-comments-gap-snug) 0 var(--newport-component-comments-margin-inset-panel);
 }
 
 .comments .comments-filter {
@@ -263,10 +264,10 @@ main > .section:has(> div > .comments) > div {
 /* the "State" label shows from 768px */
 .comments .comments-filter-label {
   display: none;
-  font-size: var(--newport-system-typography-body-large-font-size-mobile, 18px);
-  font-weight: var(--newport-system-typography-emphasis-font-weight, 700);
+  font-size: var(--newport-component-comments-font-size-body-large-mobile);
+  font-weight: var(--newport-component-comments-font-weight-emphasis);
   letter-spacing: 0;
-  line-height: var(--newport-system-typography-dropdown-line-height, 21px);
+  line-height: var(--newport-component-comments-line-height-dropdown);
   text-transform: uppercase;
 }
 
@@ -288,20 +289,20 @@ main > .section:has(> div > .comments) > div {
   display: flex;
   align-items: center;
   justify-content: center;
-  gap: var(--newport-system-spacing-gap-snug, 10px);
+  gap: var(--newport-component-comments-gap-snug);
   box-sizing: border-box;
   width: 100%;
-  height: var(--newport-system-size-control-button-height, 60px);
+  height: var(--newport-component-comments-height-control-button);
   padding: 0;
-  border: var(--newport-system-border-width-hairline, 1px) solid var(--newport-system-color-brand-secondary, #00b140);
-  border-radius: var(--newport-system-shape-radius-pill, 999px);
+  border: var(--newport-component-comments-border-width-hairline) solid var(--newport-component-comments-background-brand-secondary);
+  border-radius: var(--newport-component-comments-radius-pill);
   background: transparent;
-  color: var(--newport-system-color-text-primary, #fff);
-  font-family: var(--newport-system-typography-emphasis-font-family, "Gotham Bold", gotham-book-fallback, sans-serif);
-  font-size: var(--newport-system-typography-dropdown-font-size-mobile, 13px);
-  font-weight: var(--newport-system-typography-body-font-weight, 400);
+  color: var(--newport-component-comments-color-text-primary);
+  font-family: var(--newport-component-comments-toggle-font-family);
+  font-size: var(--newport-component-comments-font-size-mobile-2);
+  font-weight: var(--newport-component-comments-font-weight-body);
   letter-spacing: 0;
-  line-height: var(--newport-system-typography-dropdown-line-height, 21px);
+  line-height: var(--newport-component-comments-line-height-dropdown);
   text-transform: uppercase;
   cursor: pointer;
 }
@@ -310,39 +311,39 @@ main > .section:has(> div > .comments) > div {
   width: 7px;
   height: 7px;
   margin-top: -4px;
-  border: solid var(--newport-system-color-text-primary, #fff);
-  border-width: 0 var(--newport-system-border-width-default, 2px) var(--newport-system-border-width-default, 2px) 0;
+  border: solid var(--newport-component-comments-color-text-primary);
+  border-width: 0 var(--newport-component-comments-border-default) var(--newport-component-comments-border-default) 0;
   content: '';
   transform: rotate(45deg);
-  transition: transform var(--newport-system-motion-duration-default, 300ms) var(--newport-system-motion-easing-ease, cubic-bezier(0.25, 0.1, 0.25, 1));
+  transition: transform var(--newport-component-comments-toggle-after-transition) var(--newport-component-comments-toggle-after-transition-2);
 }
 
 .comments .comments-toggle[aria-expanded='true']::after {
-  margin-top: 4px;
+  margin-top: var(--newport-component-comments-toggle-margin-top);
   transform: rotate(225deg);
 }
 
 .comments .comments-toggle:focus-visible {
-  outline: var(--newport-system-border-width-focus, 3px) solid var(--newport-system-color-text-primary, #fff);
-  outline-offset: var(--newport-system-spacing-offset-focus, 3px);
+  outline: var(--newport-component-comments-outline-width-focus) solid var(--newport-component-comments-color-text-primary);
+  outline-offset: var(--newport-component-comments-outline-offset-focus);
 }
 
 /* state toggle: text on the left, the arrow pinned 20px from the right */
 .comments .comments-state .comments-toggle {
   justify-content: flex-start;
   min-width: 143px;
-  padding: 0 45px 0 var(--newport-system-spacing-gap-field, 20px);
-  font-family: var(--newport-system-typography-body-font-family, "Gotham Book", gotham-book-fallback, sans-serif);
-  font-size: var(--newport-system-typography-dropdown-font-size-mobile, 13px);
-  font-weight: var(--newport-system-typography-emphasis-font-weight, 700);
-  line-height: var(--newport-system-typography-dropdown-line-height, 21px);
+  padding: 0 var(--newport-component-comments-state-toggle-padding) 0 var(--newport-component-comments-notice-pending-padding-inline);
+  font-family: var(--newport-component-comments-font-family-body);
+  font-size: var(--newport-component-comments-font-size-mobile-2);
+  font-weight: var(--newport-component-comments-font-weight-emphasis);
+  line-height: var(--newport-component-comments-line-height-dropdown);
   text-align: left;
 }
 
 .comments .comments-state .comments-toggle::after {
   position: absolute;
   top: 50%;
-  right: var(--newport-system-spacing-gap-field, 20px);
+  right: var(--newport-component-comments-gap-field);
   margin: 0;
   transform: translateY(-50%) rotate(45deg);
 }
@@ -355,12 +356,12 @@ main > .section:has(> div > .comments) > div {
   position: absolute;
   top: 100%;
   left: 0;
-  z-index: var(--newport-system-elevation-layer-dropdown, 10);
+  z-index: var(--newport-component-comments-panel-z-index);
   box-sizing: border-box;
   width: 100%;
   overflow: hidden;
-  background: var(--newport-system-color-surface-dropdown, #007853);
-  color: var(--newport-system-color-text-primary, #fff);
+  background: var(--newport-component-comments-panel-background);
+  color: var(--newport-component-comments-color-text-primary);
 }
 
 .comments .comments-panel[hidden] {
@@ -369,9 +370,9 @@ main > .section:has(> div > .comments) > div {
 
 /* sort options: square top under the pill, rounded bottom */
 .comments .comments-sort .comments-panel {
-  border: var(--newport-system-border-width-hairline, 1px) solid var(--newport-system-color-surface-dropdown, #007853);
+  border: var(--newport-component-comments-border-width-hairline) solid var(--newport-component-comments-panel-background);
   border-top: 0;
-  border-radius: var(--newport-system-shape-radius-dropdown, 8px);
+  border-radius: var(--newport-component-comments-sort-panel-border-radius);
 }
 
 .comments .comments-sort-list,
@@ -385,16 +386,16 @@ main > .section:has(> div > .comments) > div {
   display: block;
   box-sizing: border-box;
   width: 100%;
-  height: var(--newport-system-size-control-button-height, 60px);
-  padding: var(--newport-system-spacing-inset-field, 15px) var(--newport-system-spacing-gap-compact, 12px);
+  height: var(--newport-component-comments-height-control-button);
+  padding: var(--newport-component-comments-padding-inset-field) var(--newport-component-comments-notice-pending-padding-block);
   border: 0;
   background: transparent;
   color: inherit;
-  font-family: var(--newport-system-typography-body-font-family, "Gotham Book", gotham-book-fallback, sans-serif);
+  font-family: var(--newport-component-comments-font-family-body);
   font-size: inherit;
-  font-weight: var(--newport-system-typography-dropdown-font-weight, 600);
-  letter-spacing: var(--newport-system-typography-dropdown-letter-spacing, 0.3px);
-  line-height: var(--newport-system-typography-line-height-loose, 1.7);
+  font-weight: var(--newport-component-comments-sort-list-button-font-weight);
+  letter-spacing: var(--newport-component-comments-sort-list-button-letter-spacing);
+  line-height: var(--newport-component-comments-sort-list-button-line-height);
   text-align: left;
   text-transform: uppercase;
   white-space: nowrap;
@@ -403,15 +404,15 @@ main > .section:has(> div > .comments) > div {
 
 .comments .comments-sort-list button:hover,
 .comments .comments-sort-list button[aria-pressed='true'] {
-  background: var(--newport-system-color-surface-dropdown-active, #00b140);
+  background: var(--newport-component-comments-background-surface-dropdown-active);
 }
 
 /* state options: rounded panel 15px under the toggle, white checkboxes, Apply bar */
 .comments .comments-state .comments-panel {
-  top: calc(100% + var(--newport-system-spacing-inset-field, 15px));
+  top: calc(100% + var(--newport-component-comments-padding-inset-field));
   width: 312px;
-  max-width: calc(100vw - var(--newport-system-spacing-inset-comfortable, 32px));
-  border-radius: var(--newport-system-shape-radius-popover, 19px);
+  max-width: calc(100vw - var(--newport-component-comments-padding-inset-comfortable));
+  border-radius: var(--newport-component-comments-state-panel-border-radius);
 }
 
 .comments .comments-state-list {
@@ -422,35 +423,35 @@ main > .section:has(> div > .comments) > div {
 
 .comments .comments-state-list::-webkit-scrollbar {
   width: 10px;
-  border-radius: var(--newport-system-shape-radius-pill, 999px);
+  border-radius: var(--newport-component-comments-radius-pill);
 }
 
 .comments .comments-state-list::-webkit-scrollbar-track {
-  margin: var(--newport-system-spacing-gap-comfortable, 24px) 0 var(--newport-system-spacing-inset-medium, 18px);
-  border-radius: var(--newport-system-shape-radius-pill, 999px);
-  background: var(--newport-system-color-surface-scrollbar-track, #99999980);
+  margin: var(--newport-component-comments-gap-comfortable) 0 var(--newport-component-comments-state-list-margin-2);
+  border-radius: var(--newport-component-comments-radius-pill);
+  background: var(--newport-component-comments-state-list-background);
 }
 
 .comments .comments-state-list::-webkit-scrollbar-thumb {
-  border-radius: var(--newport-system-shape-radius-pill, 999px);
-  background: var(--newport-system-color-surface-inverse, #fff);
+  border-radius: var(--newport-component-comments-radius-pill);
+  background: var(--newport-component-comments-background-surface-inverse);
 }
 
 .comments .comments-state-list li:hover,
 .comments .comments-state-list li:has(input:checked) {
-  background: var(--newport-system-color-surface-dropdown-active, #00b140);
+  background: var(--newport-component-comments-background-surface-dropdown-active);
 }
 
 .comments .comments-state-list label {
   display: flex;
   align-items: center;
-  gap: var(--newport-system-spacing-gap-comfortable, 24px);
+  gap: var(--newport-component-comments-gap-comfortable);
   box-sizing: border-box;
   min-height: 59px;
-  padding-left: var(--newport-system-spacing-inset-option, 22px);
-  font-size: var(--newport-system-typography-body-large-font-size-mobile, 18px);
-  font-weight: var(--newport-system-typography-emphasis-font-weight, 700);
-  line-height: var(--newport-system-typography-dropdown-line-height, 21px);
+  padding-left: var(--newport-component-comments-state-list-label-padding-left);
+  font-size: var(--newport-component-comments-font-size-body-large-mobile);
+  font-weight: var(--newport-component-comments-font-weight-emphasis);
+  line-height: var(--newport-component-comments-line-height-dropdown);
   cursor: pointer;
 }
 
@@ -460,8 +461,8 @@ main > .section:has(> div > .comments) > div {
   width: 31px;
   height: 31px;
   margin: 0;
-  border: var(--newport-system-border-width-hairline, 1px) solid transparent;
-  background: var(--newport-system-color-surface-inverse, #fff);
+  border: var(--newport-component-comments-border-width-hairline) solid transparent;
+  background: var(--newport-component-comments-background-surface-inverse);
   cursor: pointer;
   appearance: none;
 }
@@ -473,8 +474,8 @@ main > .section:has(> div > .comments) > div {
   width: 12px;
   height: 24px;
   box-sizing: border-box;
-  border: solid var(--newport-system-color-brand-secondary, #00b140);
-  border-width: 0 var(--newport-system-border-width-strong, 4px) var(--newport-system-border-width-strong, 4px) 0;
+  border: solid var(--newport-component-comments-background-brand-secondary);
+  border-width: 0 var(--newport-component-comments-state-list-input-checked-after-border-width) var(--newport-component-comments-state-list-input-checked-after-border-width) 0;
   content: '';
   transform: translate(-50%, -50%) rotate(45deg);
 }
@@ -486,19 +487,19 @@ main > .section:has(> div > .comments) > div {
   margin: 0;
   padding: 0;
   border: 0;
-  background: var(--newport-system-color-action-accent-background, #ff5100);
-  box-shadow: var(--newport-system-elevation-shadow-inset, inset 0 15px 19px 0 #0003);
-  color: var(--newport-system-color-text-primary, #fff);
-  font-family: var(--newport-system-typography-body-font-family, "Gotham Book", gotham-book-fallback, sans-serif);
-  font-size: var(--newport-system-typography-dropdown-action-font-size, 22px);
-  font-weight: var(--newport-system-typography-emphasis-font-weight, 700);
-  line-height: var(--newport-system-typography-dropdown-line-height, 21px);
+  background: var(--newport-component-comments-apply-background);
+  box-shadow: var(--newport-component-comments-apply-box-shadow);
+  color: var(--newport-component-comments-color-text-primary);
+  font-family: var(--newport-component-comments-font-family-body);
+  font-size: var(--newport-component-comments-apply-font-size);
+  font-weight: var(--newport-component-comments-font-weight-emphasis);
+  line-height: var(--newport-component-comments-line-height-dropdown);
   cursor: pointer;
 }
 
 @media (width >= 576px) {
   .comments .comments-toolbar {
-    gap: var(--newport-system-spacing-gap-compact, 12px);
+    gap: var(--newport-component-comments-gap-compact);
   }
 
   .comments .comments-filter {
@@ -511,7 +512,7 @@ main > .section:has(> div > .comments) > div {
 
   .comments .comments-sort .comments-toggle,
   .comments .comments-sort-list {
-    font-size: var(--newport-system-typography-body-font-size, 16px);
+    font-size: var(--newport-component-comments-font-size-body);
   }
 }
 
@@ -530,17 +531,17 @@ main > .section:has(> div > .comments) > div {
 
   .comments .comments-state .comments-toggle {
     width: 311px;
-    font-size: var(--newport-system-typography-body-font-size, 16px);
-    margin-left: var(--newport-system-spacing-gap-minimal, 5px);
-    padding: 0 var(--newport-system-spacing-gap-field, 20px);
+    font-size: var(--newport-component-comments-font-size-body);
+    margin-left: var(--newport-component-comments-gap-minimal);
+    padding: 0 var(--newport-component-comments-notice-pending-padding-inline);
   }
 
   .comments .comments-state .comments-panel {
-    left: var(--newport-system-spacing-gap-minimal, 5px);
+    left: var(--newport-component-comments-gap-minimal);
   }
 
   .comments .comments-sort .comments-toggle {
-    border-width: var(--newport-system-border-width-default, 2px);
+    border-width: var(--newport-component-comments-border-default);
   }
 }
 
@@ -553,9 +554,15 @@ main > .section:has(> div > .comments) > div {
 .comments .comments-item {
   display: grid;
   grid-template-columns: 46px minmax(0, 1fr);
-  gap: var(--newport-system-spacing-gap-default, 16px);
+  column-gap: var(--newport-component-comments-gap-default);
   margin: 0;
-  padding: 0 0 var(--newport-system-spacing-section-block, 40px);
+  padding: 0;
+}
+
+/* the 40px under a comment is the comment's, as on the live page: its reply box and replies
+   follow it */
+.comments .comments-body {
+  margin-bottom: var(--newport-component-comments-body-margin-bottom);
 }
 
 .comments .comments-avatar {
@@ -567,66 +574,96 @@ main > .section:has(> div > .comments) > div {
 }
 
 .comments .comments-compose-user .comments-avatar {
-  margin-right: var(--newport-system-spacing-gap-slim, 6px);
+  margin-right: var(--newport-component-comments-gap-slim);
 }
 
 .comments .comments-head {
   display: flex;
   flex-wrap: wrap;
   align-items: baseline;
-  gap: var(--newport-system-spacing-gap-hairline, 4px) var(--newport-system-spacing-gap-snug, 10px);
+  gap: var(--newport-component-comments-gap-hairline) var(--newport-component-comments-gap-snug);
 }
 
 .comments .comments-name {
-  font-size: var(--newport-system-typography-body-large-font-size-mobile, 18px);
-  font-weight: var(--newport-system-typography-emphasis-font-weight, 700);
-  line-height: var(--newport-system-typography-line-height-snug, 1.2);
+  font-size: var(--newport-component-comments-font-size-body-large-mobile);
+  font-weight: var(--newport-component-comments-font-weight-emphasis);
+  line-height: var(--newport-component-comments-name-line-height);
   text-transform: uppercase;
 }
 
 .comments .comments-location {
-  color: var(--newport-system-color-text-primary, #fff);
-  font-size: var(--newport-system-typography-label-font-size, 14px);
+  color: var(--newport-component-comments-color-text-primary);
+  font-size: var(--newport-component-comments-font-size-label);
   text-transform: uppercase;
 }
 
 .comments .comments-date {
   display: block;
-  margin-top: var(--newport-system-spacing-gap-hairline, 4px);
-  color: var(--newport-system-color-text-subtle, #ffffffb3);
-  font-size: var(--newport-system-typography-label-font-size, 14px);
+  margin-top: var(--newport-component-comments-gap-hairline);
+  color: var(--newport-component-comments-date-color);
+  font-size: var(--newport-component-comments-font-size-label);
 }
 
 .comments .comments-text {
-  margin: var(--newport-system-spacing-gap-compact, 12px) 0 0;
-  color: var(--newport-system-color-text-primary, #fff);
-  font-size: var(--newport-system-typography-body-large-font-size-mobile, 18px);
-  line-height: var(--newport-system-typography-line-height-relaxed, 1.5);
+  margin: var(--newport-component-comments-gap-compact) 0 0;
+  color: var(--newport-component-comments-color-text-primary);
+  font-size: var(--newport-component-comments-font-size-body-large-mobile);
+  line-height: var(--newport-component-comments-text-line-height);
   overflow-wrap: anywhere;
 }
 
 .comments .comments-actions {
   display: flex;
   align-items: center;
-  gap: var(--newport-system-spacing-inset-label, 3px);
-  margin: var(--newport-system-spacing-gap-compact, 12px) 0 0;
+  gap: var(--newport-component-comments-padding-inset-label);
+  margin: var(--newport-component-comments-gap-compact) 0 0;
 }
 
+/* the like toggle, as on the live page: the thumb in its box (a green circle once liked) and
+   the count 3px from it */
 .comments .comments-likes {
   display: flex;
   align-items: center;
-  gap: var(--newport-system-spacing-gap-tight, 8px);
+  gap: var(--newport-component-comments-likes-gap);
   margin: 0;
-  color: var(--newport-system-color-text-primary, #fff);
-  font-size: var(--newport-system-typography-body-font-size, 16px);
+  padding: 0;
+  border: 0;
+  background: none;
+  color: var(--newport-component-comments-color-text-primary);
+  font: inherit;
+  font-size: var(--newport-component-comments-font-size-body);
+  cursor: pointer;
 }
 
-.comments .comments-likes::before {
+.comments .comments-likes:disabled {
+  cursor: default;
+}
+
+.comments .comments-like-icon {
+  display: flex;
+  flex: none;
+  align-items: center;
+  justify-content: center;
+  width: 26px;
+  height: 24px;
+  border-radius: 50%;
+}
+
+.comments .comments-like-icon::before {
   content: '';
   width: 20px;
   height: 20px;
   background-color: currentcolor;
   mask: url('/icons/like.svg') center / contain no-repeat;
+}
+
+.comments .comments-likes-liked .comments-like-icon {
+  background: var(--newport-component-comments-background-brand-secondary);
+}
+
+.comments .comments-likes:focus-visible {
+  outline: var(--newport-component-comments-outline-width-focus) solid var(--newport-component-comments-color-text-primary);
+  outline-offset: var(--newport-component-comments-outline-offset-width-focus);
 }
 
 .comments .comments-reply {
@@ -635,27 +672,79 @@ main > .section:has(> div > .comments) > div {
   padding: 0;
   border: 0;
   background: none;
-  color: var(--newport-system-color-brand-secondary, #00b140);
-  font-family: var(--newport-system-typography-body-font-family, "Gotham Book", gotham-book-fallback, sans-serif);
-  font-size: var(--newport-system-typography-body-font-size, 16px);
-  font-weight: var(--newport-system-typography-body-font-weight, 400);
-  line-height: var(--newport-system-typography-heading-line-height, 1);
+  color: var(--newport-component-comments-color-brand-secondary);
+  font-family: var(--newport-component-comments-font-family-body);
+  font-size: var(--newport-component-comments-font-size-body);
+  font-weight: var(--newport-component-comments-font-weight-body);
+  line-height: var(--newport-component-comments-line-height-heading);
   cursor: pointer;
 }
 
 .comments .comments-reply::before {
-  padding: 0 var(--newport-system-spacing-gap-slim, 6px) 0 var(--newport-system-spacing-inset-label, 3px);
-  color: var(--newport-system-color-text-primary, #fff);
+  padding: 0 var(--newport-component-comments-gap-slim) 0 var(--newport-component-comments-padding-inset-label);
+  color: var(--newport-component-comments-color-text-primary);
   content: '•';
 }
 
 .comments .comments-reply:focus-visible {
-  outline: var(--newport-system-border-width-focus, 3px) solid var(--newport-system-color-text-primary, #fff);
-  outline-offset: var(--newport-system-spacing-offset-focus, 3px);
+  outline: var(--newport-component-comments-outline-width-focus) solid var(--newport-component-comments-color-text-primary);
+  outline-offset: var(--newport-component-comments-outline-offset-focus);
+}
+
+/* a comment's reply box and its replies, under it across the comment's width */
+.comments .comments-reply-slot,
+.comments .comments-replies,
+.comments .comments-replies-more {
+  grid-column: 1 / -1;
+}
+
+.comments .comments-replies {
+  margin: 0;
+  padding: 0 0 0 var(--newport-component-comments-replies-padding-left);
+  list-style: none;
+}
+
+.comments .comments-replies[hidden],
+.comments .comments-replies-more[hidden] {
+  display: none;
+}
+
+/* View More Replies, as on the live page: small, bold and centered */
+.comments .comments-replies-more {
+  display: block;
+  margin: var(--newport-component-comments-replies-more-margin-top) auto var(--newport-component-comments-replies-more-margin-bottom);
+  padding: 0;
+  border: 0;
+  background: none;
+  color: var(--newport-component-comments-color-brand-secondary);
+  font-family: var(--newport-component-comments-font-family-body);
+  font-size: var(--newport-component-comments-replies-more-font-size);
+  font-weight: var(--newport-component-comments-font-weight-emphasis);
+  line-height: var(--newport-component-comments-replies-more-line-height);
+  cursor: pointer;
+}
+
+.comments .comments-replies-more:focus-visible {
+  outline: var(--newport-component-comments-outline-width-focus) solid var(--newport-component-comments-color-text-primary);
+  outline-offset: var(--newport-component-comments-outline-offset-width-focus);
+}
+
+.comments .comments-reply-slot .comments-notice {
+  margin: 0;
+}
+
+/* a published comment says so to screen readers; the comment itself is the visible answer */
+.comments .comments-notice-posted {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
 }
 
 .comments .comments-status {
-  margin: var(--newport-system-spacing-gap-comfortable, 24px) 0 0;
+  margin: var(--newport-component-comments-gap-comfortable) 0 0;
   text-align: center;
 }
 
@@ -665,17 +754,17 @@ main > .section:has(> div > .comments) > div {
 
 .comments .comments-more {
   display: block;
-  margin: var(--newport-system-spacing-gap-default, 16px) 0 0 auto;
+  margin: var(--newport-component-comments-gap-default) 0 0 auto;
   padding: 0;
   border: 0;
   background: transparent;
-  color: var(--newport-system-color-brand-primary, #ff5000);
-  font-family: var(--newport-system-typography-body-font-family, "Gotham Book", gotham-book-fallback, sans-serif);
-  font-size: var(--newport-system-typography-caption-font-size, 12px);
-  font-weight: var(--newport-system-typography-emphasis-font-weight, 700);
-  letter-spacing: var(--newport-system-typography-body-letter-spacing, 0.56px);
+  color: var(--newport-component-comments-color-brand-primary);
+  font-family: var(--newport-component-comments-font-family-body);
+  font-size: var(--newport-component-comments-more-font-size);
+  font-weight: var(--newport-component-comments-font-weight-emphasis);
+  letter-spacing: var(--newport-component-comments-more-letter-spacing);
   text-decoration: underline;
-  line-height: var(--newport-system-typography-link-line-height, 36px);
+  line-height: var(--newport-component-comments-line-height-link);
   cursor: pointer;
 }
 
@@ -684,8 +773,8 @@ main > .section:has(> div > .comments) > div {
 }
 
 .comments .comments-more:focus-visible {
-  outline: var(--newport-system-border-width-focus, 3px) solid var(--newport-system-color-text-primary, #fff);
-  outline-offset: var(--newport-system-spacing-offset-focus, 3px);
+  outline: var(--newport-component-comments-outline-width-focus) solid var(--newport-component-comments-color-text-primary);
+  outline-offset: var(--newport-component-comments-outline-offset-focus);
 }
 
 .comments .comments-more[hidden] {
@@ -695,14 +784,23 @@ main > .section:has(> div > .comments) > div {
 /* tablet: "View More Comments" sits at the left, under the list */
 @media (width < 992px) {
   .comments .comments-more {
-    margin: var(--newport-system-spacing-gap-default, 16px) auto 0 0;
+    margin: var(--newport-component-comments-gap-default) auto 0 0;
   }
 }
 
 @media (width >= 768px) {
+  .comments .comments-like-icon {
+    width: 32px;
+    height: 30px;
+  }
+
+  .comments .comments-replies-more {
+    line-height: var(--newport-component-comments-line-height-link);
+  }
+
   .comments .comments-item {
     grid-template-columns: 56px minmax(0, 1fr);
-    gap: var(--newport-system-spacing-gap-field, 20px);
+    column-gap: var(--newport-component-comments-gap-field);
   }
 
   .comments .comments-avatar {
@@ -711,7 +809,7 @@ main > .section:has(> div > .comments) > div {
   }
 
   .comments .comments-text {
-    font-size: var(--newport-system-typography-body-medium-font-size, 20px);
+    font-size: var(--newport-component-comments-text-font-size-md);
   }
 
   .comments .comments-input {
@@ -719,26 +817,35 @@ main > .section:has(> div > .comments) > div {
   }
 
   .comments .comments-terms-title {
-    font-size: var(--newport-system-typography-heading-1-font-size-desktop, 48px);
+    font-size: var(--newport-component-comments-terms-title-font-size-desktop);
   }
 
   .comments .comments-terms-text {
-    font-size: var(--newport-system-typography-lead-font-size-desktop, 26px);
-    line-height: var(--newport-system-typography-lead-line-height-desktop, 36px);
+    font-size: var(--newport-component-comments-terms-text-font-size-desktop);
+    line-height: var(--newport-component-comments-terms-text-line-height-md);
   }
 
   .comments .comments-terms-check {
-    font-size: var(--newport-system-typography-callout-font-size-desktop, 35px);
+    font-size: var(--newport-component-comments-terms-check-font-size-desktop);
   }
 
   .comments .comments-terms-submit {
     width: 212px;
     height: 83px;
-    border-radius: var(--newport-system-shape-radius-pill, 999px);
-    font-size: var(--newport-system-typography-control-font-size-large, 28px);
+    border-radius: var(--newport-component-comments-radius-pill);
+    font-size: var(--newport-component-comments-terms-submit-font-size-desktop);
   }
 
   .comments .comments-terms-cancel {
-    font-size: var(--newport-system-typography-secondary-action-font-size-desktop, 22px);
+    font-size: var(--newport-component-comments-terms-cancel-font-size-desktop);
+  }
+}
+
+/* the live alert is a little larger from 769px */
+@media (width > 768px) {
+  .comments .comments-notice-pending {
+    margin: var(--newport-component-comments-notice-pending-margin-block-md-up) 0;
+    font-size: var(--newport-component-comments-notice-pending-font-size-md-up);
+    line-height: 21.33px;
   }
 }

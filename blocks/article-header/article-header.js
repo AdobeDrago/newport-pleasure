@@ -27,6 +27,8 @@ function buildPicture(imgs, className) {
 }
 
 const FALLBACK_STATS = { likes: 0, comments: 0, liked: false };
+// fired on document by the comments block with { count }: the page's total comment count
+const COMMENT_COUNT_EVENT = 'comments:count';
 
 /**
  * Counts from the UGC service (mocks/ugc-article-stats.json on local and preview hosts).
@@ -84,6 +86,13 @@ function buildToolbar(config, stats) {
   };
 
   const comments = stat('comments', 'button', stats.comments, 'Comments');
+  // the comments block on the page knows the exact count (and its changes), as on the live site
+  const setComments = (count) => {
+    comments.querySelector('.article-header-value').textContent = count;
+    comments.setAttribute('aria-label', `Comments: ${count}`);
+  };
+  if (document.body.dataset.commentCount) setComments(document.body.dataset.commentCount);
+  document.addEventListener(COMMENT_COUNT_EVENT, (e) => setComments(Number(e.detail?.count) || 0));
   const likes = stat('likes', 'button', stats.likes, 'Likes');
   likes.setAttribute('aria-pressed', String(stats.liked));
   comments.addEventListener('click', () => {

@@ -684,9 +684,9 @@ main > .section.lounge-comments .comments .comments-body {
   text-align: left;
 }
 
-/* 90px under the last comment (its 40px margin collapses into this one), as on the live page */
+/* 90px under the last comment (its own 40px and these 50px), as on the live page */
 main > .section.lounge-comments .comments .comments-more {
-  margin-top: calc(var(--newport-system-spacing-section-block, 40px) + var(--newport-system-spacing-inset-panel-wide, 50px));
+  margin-top: var(--newport-system-spacing-inset-panel-wide, 50px);
   letter-spacing: inherit;
   line-height: var(--newport-system-typography-prose-line-height-mobile, 32px);
 }
@@ -780,8 +780,8 @@ main > .section.lounge-comments .comments .comments-guidelines {
 
 main > .section.lounge-comments .comments .comments-item {
   grid-template-columns: 40px minmax(0, 1fr);
-  gap: var(--newport-system-spacing-gap-snug, 10px);
-  margin-bottom: var(--newport-system-spacing-section-block, 40px);
+  column-gap: var(--newport-system-spacing-gap-snug, 10px);
+  margin-bottom: 0;
   padding: 0;
 }
 
@@ -815,7 +815,7 @@ main > .section.lounge-comments .comments .comments-likes {
   line-height: inherit;
 }
 
-main > .section.lounge-comments .comments .comments-likes::before {
+main > .section.lounge-comments .comments .comments-like-icon::before {
   width: 19px;
   height: 19px;
 }
@@ -832,7 +832,7 @@ main > .section.lounge-comments .comments .comments-reply {
 
   main > .section.lounge-comments .comments .comments-item {
     grid-template-columns: 46px minmax(0, 1fr);
-    gap: var(--newport-system-spacing-gap-snug, 10px);
+    column-gap: var(--newport-system-spacing-gap-snug, 10px);
   }
 
   main > .section.lounge-comments .comments .comments-name {
@@ -857,7 +857,7 @@ main > .section.lounge-comments .comments .comments-reply {
     font-size: var(--newport-system-typography-body-large-font-size-mobile, 18px);
   }
 
-  main > .section.lounge-comments .comments .comments-likes::before {
+  main > .section.lounge-comments .comments .comments-like-icon::before {
     width: 23px;
     height: 23px;
   }
