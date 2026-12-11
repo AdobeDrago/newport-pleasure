@@ -375,7 +375,7 @@ main > .section.login-panel > .default-content-wrapper img {
 }
 
 main > .section.login-panel > .login-wrapper {
-  padding: 0 var(--newport-component-section-panel-padding-inline) 51px;
+  padding: 0 var(--newport-component-section-panel-padding-inline) var(--newport-system-spacing-site-space-51);
 }
 
 main > .section.login-panel > .registration-wizard-wrapper {
@@ -398,7 +398,7 @@ main > .section.login-panel > .registration-wizard-wrapper {
   }
 
   main > .section.login-panel > .login-wrapper {
-    padding: 0 0 0 51px;
+    padding: 0 0 0 var(--newport-system-spacing-site-space-51);
   }
 
   main > .section.login-panel > .login-wrapper .login {
@@ -430,14 +430,14 @@ body.secure {
 
 /* The Lounge intro (Section Metadata style: lounge): centered logo and strapline */
 main > .section.lounge {
-  margin: 45px 0 0;
-  padding-bottom: 14px;
+  margin: var(--newport-system-spacing-section-snug) 0 0;
+  padding-bottom: var(--newport-system-spacing-rewards-space-14);
   text-align: center;
 }
 
 main > .section.lounge > .default-content-wrapper {
   max-width: none;
-  padding: 30px 0 0;
+  padding: var(--newport-system-spacing-section-lead) 0 0;
 }
 
 main > .section.lounge > .default-content-wrapper img {
@@ -449,13 +449,13 @@ main > .section.lounge > .default-content-wrapper img {
 
 main > .section.lounge > .default-content-wrapper p {
   margin: 0;
-  font-size: 18px;
+  font-size: var(--newport-system-typography-input-font-size);
   line-height: normal;
 }
 
 @media (width >= 769px) {
   main > .section.lounge > .default-content-wrapper p {
-    font-size: 24px;
+    font-size: var(--newport-system-typography-heading-3-font-size-mobile);
   }
 }
 
@@ -495,7 +495,7 @@ main > .section > .rewards-catalog-wrapper {
 /* single centered line above the panel (Section Metadata style: rewards-notice) */
 main > .section.rewards-notice {
   margin: 0;
-  padding: 30px 0;
+  padding: var(--newport-system-spacing-section-lead) 0;
 }
 
 main > .section.rewards-notice > .default-content-wrapper {
@@ -505,8 +505,8 @@ main > .section.rewards-notice > .default-content-wrapper {
 
 main > .section.rewards-notice > .default-content-wrapper p {
   margin: 0;
-  font-size: 15px;
-  line-height: 18px;
+  font-size: var(--newport-system-typography-status-font-size);
+  line-height: var(--newport-system-typography-action-line-height);
   text-align: center;
 }
 
@@ -514,7 +514,7 @@ main > .section.rewards-notice > .default-content-wrapper p {
 main > .section.rewards-panel {
   max-width: 1920px;
   margin: 0 auto;
-  padding: 30px 0;
+  padding: var(--newport-system-spacing-section-lead) 0;
 
   /* the phone copy of the texture, as body.rewards above; the source's file from md */
   background: url('./images/rewards-panel-background-mobile.webp') center / cover;
@@ -530,35 +530,35 @@ main > .section.rewards-panel > .default-content-wrapper {
   box-sizing: border-box;
   display: flow-root;
   max-width: 1640px;
-  padding: 0 15px;
+  padding: 0 var(--newport-system-spacing-inset-field);
   text-align: center;
 }
 
 main > .section.rewards-panel.padding-large {
-  padding: 25px 0;
+  padding: var(--newport-system-spacing-inset-panel) 0;
 }
 
 main > .section.rewards-panel > .default-content-wrapper h2 {
-  margin: 0 0 12px;
-  font-size: 44.8px;
+  margin: 0 0 var(--newport-system-spacing-inset-label-offset);
+  font-size: var(--newport-system-typography-site-size-44-8);
   line-height: 44.8px;
 }
 
 main > .section.rewards-panel > .default-content-wrapper p {
-  margin: 22px 0 0;
-  font-size: 15px;
-  line-height: 18px;
+  margin: var(--newport-system-spacing-inset-option) 0 0;
+  font-size: var(--newport-system-typography-status-font-size);
+  line-height: var(--newport-system-typography-action-line-height);
 }
 
 /* gap above the legal copy, and below it before the panel ends */
 main > .section.rewards-panel > :where(div) + .default-content-wrapper {
   margin-top: 53px;
-  padding-bottom: 30px;
+  padding-bottom: var(--newport-system-spacing-section-lead);
 }
 
 /* the button row keeps the plain tile spacing */
 main > .section.rewards-panel > :where(div) + .default-content-wrapper:where(:has(.button-wrapper)) {
-  margin-top: 30px;
+  margin-top: var(--newport-system-spacing-section-lead);
   padding-bottom: 0;
 }
 
@@ -570,12 +570,12 @@ main > .section.rewards-panel a.button:any-link {
   border-color: transparent;
   background: linear-gradient(90deg, #ca9a36 43.48%, #ffe592);
   color: #002611;
-  font-size: 20px;
+  font-size: var(--newport-system-typography-control-font-size);
 }
 
 main > .section.rewards-panel a.button:any-link:hover,
 main > .section.rewards-panel a.button:any-link:focus-visible {
-  border: 2px solid transparent;
+  border: var(--newport-system-border-width-default) solid transparent;
   background: linear-gradient(90deg, #ca9a36 43.48%, #ffe592);
   color: #002611;
   filter: brightness(1.08);
@@ -586,7 +586,7 @@ main > .section.rewards-panel > .reward-list-wrapper:has(.carousel) {
 }
 
 main > .section.rewards-panel > .default-content-wrapper p.button-wrapper {
-  margin: 37px 0 8px;
+  margin: 37px 0 var(--newport-system-spacing-rewards-space-8);
 }
 
 @media (width >= 768px) {
@@ -601,27 +601,27 @@ main > .section.rewards-panel > .default-content-wrapper p.button-wrapper {
 
   main > .section.rewards-notice > .default-content-wrapper p,
   main > .section.rewards-panel > .default-content-wrapper p {
-    font-size: 18px;
+    font-size: var(--newport-system-typography-input-font-size);
     line-height: normal;
   }
 
   main > .section.rewards-panel.padding-large {
-    padding: 50px 0;
+    padding: var(--newport-system-spacing-inset-panel-wide) 0;
   }
 
   main > .section.rewards-panel > .default-content-wrapper h2 {
-    margin-bottom: 26px;
-    font-size: 72px;
+    margin-bottom: var(--newport-system-spacing-inset-roomy);
+    font-size: var(--newport-system-typography-survey-title-font-size-desktop);
     line-height: 78.5px;
   }
 
   main > .section.rewards-panel > :where(div) + .default-content-wrapper {
     margin-top: 99px;
-    padding-bottom: 75px;
+    padding-bottom: var(--newport-system-spacing-site-space-75);
   }
 
   main > .section.rewards-panel > :where(div) + .default-content-wrapper:where(:has(.button-wrapper)) {
-    margin-top: 75px;
+    margin-top: var(--newport-system-spacing-site-space-75);
     padding-bottom: 0;
   }
 }
@@ -631,7 +631,7 @@ main > .section.lounge-article {
   box-sizing: border-box;
   max-width: 925px;
   margin: 0 auto;
-  padding: 50px 15px 56px;
+  padding: var(--newport-system-spacing-inset-panel-wide) var(--newport-system-spacing-inset-field) var(--newport-system-spacing-section-wide);
 }
 
 main > .section.lounge-article > div {
@@ -642,7 +642,7 @@ main > .section.lounge-article > div {
 /* stylelint-disable-next-line no-descending-specificity -- different sections / exclusive inputs never match the same element */
 main > .section.lounge-article > .default-content-wrapper p {
   margin: 0;
-  font-size: 19.2px;
+  font-size: var(--newport-system-typography-site-size-19-2);
   line-height: normal;
 }
 
@@ -657,7 +657,7 @@ main > .section.lounge-comments {
 @media (width < 768px) {
   main > .section.lounge-article,
   main > .section.lounge-comments {
-    letter-spacing: var(--newport-system-typography-body-letter-spacing-mobile, 0.48px);
+    letter-spacing: var(--newport-system-typography-body-letter-spacing-mobile);
   }
 }
 
@@ -676,23 +676,23 @@ main > .section.lounge-comments .comments .comments-toggle {
 /* Lounge comments: the live lounge article's cmp-comments (the leaderboard keeps the block's own look).
    Avatar and button dimensions are geometry and stay literal. */
 main > .section.lounge-comments .comments {
-  padding-top: var(--newport-system-spacing-section-spacious, 71px);
-  padding-bottom: var(--newport-system-spacing-section-snug, 45px);
+  padding-top: var(--newport-system-spacing-section-spacious);
+  padding-bottom: var(--newport-system-spacing-section-snug);
 }
 
 main > .section.lounge-comments .comments .comments-body {
   text-align: left;
 }
 
-/* 90px under the last comment (its 40px margin collapses into this one), as on the live page */
+/* 90px under the last comment (its own 40px and these 50px), as on the live page */
 main > .section.lounge-comments .comments .comments-more {
-  margin-top: calc(var(--newport-system-spacing-section-block, 40px) + var(--newport-system-spacing-inset-panel-wide, 50px));
+  margin-top: var(--newport-system-spacing-inset-panel-wide);
   letter-spacing: inherit;
-  line-height: var(--newport-system-typography-prose-line-height-mobile, 32px);
+  line-height: var(--newport-system-typography-prose-line-height-mobile);
 }
 
 main > .section.lounge-comments .comments .comments-compose-user {
-  gap: var(--newport-system-spacing-gap-cozy, 11px);
+  gap: var(--newport-system-spacing-gap-cozy);
 }
 
 main > .section.lounge-comments .comments .comments-avatar {
@@ -708,34 +708,34 @@ main > .section.lounge-comments .comments .comments-head {
 
 main > .section.lounge-comments .comments .comments-name,
 main > .section.lounge-comments .comments .comments-location {
-  font-family: var(--newport-system-typography-emphasis-font-family, "Gotham Bold", gotham-book-fallback, sans-serif);
-  font-size: var(--newport-system-typography-label-font-size, 14px);
-  font-weight: var(--newport-system-typography-emphasis-font-weight, 700);
+  font-family: var(--newport-system-typography-emphasis-font-family);
+  font-size: var(--newport-system-typography-label-font-size);
+  font-weight: var(--newport-system-typography-emphasis-font-weight);
   line-height: normal;
 }
 
 main > .section.lounge-comments .comments .comments-name {
-  padding-right: var(--newport-system-spacing-gap-snug, 10px);
+  padding-right: var(--newport-system-spacing-gap-snug);
 }
 
 main > .section.lounge-comments .comments .comments-form {
-  margin-top: var(--newport-system-spacing-gap-generous, 21px);
+  margin-top: var(--newport-system-spacing-gap-generous);
 }
 
 main > .section.lounge-comments .comments .comments-input {
   height: 178px;
   min-height: 178px;
-  padding: var(--newport-system-spacing-inset-medium, 18px) var(--newport-system-spacing-inset-icon, 55px) var(--newport-system-spacing-inset-medium, 18px) var(--newport-system-spacing-gap-close, 13px);
-  border-color: var(--newport-system-color-border-control, #767676);
-  border-radius: var(--newport-system-shape-radius-field, 15px);
-  font-size: var(--newport-system-typography-body-font-size, 16px);
-  line-height: var(--newport-system-typography-prose-line-height-mobile, 32px);
+  padding: var(--newport-system-spacing-inset-medium) var(--newport-system-spacing-inset-icon) var(--newport-system-spacing-inset-medium) var(--newport-system-spacing-gap-close);
+  border-color: var(--newport-system-color-border-control);
+  border-radius: var(--newport-system-shape-radius-field);
+  font-size: var(--newport-system-typography-body-font-size);
+  line-height: var(--newport-system-typography-prose-line-height-mobile);
   resize: none;
 }
 
 main > .section.lounge-comments .comments .comments-counter {
-  margin: var(--newport-system-spacing-gap-cozy, 11px) 0 0;
-  font-family: var(--newport-system-typography-emphasis-font-family, "Gotham Bold", gotham-book-fallback, sans-serif);
+  margin: var(--newport-system-spacing-gap-cozy) 0 0;
+  font-family: var(--newport-system-typography-emphasis-font-family);
 }
 
 main > .section.lounge-comments .comments .comments-share {
@@ -745,83 +745,83 @@ main > .section.lounge-comments .comments .comments-share {
   box-sizing: border-box;
   min-width: 240px;
   max-width: 325px;
-  height: var(--newport-system-size-control-button-height, 60px);
-  padding: 0 var(--newport-system-spacing-inset-panel, 25px);
-  border: var(--newport-system-border-width-emphasis, 5px) solid transparent;
-  border-radius: var(--newport-system-shape-radius-control, 10px);
+  height: var(--newport-system-size-control-button-height);
+  padding: 0 var(--newport-system-spacing-inset-panel);
+  border: var(--newport-system-border-width-emphasis) solid transparent;
+  border-radius: var(--newport-system-shape-radius-control);
   background-clip: border-box;
-  font-family: var(--newport-system-typography-action-font-family, "Druk Wide Bold", druk-wide-fallback, sans-serif);
-  font-size: var(--newport-system-typography-action-font-size, 18px);
-  font-weight: var(--newport-system-typography-action-font-weight, 400);
-  letter-spacing: var(--newport-system-typography-action-letter-spacing, 0.42px);
-  line-height: var(--newport-system-typography-action-line-height, 18px);
+  font-family: var(--newport-system-typography-action-font-family);
+  font-size: var(--newport-system-typography-action-font-size);
+  font-weight: var(--newport-system-typography-action-font-weight);
+  letter-spacing: var(--newport-system-typography-action-letter-spacing);
+  line-height: var(--newport-system-typography-action-line-height);
 }
 
 main > .section.lounge-comments .comments .comments-share:disabled {
   border: 0;
-  background: var(--newport-system-color-action-secondary-background, #afafaf);
-  color: var(--newport-system-color-text-primary, #fff);
+  background: var(--newport-system-color-action-secondary-background);
+  color: var(--newport-system-color-text-primary);
 }
 
 main > .section.lounge-comments .comments .comments-share:hover:not(:disabled) {
-  border-color: var(--newport-system-color-action-primary-ring, #cb360080);
-  background-color: var(--newport-system-color-action-primary-background-hover, #cb3600);
+  border-color: var(--newport-system-color-action-primary-ring);
+  background-color: var(--newport-system-color-action-primary-background-hover);
   background-clip: padding-box;
 }
 
 main > .section.lounge-comments .comments .comments-guidelines {
   align-self: stretch;
-  font-family: var(--newport-system-typography-emphasis-font-family, "Gotham Bold", gotham-book-fallback, sans-serif);
-  font-weight: var(--newport-system-typography-body-font-weight, 400);
+  font-family: var(--newport-system-typography-emphasis-font-family);
+  font-weight: var(--newport-system-typography-body-font-weight);
   letter-spacing: 0;
-  line-height: var(--newport-system-typography-copy-line-height, 21px);
+  line-height: var(--newport-system-typography-copy-line-height);
   text-align: center;
 }
 
 main > .section.lounge-comments .comments .comments-item {
   grid-template-columns: 40px minmax(0, 1fr);
-  gap: var(--newport-system-spacing-gap-snug, 10px);
-  margin-bottom: var(--newport-system-spacing-section-block, 40px);
+  column-gap: var(--newport-system-spacing-gap-snug);
+  margin-bottom: 0;
   padding: 0;
 }
 
 main > .section.lounge-comments .comments .comments-date {
-  font-family: var(--newport-system-typography-emphasis-font-family, "Gotham Bold", gotham-book-fallback, sans-serif);
-  font-weight: var(--newport-system-typography-copy-font-weight, 325);
-  color: var(--newport-system-color-text-primary, #fff);
+  font-family: var(--newport-system-typography-emphasis-font-family);
+  font-weight: var(--newport-system-typography-copy-font-weight);
+  color: var(--newport-system-color-text-primary);
   letter-spacing: 0.04em;
-  line-height: var(--newport-system-typography-copy-line-height, 21px);
+  line-height: var(--newport-system-typography-copy-line-height);
 }
 
 main > .section.lounge-comments .comments .comments-text {
-  margin: 0 0 var(--newport-system-spacing-inset-field, 15px);
-  padding-top: var(--newport-system-spacing-gap-moderate, 17px);
-  font-weight: var(--newport-system-typography-copy-font-weight, 325);
+  margin: 0 0 var(--newport-system-spacing-inset-field);
+  padding-top: var(--newport-system-spacing-gap-moderate);
+  font-weight: var(--newport-system-typography-copy-font-weight);
   letter-spacing: 0;
-  line-height: var(--newport-system-typography-copy-line-height, 21px);
+  line-height: var(--newport-system-typography-copy-line-height);
 }
 
 main > .section.lounge-comments .comments .comments-actions {
   align-items: stretch;
   margin: 0;
-  line-height: var(--newport-system-typography-meta-line-height-mobile, 28px);
+  line-height: var(--newport-system-typography-meta-line-height-mobile);
 }
 
 main > .section.lounge-comments .comments .comments-likes {
-  gap: var(--newport-system-spacing-inset-label, 3px);
-  font-size: var(--newport-system-typography-label-font-size, 14px);
-  font-weight: var(--newport-system-typography-emphasis-font-weight, 700);
+  gap: var(--newport-system-spacing-inset-label);
+  font-size: var(--newport-system-typography-label-font-size);
+  font-weight: var(--newport-system-typography-emphasis-font-weight);
   letter-spacing: 0;
   line-height: inherit;
 }
 
-main > .section.lounge-comments .comments .comments-likes::before {
+main > .section.lounge-comments .comments .comments-like-icon::before {
   width: 19px;
   height: 19px;
 }
 
 main > .section.lounge-comments .comments .comments-reply {
-  font-weight: var(--newport-system-typography-emphasis-font-weight, 700);
+  font-weight: var(--newport-system-typography-emphasis-font-weight);
 }
 
 @media (width >= 768px) {
@@ -832,32 +832,32 @@ main > .section.lounge-comments .comments .comments-reply {
 
   main > .section.lounge-comments .comments .comments-item {
     grid-template-columns: 46px minmax(0, 1fr);
-    gap: var(--newport-system-spacing-gap-snug, 10px);
+    column-gap: var(--newport-system-spacing-gap-snug);
   }
 
   main > .section.lounge-comments .comments .comments-name {
-    font-size: var(--newport-system-typography-body-large-font-size-mobile, 18px);
+    font-size: var(--newport-system-typography-body-large-font-size-mobile);
   }
 
   main > .section.lounge-comments .comments .comments-location {
-    font-size: var(--newport-system-typography-body-font-size, 16px);
+    font-size: var(--newport-system-typography-body-font-size);
   }
 
   main > .section.lounge-comments .comments .comments-input {
-    font-size: var(--newport-system-typography-input-font-size, 18px);
-    line-height: var(--newport-system-typography-lead-line-height-desktop, 36px);
+    font-size: var(--newport-system-typography-input-font-size);
+    line-height: var(--newport-system-typography-lead-line-height-desktop);
   }
 
   main > .section.lounge-comments .comments .comments-actions,
   main > .section.lounge-comments .comments .comments-more {
-    line-height: var(--newport-system-typography-link-line-height, 36px);
+    line-height: var(--newport-system-typography-link-line-height);
   }
 
   main > .section.lounge-comments .comments .comments-likes {
-    font-size: var(--newport-system-typography-body-large-font-size-mobile, 18px);
+    font-size: var(--newport-system-typography-body-large-font-size-mobile);
   }
 
-  main > .section.lounge-comments .comments .comments-likes::before {
+  main > .section.lounge-comments .comments .comments-like-icon::before {
     width: 23px;
     height: 23px;
   }
@@ -867,21 +867,21 @@ main > .section.lounge-comments .comments .comments-reply {
 main > .section.lounge-comments > .default-content-wrapper {
   box-sizing: border-box;
   max-width: 925px;
-  padding: 0 15px;
+  padding: 0 var(--newport-system-spacing-inset-field);
 }
 
 main > .section.lounge-comments h1 {
   margin: 68.5px 0 0;
   color: var(--brand-green);
-  font-size: 85px;
+  font-size: var(--newport-system-typography-site-size-85);
   letter-spacing: inherit;
   line-height: 80px;
 }
 
 main > .section.lounge-comments > .default-content-wrapper p {
   margin: 0;
-  font-size: var(--newport-system-typography-body-large-font-size-desktop, 24px);
-  line-height: var(--newport-system-typography-prose-line-height-mobile, 32px);
+  font-size: var(--newport-system-typography-body-large-font-size-desktop);
+  line-height: var(--newport-system-typography-prose-line-height-mobile);
 }
 
 /* no gap above the first paragraph (the button row keeps its own). In the editor every
@@ -895,24 +895,24 @@ main > .section.rewards-panel > .default-content-wrapper > .prosemirror-editor:f
 @media (width >= 768px) {
   main > .section.lounge-article {
     margin-top: 0;
-    padding: 50px 40px 56px;
+    padding: var(--newport-system-spacing-inset-panel-wide) var(--newport-system-spacing-section-block) var(--newport-system-spacing-section-wide);
   }
 
   main > .section.lounge-comments h1 {
-    margin-top: var(--newport-system-spacing-heading-offset-tablet, 72.5px);
-    font-size: 90px;
+    margin-top: var(--newport-system-spacing-heading-offset-tablet);
+    font-size: var(--newport-system-typography-site-size-90);
   }
 }
 
 @media (width > 768px) {
   main > .section.lounge-comments h1 {
-    margin-top: var(--newport-system-spacing-heading-offset-desktop, 39.27px);
+    margin-top: var(--newport-system-spacing-heading-offset-desktop);
   }
 }
 
 @media (width >= 1200px) {
   main > .section.lounge-comments > .default-content-wrapper p {
-    font-size: var(--newport-system-typography-subheading-font-size-desktop, 28px);
+    font-size: var(--newport-system-typography-subheading-font-size-desktop);
     line-height: normal;
   }
 }
@@ -940,7 +940,7 @@ main > .section.survey-header + .section {
 }
 
 main > .section.survey-header > .default-content-wrapper h2 {
-  margin: 25px 0 0;
+  margin: var(--newport-system-spacing-inset-panel) 0 0;
   color: var(--newport-system-color-brand-secondary);
   font-family: var(--newport-system-typography-heading-font-family);
   font-size: var(--newport-system-typography-survey-title-font-size-mobile);

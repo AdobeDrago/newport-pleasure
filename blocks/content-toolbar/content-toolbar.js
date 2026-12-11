@@ -1,6 +1,8 @@
 import { articleStats, likeArticle } from '../../scripts/ugc-api.js';
 
 const DEFAULT_PROGRAM = '79';
+// fired on document by the comments block with { count }: the page's total comment count
+const COMMENT_COUNT_EVENT = 'comments:count';
 
 function el(tag, className, text) {
   const node = document.createElement(tag);
@@ -67,6 +69,13 @@ function setCount(item, value, label) {
 async function loadCounts({
   like, comments, views, programId,
 }) {
+  // the comments block on the page knows the exact count (and its changes): it wins
+  const { commentCount } = document.body.dataset;
+  let commentTotal = commentCount ? Number(commentCount) : null;
+  document.addEventListener(COMMENT_COUNT_EVENT, (e) => {
+    commentTotal = Number(e.detail?.count) || 0;
+    setCount(comments, commentTotal, 'Comments');
+  });
   let stats;
   try {
     stats = await articleStats({ programId });
@@ -78,7 +87,7 @@ async function loadCounts({
   let { likes } = stats;
   setCount(like, likes, 'Likes');
   like.setAttribute('aria-pressed', String(stats.liked));
-  setCount(comments, stats.comments, 'Comments');
+  setCount(comments, commentTotal ?? stats.comments, 'Comments');
   if (stats.views !== null) setCount(views, stats.views, 'Views');
 
   comments.addEventListener('click', () => {
