@@ -50,7 +50,8 @@ async function loadEntries(source) {
 function sortEntries(entries, sort) {
   const key = { votes: 'likes', most_commented: 'comments' }[sort];
   const byDate = (a, b) => String(b.date || '').localeCompare(String(a.date || ''));
-  return [...entries].sort((a, b) => (key ? (Number(b[key]) || 0) - (Number(a[key]) || 0) : 0) || byDate(a, b));
+  const byCount = (a, b) => (key ? (Number(b[key]) || 0) - (Number(a[key]) || 0) : 0);
+  return [...entries].sort((a, b) => byCount(a, b) || byDate(a, b));
 }
 
 function countButton(type, count, label) {
