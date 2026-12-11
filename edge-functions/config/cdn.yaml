@@ -28,3 +28,8 @@ data:
         action:
           type: selectAemOrigin
           originName: edgefunction-newport-edge-function
+      - name: route-profile-to-edge-function
+        when: { reqProperty: path, like: "/profile/*" }
+        action:
+          type: selectAemOrigin
+          originName: edgefunction-newport-edge-function

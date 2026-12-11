@@ -7,9 +7,9 @@
 // `localhost`, not 127.0.0.1: cookies belong to the host that sets them, so the session cookie
 // must come from the same host as the page to show up with the page's cookies
 const LOCAL_API = 'http://localhost:7676';
-const SITE_KEY = 'newport';
+export const SITE_KEY = 'newport';
 
-function apiBase() {
+export function apiBase() {
   return ['localhost', '127.0.0.1'].includes(window.location.hostname) ? LOCAL_API : '';
 }
 

@@ -18,6 +18,7 @@ import { localCorsHeaders } from "./shared/cors/cors.js";
 import { log } from "./shared/logging/log.js";
 import { routes as loginRoutes } from "./modules/login/index.js";
 import { routes as registrationRoutes } from "./modules/registration/index.js";
+import { routes as profileRoutes } from "./modules/profile/index.js";
 import { routes as secureRoutes } from "./modules/secure/index.js";
 import { findRoute } from "./shared/routing/routes.js";
 
@@ -25,6 +26,7 @@ import { findRoute } from "./shared/routing/routes.js";
 const routes = [
   ...loginRoutes,
   ...registrationRoutes,
+  ...profileRoutes,
   ...secureRoutes,
 ];
 
