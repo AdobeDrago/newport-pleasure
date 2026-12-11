@@ -349,8 +349,17 @@
   color: var(--newport-component-rewards-history-ink-color);
   font-family: var(--newport-component-rewards-history-heading-font-family);
   font-size: var(--newport-component-rewards-history-font-size-18);
+  line-height: normal;
   text-transform: uppercase;
   cursor: pointer;
+}
+
+/* Load More on hover and keyboard focus, as on the live site */
+.rewards-history .rewards-history-more:hover,
+.rewards-history .rewards-history-more:focus-visible {
+  background:
+    linear-gradient(90deg, var(--newport-component-rewards-history-more-hover-start) 43%, var(--newport-component-rewards-history-more-hover-end)) padding-box,
+    linear-gradient(90deg, var(--newport-component-rewards-history-more-border-hover-start) 43%, var(--newport-component-rewards-history-more-border-hover-end)) border-box;
 }
 
 .rewards-history .rewards-history-more:focus-visible,

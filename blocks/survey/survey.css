@@ -213,9 +213,9 @@
   resize: vertical;
 }
 
-.survey .survey-input:focus-visible {
-  outline: var(--newport-component-survey-outline-width-2) solid var(--newport-component-survey-focus-color);
-  outline-offset: var(--newport-component-survey-outline-offset-3);
+.survey .survey-input:focus {
+  border-color: var(--newport-component-survey-control-border);
+  outline: none;
 }
 
 /* a question that needs attention: its message under it, its fields outlined */
@@ -296,6 +296,15 @@
 /* the home link shows under the survey, once it is there */
 .survey.survey-loading .survey-home {
   display: none;
+}
+
+/* Submit and the home link on hover and keyboard focus, as on the live form */
+.survey .survey-submit:focus-visible,
+.survey .survey-home:hover,
+.survey .survey-home:focus-visible,
+.survey .survey-submit:not([aria-disabled='true']):hover {
+  border-color: var(--newport-component-survey-submit-hover-border);
+  background: var(--newport-component-survey-submit-hover-background);
 }
 
 /* in place of the form: sent, ended, already answered or cannot load */

@@ -1616,6 +1616,10 @@
   --newport-component-rewards-history-title-line-height-xl: var(--newport-system-typography-meta-line-height-mobile);
   --newport-component-rewards-history-cell-line-height-xl: var(--newport-system-typography-copy-line-height);
   --newport-component-rewards-history-description-font-size-xl: var(--newport-system-typography-label-font-size);
+  --newport-component-rewards-history-more-hover-start: var(--newport-system-color-action-reward-background-hover-start);
+  --newport-component-rewards-history-more-hover-end: var(--newport-system-color-action-reward-background-hover-end);
+  --newport-component-rewards-history-more-border-hover-start: var(--newport-system-color-action-reward-border-hover-start);
+  --newport-component-rewards-history-more-border-hover-end: var(--newport-system-color-action-reward-border-hover-end);
   --newport-component-survey-color: var(--newport-system-color-text-primary);
   --newport-component-survey-font-family: var(--newport-system-typography-body-font-family);
   --newport-component-survey-font-weight: var(--newport-system-typography-emphasis-font-weight);
@@ -1674,4 +1678,6 @@
   --newport-component-survey-intro-margin-top-md-up: var(--newport-system-spacing-rewards-space-20);
   --newport-component-survey-intro-margin-top-xl: var(--newport-system-spacing-inset-default);
   --newport-component-survey-intro-line-height-xl: var(--newport-system-typography-copy-line-height);
+  --newport-component-survey-submit-hover-background: var(--newport-system-color-action-primary-background-hover);
+  --newport-component-survey-submit-hover-border: var(--newport-system-color-action-primary-ring);
 }
