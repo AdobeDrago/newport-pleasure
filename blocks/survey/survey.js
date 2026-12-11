@@ -1,4 +1,4 @@
-const CONFIG_KEYS = ['intro', 'submit', 'success', 'error', 'endpoint', 'program'];
+const CONFIG_KEYS = ['intro', 'submit', 'success', 'error', 'endpoint', 'program', 'home'];
 const TYPES = ['radio', 'checkbox', 'text', 'textarea'];
 
 function el(tag, className, text) {
@@ -16,11 +16,12 @@ function el(tag, className, text) {
 function readOptions(cell) {
   if (!cell) return [];
   const items = [...cell.querySelectorAll('li')];
-  const nodes = items.length ? items : [...cell.querySelectorAll('p')];
-  const values = (nodes.length ? nodes.map((n) => n.textContent) : cell.textContent.split('\n'))
-    .map((v) => v.trim())
-    .filter(Boolean);
-  return values;
+  if (items.length) return items.map((n) => n.textContent.trim()).filter(Boolean);
+  // paragraphs and line breaks both separate options (DA delivers `Yes<br>No` in the cell)
+  const copy = cell.cloneNode(true);
+  copy.querySelectorAll('br').forEach((br) => br.replaceWith('\n'));
+  copy.querySelectorAll('p, div').forEach((n) => n.append('\n'));
+  return copy.textContent.split('\n').map((v) => v.trim()).filter(Boolean);
 }
 
 /**
@@ -33,7 +34,7 @@ function readSurvey(block) {
   const config = {};
   const questions = [];
   [...block.children].forEach((row) => {
-    const [first, second, third, fourth] = [...row.children];
+    const [first, second, third, fourth, fifth] = [...row.children];
     if (!first) return;
     const key = first.textContent.trim().toLowerCase();
     if (CONFIG_KEYS.includes(key)) {
@@ -46,6 +47,7 @@ function readSurvey(block) {
       type: TYPES.includes(type) ? type : 'text',
       options: readOptions(third),
       required: /^(true|yes|required|y)$/i.test(fourth?.textContent.trim() || ''),
+      placeholder: fifth?.textContent.trim() || '',
     });
   });
   return { config, questions };
@@ -83,9 +85,10 @@ function buildQuestion(question, index, formId) {
   } else {
     const input = el(question.type === 'textarea' ? 'textarea' : 'input', 'survey-input');
     if (question.type === 'text') input.type = 'text';
+    if (question.placeholder) input.placeholder = question.placeholder;
     input.name = name;
     input.id = `${formId}-${name}`;
-    input.setAttribute('aria-labelledby', legend.id || '');
+    input.setAttribute('aria-labelledby', legend.id);
     group.append(input);
   }
   return group;
@@ -125,8 +128,10 @@ async function send(endpoint, program, answers) {
  *     error | message shown when required questions are blank or sending fails
  *     endpoint | URL that receives the answers as JSON; without it the form runs in mock mode
  *     program | program id sent with the answers
+ *     home | link (e.g. Rewards Home) shown as a button under the submit button
  *   Questions, one per row:
- *     question text | type (radio, checkbox, text, textarea) | options (list) | required (yes)
+ *     question text | type (radio, checkbox, text, textarea) | options (list) | required (yes) |
+ *     placeholder (text and textarea only)
  * @param {Element} block The block element
  */
 export default function decorate(block) {
@@ -176,5 +181,9 @@ export default function decorate(block) {
     }
   });
 
-  block.replaceChildren(form);
+  const homeLink = config.home?.querySelector('a[href]');
+  const home = homeLink ? el('a', 'survey-home', homeLink.textContent.trim() || 'Rewards Home') : null;
+  if (home) home.href = homeLink.href;
+
+  block.replaceChildren(...[form, home].filter(Boolean));
 }
