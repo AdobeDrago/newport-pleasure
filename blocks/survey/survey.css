@@ -86,33 +86,59 @@ main > .section:has(> div > .survey) > div {
   cursor: pointer;
 }
 
+.survey .survey-text .survey-label,
+.survey .survey-textarea .survey-label {
+  margin-bottom: 10px;
+  text-transform: uppercase;
+}
+
 .survey .survey-input {
   box-sizing: border-box;
+  display: block;
   width: 100%;
-  border: 0;
-  border-bottom: 1px solid var(--newport-system-color-brand-secondary, #00b140);
-  padding: 8px 0;
-  background: none;
+  height: 58px;
+  border: 2px solid var(--newport-system-color-border-input, #666);
+  padding: 0 16px;
+  background: var(--newport-system-color-surface-default, #000);
   color: inherit;
   font: inherit;
 }
 
-.survey textarea.survey-input {
-  min-height: 100px;
-  border: 1px solid var(--newport-system-color-brand-secondary, #00b140);
-  padding: 8px 12px;
+.survey .survey-input::placeholder {
+  color: var(--newport-system-color-text-disabled, #888);
 }
 
-.survey .survey-submit {
-  min-width: 160px;
+.survey textarea.survey-input {
+  height: auto;
+  min-height: 120px;
+  padding: 12px 16px;
+}
+
+.survey .survey-submit,
+.survey .survey-home {
+  display: block;
+  box-sizing: border-box;
+  width: 240px;
+  max-width: 100%;
+  height: 60px;
+  margin: 0 auto;
   border: 0;
-  border-radius: 0;
-  padding: 14px 32px;
-  background: var(--newport-system-color-brand-primary, #ff6a13);
-  color: inherit;
+  border-radius: 10px;
+  padding: 0 25px;
+  background: var(--newport-system-color-brand-primary, #ff5000);
+  color: var(--newport-system-color-text-primary, #fff);
   font-family: var(--newport-system-typography-action-font-family, sans-serif);
+  font-size: 18px;
+  line-height: 60px;
+  text-align: center;
+  text-decoration: none;
   text-transform: uppercase;
   cursor: pointer;
+}
+
+.survey .survey-home {
+  width: 304px;
+  margin-top: 100px;
 }
 
 .survey .survey-submit:disabled {
