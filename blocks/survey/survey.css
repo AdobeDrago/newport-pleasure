@@ -1,135 +1,276 @@
-/* survey: values measured from the live Rewards welcome survey (stage). */
-main > .section:has(> div > .survey) > div {
+/*
+ * survey. Measured on www.newport-pleasure.com/secure/rewards/welcome-survey.html (the
+ * aem-form-survey form). Mobile first; the live sizes change at 768px, 769px and 1200px.
+ */
+
+/* the form runs the width of the page, 15px from its edges, as on the live site */
+.survey-container > .survey-wrapper {
   max-width: none;
-  padding: 0;
+  padding: 0 var(--newport-component-survey-padding-15);
 }
 
 .survey {
   box-sizing: border-box;
-  max-width: 1000px;
-  margin: 0 auto;
-  padding: 30px 16px;
-  color: var(--newport-system-color-text-primary, #fff);
-  font-family: var(--newport-system-typography-body-font-family, sans-serif);
+  padding: var(--newport-component-survey-block-padding-block) var(--newport-component-survey-padding-40);
+  color: var(--newport-component-survey-color);
+  font-family: var(--newport-component-survey-font-family);
+  letter-spacing: var(--newport-component-survey-letter-spacing);
+}
+
+.survey p {
+  margin: 0;
+}
+
+/* while the survey loads: room for its first questions, so the footer does not jump */
+.survey.survey-loading {
+  min-height: 600px;
+}
+
+.survey .survey-sr-only {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
 }
 
 .survey .survey-intro {
-  margin: 0 0 30px;
-  font-size: 16px;
+  margin: 23.45px 0 0;
+  font-size: var(--newport-component-survey-font-size-15);
+  line-height: var(--newport-component-survey-line-height-18);
 }
 
+/* a question */
 .survey .survey-question {
   min-width: 0;
-  margin: 0 0 40px;
-  border: 0;
+  margin: 0 0 var(--newport-component-survey-margin-15);
   padding: 0;
+  border: 0;
 }
 
 .survey .survey-label {
   display: block;
+  box-sizing: border-box;
   width: 100%;
-  margin: 0 0 20px;
-  padding: 0;
-  font-size: 16px;
-  line-height: 1.4;
-}
-
-.survey .survey-label p {
-  display: inline;
-  margin: 0;
+  margin: 0 0 var(--newport-component-survey-label-margin-bottom);
+  padding: var(--newport-component-survey-padding-25) 0 0;
+  font-size: var(--newport-component-survey-font-size-16);
+  line-height: var(--newport-component-survey-label-line-height);
+  letter-spacing: var(--newport-component-survey-question-letter-spacing);
 }
 
 .survey .survey-required {
-  color: var(--newport-system-color-brand-primary, #ff6a13);
+  color: var(--newport-component-survey-required-color);
 }
 
+/* single and multiple choice */
 .survey .survey-option {
   display: flex;
-  align-items: center;
-  gap: 10px;
-  min-height: 50px;
+  gap: var(--newport-component-survey-option-gap);
+  align-items: flex-start;
 }
 
-.survey .survey-option input {
+.survey .survey-control:focus-visible {
+  outline: var(--newport-component-survey-outline-width-2) solid var(--newport-component-survey-focus-color);
+  outline-offset: var(--newport-component-survey-outline-offset-3);
+}
+
+.survey .survey-option .survey-control {
   flex: none;
   box-sizing: border-box;
-  width: 22px;
-  height: 22px;
-  margin: 0;
-  border: 1px solid var(--newport-system-color-brand-secondary, #00b140);
+  width: 23px;
+  height: 23px;
+  margin: 13.5px 0 0;
+  border: var(--newport-component-survey-border-width-2) solid var(--newport-component-survey-control-border);
+  border-radius: 50%;
   background: none;
   appearance: none;
   cursor: pointer;
 }
 
-.survey .survey-option input:focus-visible {
-  outline: 2px solid var(--newport-system-color-text-primary, #fff);
-  outline-offset: 3px;
+.survey .survey-checkbox .survey-control {
+  width: 20px;
+  height: 20px;
+  margin-top: var(--newport-component-survey-margin-15);
+  border-radius: 0;
 }
 
-.survey .survey-radio .survey-option input {
-  border-radius: 50%;
-}
-
-.survey .survey-option input:checked {
-  background: radial-gradient(circle, var(--newport-system-color-brand-secondary, #00b140) 0 45%, transparent 50%);
-}
-
-.survey .survey-checkbox .survey-option input:checked {
-  background: var(--newport-system-color-brand-secondary, #00b140);
-  box-shadow: inset 0 0 0 4px var(--newport-system-color-surface-default, #000);
-}
-
-.survey .survey-option label {
-  font-size: 12px;
+.survey .survey-option-label {
+  font-size: var(--newport-component-survey-font-size-12);
+  font-weight: var(--newport-component-survey-font-weight);
+  line-height: var(--newport-component-survey-line-height-15);
+  letter-spacing: var(--newport-component-survey-question-letter-spacing);
   text-transform: uppercase;
   cursor: pointer;
 }
 
+/* the option text sets the row: 50px for one line, 65px for two, as on the live form */
+.survey .survey-option > .survey-option-label {
+  padding: var(--newport-component-survey-option-option-label-padding-top) 0 var(--newport-component-survey-option-option-label-padding-bottom);
+}
+
+/* rating scale: numbered points in a row, the meaning of its ends under them */
+.survey .survey-scale-wrap {
+  display: inline-flex;
+  flex-direction: column;
+  gap: var(--newport-component-survey-gap-8);
+  max-width: 100%;
+}
+
+.survey .survey-scale {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--newport-component-survey-gap-8);
+}
+
+.survey .survey-scale-point {
+  position: relative;
+}
+
+/* the radio stays in the page for keyboards and screen readers; its label is the visible point */
+.survey .survey-scale-point .survey-control {
+  position: absolute;
+  inset: 0;
+  margin: 0;
+  opacity: 0;
+  cursor: pointer;
+}
+
+/* the checked radio: a 15px dot inside the ring */
+.survey .survey-option .survey-control:checked {
+  background: radial-gradient(circle, var(--newport-component-survey-control-checked-background) 0 7.5px, transparent 8px);
+}
+
+.survey .survey-checkbox .survey-control:checked {
+  background: var(--newport-component-survey-control-checked-background);
+}
+
+.survey .survey-scale-point .survey-option-label {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  box-sizing: border-box;
+  min-width: 44px;
+  height: 44px;
+  padding: 0 var(--newport-component-survey-scale-point-option-label-padding-inline);
+  border: var(--newport-component-survey-border-width-2) solid var(--newport-component-survey-control-border);
+  border-radius: var(--newport-component-survey-radius-10);
+  font-size: var(--newport-component-survey-font-size-16);
+}
+
+.survey .survey-scale-point:has(:checked) .survey-option-label {
+  background: var(--newport-component-survey-control-checked-background);
+  color: var(--newport-component-survey-inverse-color);
+}
+
+.survey .survey-scale-point:has(:focus-visible) .survey-option-label {
+  outline: var(--newport-component-survey-outline-width-2) solid var(--newport-component-survey-focus-color);
+  outline-offset: var(--newport-component-survey-outline-offset-3);
+}
+
+.survey .survey-scale-ends {
+  display: flex;
+  gap: var(--newport-component-survey-scale-ends-gap);
+  justify-content: space-between;
+  font-size: var(--newport-component-survey-font-size-12);
+  line-height: var(--newport-component-survey-line-height-15);
+  text-transform: uppercase;
+}
+
+/* free text */
 .survey .survey-text .survey-label,
 .survey .survey-textarea .survey-label {
-  margin-bottom: 10px;
+  margin: 0;
+  padding: 0 var(--newport-component-survey-text-label-padding-inline);
+  font-size: var(--newport-component-survey-font-size-12);
+  font-weight: var(--newport-component-survey-label-font-weight);
+  line-height: var(--newport-component-survey-text-label-line-height);
+  letter-spacing: 0.25px;
   text-transform: uppercase;
 }
 
 .survey .survey-input {
-  box-sizing: border-box;
   display: block;
+  box-sizing: border-box;
   width: 100%;
-  height: 58px;
-  border: 2px solid var(--newport-system-color-border-input, #666);
-  padding: 0 16px;
-  background: var(--newport-system-color-surface-default, #000);
-  color: inherit;
+  height: 57px;
+  margin: 0;
+  padding: var(--newport-component-survey-padding-15) var(--newport-component-survey-padding-14) var(--newport-component-survey-padding-14);
+  border: var(--newport-component-survey-border-width-2) solid var(--newport-component-survey-input-border);
+  border-radius: 0;
+  background: var(--newport-component-survey-input-background);
+  color: var(--newport-component-survey-inverse-color);
   font: inherit;
-}
-
-.survey .survey-input::placeholder {
-  color: var(--newport-system-color-text-disabled, #888);
+  font-size: var(--newport-component-survey-font-size-16);
+  line-height: var(--newport-component-survey-input-line-height);
+  letter-spacing: 0.15px;
 }
 
 .survey textarea.survey-input {
   height: auto;
   min-height: 120px;
-  padding: 12px 16px;
+  resize: vertical;
 }
 
+.survey .survey-input:focus {
+  border-color: var(--newport-component-survey-control-border);
+  outline: none;
+}
+
+/* a question that needs attention: its message under it, its fields outlined */
+.survey .survey-error {
+  margin: var(--newport-component-survey-error-margin-top) 0 0;
+  color: var(--newport-component-survey-error-color);
+  font-size: var(--newport-component-survey-font-size-12);
+  line-height: var(--newport-component-survey-error-line-height);
+}
+
+.survey .survey-error[hidden] {
+  display: none;
+}
+
+.survey .survey-invalid .survey-input,
+.survey .survey-invalid .survey-option .survey-control,
+.survey .survey-invalid .survey-scale-point .survey-option-label {
+  border-color: var(--newport-component-survey-error-border);
+}
+
+.survey .survey-status {
+  font-size: var(--newport-component-survey-font-size-15);
+  line-height: var(--newport-component-survey-line-height-18);
+  text-align: center;
+}
+
+.survey .survey-status:not(:empty) {
+  margin: var(--newport-component-survey-status-shown-margin-top) 0 0;
+}
+
+.survey .survey-status-error {
+  color: var(--newport-component-survey-error-color);
+}
+
+/* Submit, and the home link under the survey */
 .survey .survey-submit,
 .survey .survey-home {
-  display: block;
+  display: flex;
+  align-items: center;
+  justify-content: center;
   box-sizing: border-box;
-  width: 240px;
+  min-width: 240px;
   max-width: 100%;
   height: 60px;
-  margin: 0 auto;
-  border: 0;
-  border-radius: 10px;
-  padding: 0 25px;
-  background: var(--newport-system-color-brand-primary, #ff5000);
-  color: var(--newport-system-color-text-primary, #fff);
-  font-family: var(--newport-system-typography-action-font-family, sans-serif);
-  font-size: 18px;
-  line-height: 60px;
+  margin: 21.6px auto 0;
+  padding: 0 var(--newport-component-survey-padding-25);
+  border: var(--newport-component-survey-submit-border-width) solid transparent;
+  border-radius: var(--newport-component-survey-radius-10);
+  background: var(--newport-component-survey-submit-background);
+  color: var(--newport-component-survey-submit-color);
+  font-family: var(--newport-component-survey-submit-font-family);
+  font-weight: var(--newport-component-survey-submit-font-weight);
+  font-size: var(--newport-component-survey-font-size-18);
+  line-height: var(--newport-component-survey-line-height-18);
+  letter-spacing: var(--newport-component-survey-submit-letter-spacing);
   text-align: center;
   text-decoration: none;
   text-transform: uppercase;
@@ -137,32 +278,75 @@ main > .section:has(> div > .survey) > div {
 }
 
 .survey .survey-home {
-  width: 304px;
-  margin-top: 100px;
+  width: fit-content;
+  margin-top: var(--newport-component-survey-home-margin-top);
 }
 
-.survey .survey-submit:disabled {
-  opacity: 0.5;
-  cursor: default;
+.survey .survey-submit[aria-disabled='true'] {
+  opacity: var(--newport-component-survey-submit-disabled-opacity);
+  cursor: progress;
 }
 
-.survey .survey-status {
-  min-height: 1.4em;
-  margin: 0 0 16px;
+.survey .survey-submit:focus-visible,
+.survey .survey-home:focus-visible {
+  outline: var(--newport-component-survey-outline-width-2) solid var(--newport-component-survey-focus-color);
+  outline-offset: var(--newport-component-survey-outline-offset-3);
 }
 
-.survey .survey-status.is-error {
-  color: var(--newport-system-color-border-error, #e03c31);
+/* the home link shows under the survey, once it is there */
+.survey.survey-loading .survey-home {
+  display: none;
 }
 
-.survey .survey-success {
-  margin: 40px 0;
-  font-size: 20px;
+/* Submit and the home link on hover and keyboard focus, as on the live form */
+.survey .survey-submit:focus-visible,
+.survey .survey-home:hover,
+.survey .survey-home:focus-visible,
+.survey .survey-submit:not([aria-disabled='true']):hover {
+  border-color: var(--newport-component-survey-submit-hover-border);
+  background: var(--newport-component-survey-submit-hover-background);
+}
+
+/* in place of the form: sent, ended, already answered or cannot load */
+.survey .survey-message {
+  padding: var(--newport-component-survey-padding-40) 0;
   text-align: center;
 }
 
-.survey .survey-input:focus-visible,
-.survey .survey-submit:focus-visible {
-  outline: 2px solid var(--newport-system-color-text-primary, #fff);
-  outline-offset: 3px;
+.survey .survey-message:focus {
+  outline: none;
+}
+
+.survey .survey-message-text {
+  font-size: var(--newport-component-survey-message-text-font-size);
+  line-height: var(--newport-component-survey-message-text-line-height);
+}
+
+.survey .survey-message-error .survey-message-text {
+  color: var(--newport-component-survey-error-color);
+}
+
+/* the live form's spacing changes at 768px and 769px, its intro size at 1200px */
+@media (width >= 768px) {
+  .survey .survey-submit {
+    margin-top: 37.33px;
+  }
+}
+
+@media (width > 768px) {
+  .survey .survey-intro {
+    margin-top: var(--newport-component-survey-intro-margin-top-md-up);
+  }
+
+  .survey .survey-label {
+    padding-top: 21.33px;
+  }
+}
+
+@media (width >= 1200px) {
+  .survey .survey-intro {
+    margin-top: var(--newport-component-survey-intro-margin-top-xl);
+    font-size: var(--newport-component-survey-font-size-18);
+    line-height: var(--newport-component-survey-intro-line-height-xl);
+  }
 }

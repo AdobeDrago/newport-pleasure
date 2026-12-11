@@ -1,0 +1,405 @@
+{
+  "data": [
+    {
+      "resourcePath": "/content/newport/en/secure/rewards/welcome-survey",
+      "programId": "329",
+      "title": "Welcome Survey",
+      "subTitle": "Earn +50 Pts",
+      "status": "Active",
+      "ctaLink": "/secure/rewards/welcome-survey.html",
+      "endDate": "2099-12-31T23:59:59Z",
+      "questions": [
+        {
+          "id": "Question 1",
+          "text": "1. Have you purchased cigarettes in the last 7 days?",
+          "type": "single",
+          "required": false,
+          "options": [
+            {
+              "value": "yes",
+              "label": "Yes"
+            },
+            {
+              "value": "no",
+              "label": "No"
+            }
+          ]
+        },
+        {
+          "id": "Question 2",
+          "text": "2. Which of the following cigarette brands have you purchased in the last 30 days? (You can choose more than one.) <em>Please scroll to find your brand on the alphabetical list. If your brand is not listed, please click on \"Other\"</em>",
+          "type": "multiple",
+          "required": false,
+          "options": [
+            {
+              "value": "24-7",
+              "label": "24/7"
+            },
+            {
+              "value": "305",
+              "label": "305"
+            },
+            {
+              "value": "basic",
+              "label": "Basic"
+            },
+            {
+              "value": "camel",
+              "label": "Camel"
+            },
+            {
+              "value": "chesterfield",
+              "label": "Chesterfield"
+            },
+            {
+              "value": "doral",
+              "label": "Doral"
+            },
+            {
+              "value": "first-class",
+              "label": "First Class"
+            },
+            {
+              "value": "fortuna",
+              "label": "Fortuna"
+            },
+            {
+              "value": "kool",
+              "label": "Kool"
+            },
+            {
+              "value": "l-m",
+              "label": "L&M"
+            },
+            {
+              "value": "lucky-strike",
+              "label": "Lucky Strike"
+            },
+            {
+              "value": "montego",
+              "label": "Montego"
+            },
+            {
+              "value": "marlboro-menthol",
+              "label": "Marlboro - Menthol"
+            },
+            {
+              "value": "marlboro-non-menthol",
+              "label": "Marlboro - Non-Menthol"
+            },
+            {
+              "value": "monarch",
+              "label": "Monarch"
+            },
+            {
+              "value": "natural-american-spirit",
+              "label": "Natural American Spirit"
+            },
+            {
+              "value": "newport",
+              "label": "Newport"
+            },
+            {
+              "value": "pall-mall",
+              "label": "Pall Mall"
+            },
+            {
+              "value": "salem",
+              "label": "Salem"
+            },
+            {
+              "value": "sonoma",
+              "label": "Sonoma"
+            },
+            {
+              "value": "seneca",
+              "label": "Seneca"
+            },
+            {
+              "value": "traffic",
+              "label": "Traffic"
+            },
+            {
+              "value": "wildhorse",
+              "label": "Wildhorse"
+            },
+            {
+              "value": "winston",
+              "label": "Winston"
+            },
+            {
+              "value": "other",
+              "label": "Other"
+            },
+            {
+              "value": "none-of-the-above",
+              "label": "None of the above"
+            }
+          ]
+        },
+        {
+          "id": "Question 3",
+          "text": "3. In the last 30 days, which <strong>ONE</strong> brand of cigarettes have you purchased the <strong>most</strong>?",
+          "type": "single",
+          "required": false,
+          "options": [
+            {
+              "value": "24-7",
+              "label": "24/7"
+            },
+            {
+              "value": "305",
+              "label": "305"
+            },
+            {
+              "value": "basic",
+              "label": "Basic"
+            },
+            {
+              "value": "camel",
+              "label": "Camel"
+            },
+            {
+              "value": "chesterfield",
+              "label": "Chesterfield"
+            },
+            {
+              "value": "doral",
+              "label": "Doral"
+            },
+            {
+              "value": "first-class",
+              "label": "First Class"
+            },
+            {
+              "value": "fortuna",
+              "label": "Fortuna"
+            },
+            {
+              "value": "kool",
+              "label": "Kool"
+            },
+            {
+              "value": "l-m",
+              "label": "L&M"
+            },
+            {
+              "value": "lucky-strike",
+              "label": "Lucky Strike"
+            },
+            {
+              "value": "montego",
+              "label": "Montego"
+            },
+            {
+              "value": "marlboro-menthol",
+              "label": "Marlboro - Menthol"
+            },
+            {
+              "value": "marlboro-non-menthol",
+              "label": "Marlboro - Non-Menthol"
+            },
+            {
+              "value": "monarch",
+              "label": "Monarch"
+            },
+            {
+              "value": "natural-american-spirit",
+              "label": "Natural American Spirit"
+            },
+            {
+              "value": "newport",
+              "label": "Newport"
+            },
+            {
+              "value": "pall-mall",
+              "label": "Pall Mall"
+            },
+            {
+              "value": "salem",
+              "label": "Salem"
+            },
+            {
+              "value": "sonoma",
+              "label": "Sonoma"
+            },
+            {
+              "value": "seneca",
+              "label": "Seneca"
+            },
+            {
+              "value": "traffic",
+              "label": "Traffic"
+            },
+            {
+              "value": "wildhorse",
+              "label": "Wildhorse"
+            },
+            {
+              "value": "winston",
+              "label": "Winston"
+            },
+            {
+              "value": "other",
+              "label": "Other"
+            },
+            {
+              "value": "none-of-the-above",
+              "label": "None of the above"
+            }
+          ]
+        },
+        {
+          "id": "Question 4",
+          "text": "4. How did you <strong>learn</strong> about Newport Rewards? Select as many that apply to you.",
+          "type": "multiple",
+          "required": false,
+          "options": [
+            {
+              "value": "store-clerk",
+              "label": "Store clerk"
+            },
+            {
+              "value": "on-pack-messaging-qr-code",
+              "label": "On-pack messaging/QR code"
+            },
+            {
+              "value": "signage-with-qr-code-outside-the-store",
+              "label": "Signage with QR code outside the store"
+            },
+            {
+              "value": "signage-with-qr-code-inside-the-store",
+              "label": "Signage with QR code inside the store"
+            },
+            {
+              "value": "friend-family-co-worker-told-me",
+              "label": "Friend/Family/Co-Worker told me"
+            },
+            {
+              "value": "newport-website",
+              "label": "Newport website"
+            },
+            {
+              "value": "newport-email-text-message",
+              "label": "Newport email/text message"
+            },
+            {
+              "value": "newport-brand-representative-in-store",
+              "label": "Newport brand representative in-store"
+            },
+            {
+              "value": "newport-mailer",
+              "label": "Newport mailer"
+            },
+            {
+              "value": "other",
+              "label": "Other"
+            }
+          ]
+        },
+        {
+          "id": "Question 5",
+          "text": "5. If you selected more than one answer in the last question, tell us which you found <strong>most impactful</strong>. Please skip if you only selected one answer in the last question.",
+          "type": "single",
+          "required": false,
+          "options": [
+            {
+              "value": "store-clerk",
+              "label": "Store clerk"
+            },
+            {
+              "value": "on-pack-messaging-qr-code",
+              "label": "On-pack messaging/QR code"
+            },
+            {
+              "value": "signage-with-qr-code-outside-the-store",
+              "label": "Signage with QR code outside the store"
+            },
+            {
+              "value": "signage-with-qr-code-inside-the-store",
+              "label": "Signage with QR code inside the store"
+            },
+            {
+              "value": "friend-family-co-worker-told-me",
+              "label": "Friend/Family/Co-Worker told me"
+            },
+            {
+              "value": "newport-website",
+              "label": "Newport website"
+            },
+            {
+              "value": "newport-email-text-message",
+              "label": "Newport email/text message"
+            },
+            {
+              "value": "newport-brand-representative-in-store",
+              "label": "Newport brand representative in-store"
+            },
+            {
+              "value": "newport-mailer",
+              "label": "Newport mailer"
+            },
+            {
+              "value": "other",
+              "label": "Other"
+            }
+          ]
+        },
+        {
+          "id": "Question 6",
+          "text": "6. Have you ever participated in any of the following nicotine brands' reward platforms?",
+          "type": "multiple",
+          "required": false,
+          "options": [
+            {
+              "value": "marlboro",
+              "label": "Marlboro"
+            },
+            {
+              "value": "kool",
+              "label": "Kool"
+            },
+            {
+              "value": "winston",
+              "label": "Winston"
+            },
+            {
+              "value": "zyn",
+              "label": "Zyn"
+            },
+            {
+              "value": "on",
+              "label": "on!"
+            },
+            {
+              "value": "copenhagen",
+              "label": "Copenhagen"
+            },
+            {
+              "value": "other",
+              "label": "Other"
+            },
+            {
+              "value": "none-of-the-above",
+              "label": "None of the above"
+            }
+          ]
+        },
+        {
+          "id": "Question 7",
+          "text": "7. Do you have any more questions about Newport Rewards?",
+          "type": "text",
+          "required": false,
+          "maxLength": 500
+        },
+        {
+          "id": "Question 8",
+          "text": "8. What are you most excited for with Newport Rewards?",
+          "type": "text",
+          "required": false,
+          "maxLength": 500
+        }
+      ]
+    }
+  ]
+}

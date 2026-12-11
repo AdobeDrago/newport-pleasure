@@ -1,0 +1,90 @@
+{
+  "data": [
+    {
+      "resourcePath": "/content/newport/en/secure/rewards/welcome-survey",
+      "programId": "329",
+      "title": "Rewards Feedback Survey",
+      "subTitle": "Earn +50 Pts",
+      "status": "Active",
+      "ctaLink": "/secure/rewards/welcome-survey.html",
+      "endDate": "2099-12-31T23:59:59Z",
+      "questions": [
+        {
+          "id": "favorite",
+          "text": "Which Newport Rewards perk do you like most?",
+          "type": "single",
+          "required": true,
+          "options": [
+            {
+              "value": "coupons",
+              "label": "Mobile coupons"
+            },
+            {
+              "value": "gift-cards",
+              "label": "Digital gift cards"
+            },
+            {
+              "value": "games",
+              "label": "Games and contests"
+            }
+          ]
+        },
+        {
+          "id": "channels",
+          "text": "How do you hear about new rewards? Select all that apply.",
+          "type": "multiple",
+          "required": true,
+          "options": [
+            {
+              "value": "email",
+              "label": "Email"
+            },
+            {
+              "value": "text",
+              "label": "Text message"
+            },
+            {
+              "value": "site",
+              "label": "Newport website"
+            }
+          ]
+        },
+        {
+          "id": "rating",
+          "text": "How likely are you to recommend Newport Rewards to a friend?",
+          "type": "rating",
+          "required": true,
+          "min": 0,
+          "max": 10,
+          "minLabel": "Not likely",
+          "maxLabel": "Very likely"
+        },
+        {
+          "id": "satisfaction",
+          "text": "How happy are you with the rewards catalog?",
+          "type": "rating",
+          "min": 1,
+          "max": 5,
+          "minLabel": "Not happy",
+          "maxLabel": "Very happy"
+        },
+        {
+          "id": "zip",
+          "text": "What is your ZIP code?",
+          "type": "text",
+          "placeholder": "12345",
+          "validation": {
+            "pattern": "^\\d{5}$",
+            "patternMessage": "Enter a 5-digit ZIP code."
+          }
+        },
+        {
+          "id": "comments",
+          "text": "Anything else you would like to tell us?",
+          "type": "long-text",
+          "maxLength": 300
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,7 @@
+{
+  "data": {
+    "success": false,
+    "errorCode": "ALREADY_SUBMITTED",
+    "errorMessage": "You have already completed this survey."
+  }
+}
