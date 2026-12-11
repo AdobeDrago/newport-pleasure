@@ -1,0 +1,13 @@
+{
+  "data": [
+    {
+      "resourcePath": "/content/newport/en/secure/rewards/welcome-survey",
+      "programId": "329",
+      "title": "Welcome Survey",
+      "subTitle": "Earn +50 Pts",
+      "status": "Active",
+      "ctaLink": "/secure/rewards/welcome-survey.html",
+      "endDate": "2099-12-31T23:59:59Z"
+    }
+  ]
+}

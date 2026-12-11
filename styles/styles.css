@@ -24,7 +24,9 @@
 @font-face {
   font-family: gt-america-fallback;
   size-adjust: 70%;
-  src: local("Arial Narrow"), local("Arial");
+
+  /* Android has no Arial: Roboto there, Liberation on Linux, so the fallback keeps its width */
+  src: local("Arial Narrow"), local("Arial"), local("Roboto Condensed"), local("Roboto"), local("Liberation Sans Narrow"), local("Liberation Sans");
 }
 
 @font-face {
@@ -912,5 +914,59 @@ main > .section.rewards-panel > .default-content-wrapper > .prosemirror-editor:f
   main > .section.lounge-comments > .default-content-wrapper p {
     font-size: var(--newport-system-typography-subheading-font-size-desktop, 28px);
     line-height: normal;
+  }
+}
+
+/* survey page header (Section Metadata style: survey-header): the centered green title and the
+   banner across the page, as on the live welcome survey */
+main > .section.survey-header {
+  margin: 0;
+  padding: 0;
+  text-align: center;
+}
+
+main > .section.survey-header > .default-content-wrapper {
+  max-width: none;
+  padding: 0;
+}
+
+/* the survey follows straight under the header, as on the live page */
+main > .section.survey-header + .section {
+  margin-top: 0;
+}
+
+main > .section.survey-header > .default-content-wrapper h2 {
+  margin: var(--newport-system-spacing-survey-title-margin-top-mobile) 0 0;
+  color: var(--newport-system-color-brand-secondary);
+  font-family: var(--newport-system-typography-heading-font-family);
+
+  /* one line on phones, with the web font or its fallback (which is a little wider) */
+  font-size: min(var(--newport-system-typography-survey-title-font-size-mobile), 14vw);
+  font-weight: var(--newport-system-typography-heading-font-weight);
+  line-height: var(--newport-system-typography-heading-line-height);
+  text-transform: uppercase;
+}
+
+main > .section.survey-header > .default-content-wrapper picture img {
+  display: block;
+  width: 100%;
+  height: auto;
+
+  /* the banner's shape (1440 x 288 on the live page) before it loads, so the page does not shift */
+  aspect-ratio: 5 / 1;
+  object-fit: cover;
+  margin-top: var(--newport-system-spacing-section-lead);
+}
+
+/* stylelint-disable-next-line no-descending-specificity -- a different section's paragraphs */
+main > .section.survey-header > .default-content-wrapper p {
+  margin: var(--newport-system-spacing-inset-field) var(--newport-system-spacing-inset-field) 0;
+}
+
+@media (width >= 992px) {
+  main > .section.survey-header > .default-content-wrapper h2 {
+    margin-top: var(--newport-system-spacing-survey-title-margin-top-desktop);
+    font-size: var(--newport-system-typography-survey-title-font-size-desktop);
+    line-height: var(--newport-system-typography-line-height-tight);
   }
 }
