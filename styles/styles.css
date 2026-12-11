@@ -963,6 +963,12 @@ main > .section.survey-header > .default-content-wrapper p {
   margin: var(--newport-system-spacing-inset-field) var(--newport-system-spacing-inset-field) 0;
 }
 
+/* the banner's paragraph on published pages: across the page */
+/* stylelint-disable-next-line no-descending-specificity -- a different section's paragraphs */
+main > .section.survey-header > .default-content-wrapper p:has(picture) {
+  margin: 0;
+}
+
 @media (width >= 992px) {
   main > .section.survey-header > .default-content-wrapper h2 {
     margin-top: var(--newport-system-spacing-survey-title-margin-top-desktop);
