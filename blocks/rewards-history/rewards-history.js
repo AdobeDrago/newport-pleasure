@@ -16,9 +16,9 @@
  * Above the table, date filters (All, Past 30 Days, Past 90 Days, Year to Date, Custom Range with
  * From and To dates) apply straight away, without reloading the page. The table lists the date
  * and time, the activity, its type (Earned, Redeemed, Deducted) with the redemption's status
- * (Pending, Fulfilled, Canceled) and the points, + earned and − spent. Below 576px each row shows
- * as a card; the rows keep their table roles. Load More adds a page of rows and moves focus to
- * the first one added.
+ * (Pending, Fulfilled, Canceled) and the points, + earned and − spent. It is a table at every
+ * width, as on the live site. Load More adds a page of rows and moves focus to the first one
+ * added.
  */
 
 import { pointsHistory, DEFAULT_ERROR } from '../../scripts/rewards-api.js';
@@ -41,7 +41,7 @@ const TEXT = {
   from: 'From',
   to: 'To',
   columns: {
-    date: 'Date', description: 'Activity', type: 'Type', points: 'Points',
+    date: 'Date', description: 'Account Activity', type: 'Type', points: 'Points',
   },
   caption: (range) => `Points activity, ${range}, newest first`,
   count: (shown, total) => `Showing ${shown} of ${total} ${total === 1 ? 'activity' : 'activities'}`,
@@ -128,8 +128,6 @@ const TIME_FORMAT = new Intl.DateTimeFormat('en-US', { hour: 'numeric', minute: 
 
 function cell(column, className) {
   const td = el('td', `${PREFIX}-cell ${PREFIX}-${className || column}`);
-  td.setAttribute('role', 'cell');
-  td.dataset.label = TEXT.columns[column];
   return td;
 }
 
@@ -140,7 +138,6 @@ function pointsText(points, zero) {
 
 function activityRow(row, content) {
   const tr = el('tr', `${PREFIX}-row ${PREFIX}-row-${row.type}`);
-  tr.setAttribute('role', 'row');
   tr.tabIndex = -1;
 
   const date = cell('date');
@@ -176,21 +173,16 @@ function activityRow(row, content) {
 
 function buildTable(rangeLabel) {
   const table = el('table', `${PREFIX}-table`);
-  table.setAttribute('role', 'table');
   const caption = el('caption', `${PREFIX}-caption`, TEXT.caption(rangeLabel));
   const thead = el('thead', `${PREFIX}-head`);
-  thead.setAttribute('role', 'rowgroup');
   const headRow = el('tr', `${PREFIX}-head-row`);
-  headRow.setAttribute('role', 'row');
   Object.entries(TEXT.columns).forEach(([key, label]) => {
     const th = el('th', `${PREFIX}-column ${PREFIX}-column-${key}`, label);
     th.scope = 'col';
-    th.setAttribute('role', 'columnheader');
     headRow.append(th);
   });
   thead.append(headRow);
   const tbody = el('tbody', `${PREFIX}-body`);
-  tbody.setAttribute('role', 'rowgroup');
   table.append(caption, thead, tbody);
   return { table, caption, tbody };
 }

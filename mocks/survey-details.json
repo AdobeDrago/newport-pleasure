@@ -13,7 +13,7 @@
           "id": "Question 1",
           "text": "1. Have you purchased cigarettes in the last 7 days?",
           "type": "single",
-          "required": true,
+          "required": false,
           "options": [
             {
               "value": "yes",
@@ -23,8 +23,7 @@
               "value": "no",
               "label": "No"
             }
-          ],
-          "requiredMessage": "Please tell us if you purchased cigarettes in the last 7 days."
+          ]
         },
         {
           "id": "Question 2",
@@ -142,7 +141,7 @@
           "id": "Question 3",
           "text": "3. In the last 30 days, which <strong>ONE</strong> brand of cigarettes have you purchased the <strong>most</strong>?",
           "type": "single",
-          "required": true,
+          "required": false,
           "options": [
             {
               "value": "24-7",

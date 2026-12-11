@@ -917,8 +917,10 @@ main > .section.rewards-panel > .default-content-wrapper > .prosemirror-editor:f
   }
 }
 
-/* survey page header (Section Metadata style: survey-header): the centered green title and the
-   banner across the page, as on the live welcome survey */
+/* survey page header (Section Metadata style: survey-header), as on the live welcome survey:
+   the centered green title, then the points band, then the banner across the page. Live content
+   starts 30px higher under its fixed header, so the title's top margins are 30px less than the
+   live 55px, 72px and 39.27px. */
 main > .section.survey-header {
   margin: 0;
   padding: 0;
@@ -926,6 +928,8 @@ main > .section.survey-header {
 }
 
 main > .section.survey-header > .default-content-wrapper {
+  display: flex;
+  flex-direction: column;
   max-width: none;
   padding: 0;
 }
@@ -936,16 +940,48 @@ main > .section.survey-header + .section {
 }
 
 main > .section.survey-header > .default-content-wrapper h2 {
-  margin: var(--newport-system-spacing-survey-title-margin-top-mobile) 0 0;
+  margin: 25px 0 0;
   color: var(--newport-system-color-brand-secondary);
   font-family: var(--newport-system-typography-heading-font-family);
-
-  /* one line on phones, with the web font or its fallback (which is a little wider) */
-  font-size: min(var(--newport-system-typography-survey-title-font-size-mobile), 14vw);
+  font-size: var(--newport-system-typography-survey-title-font-size-mobile);
   font-weight: var(--newport-system-typography-heading-font-weight);
   line-height: var(--newport-system-typography-heading-line-height);
   text-transform: uppercase;
 }
+
+/* the points band (live: the activity banner) above the banner image */
+/* stylelint-disable-next-line no-descending-specificity -- a different section's paragraphs */
+main > .section.survey-header > .default-content-wrapper p {
+  order: 1;
+  margin: var(--newport-system-spacing-section-lead) 0 0;
+  padding: var(--newport-system-spacing-rewards-space-14) var(--newport-system-spacing-rewards-space-10) var(--newport-system-spacing-inset-field) var(--newport-system-spacing-rewards-space-8);
+  font-family: var(--newport-system-typography-copy-font-family);
+  font-size: var(--newport-system-typography-label-font-size);
+  line-height: normal;
+  text-align: start;
+}
+
+/* the band's gold gradient text over its dark band: two layers, the gradient clipped to the text */
+/* stylelint-disable-next-line no-descending-specificity -- a different section's paragraphs */
+main > .section.survey-header > .default-content-wrapper p:not(:has(picture)) {
+  background:
+    linear-gradient(90deg, var(--newport-system-color-action-reward-background-start) 43.48%, var(--newport-system-color-action-reward-background-end)) text,
+    linear-gradient(var(--newport-system-color-surface-activity-band), var(--newport-system-color-surface-activity-band)) padding-box;
+  /* stylelint-disable-next-line property-no-vendor-prefix -- Safari still needs it for text */
+  -webkit-background-clip: text, padding-box;
+  -webkit-text-fill-color: transparent;
+}
+
+/* the banner: in a paragraph on published pages, on its own in the preview */
+/* stylelint-disable no-descending-specificity -- a different section's paragraphs */
+main > .section.survey-header > .default-content-wrapper > picture,
+main > .section.survey-header > .default-content-wrapper p:has(picture) {
+  order: 2;
+  margin: 0;
+  padding: 0;
+  background: none;
+}
+/* stylelint-enable no-descending-specificity */
 
 main > .section.survey-header > .default-content-wrapper picture img {
   display: block;
@@ -955,24 +991,18 @@ main > .section.survey-header > .default-content-wrapper picture img {
   /* the banner's shape (1440 x 288 on the live page) before it loads, so the page does not shift */
   aspect-ratio: 5 / 1;
   object-fit: cover;
-  margin-top: var(--newport-system-spacing-section-lead);
 }
 
-/* stylelint-disable-next-line no-descending-specificity -- a different section's paragraphs */
-main > .section.survey-header > .default-content-wrapper p {
-  margin: var(--newport-system-spacing-inset-field) var(--newport-system-spacing-inset-field) 0;
-}
-
-/* the banner's paragraph on published pages: across the page */
-/* stylelint-disable-next-line no-descending-specificity -- a different section's paragraphs */
-main > .section.survey-header > .default-content-wrapper p:has(picture) {
-  margin: 0;
-}
-
-@media (width >= 992px) {
+@media (width >= 768px) {
   main > .section.survey-header > .default-content-wrapper h2 {
-    margin-top: var(--newport-system-spacing-survey-title-margin-top-desktop);
+    margin-top: 42px;
     font-size: var(--newport-system-typography-survey-title-font-size-desktop);
-    line-height: var(--newport-system-typography-line-height-tight);
+  }
+}
+
+@media (width > 768px) {
+  main > .section.survey-header > .default-content-wrapper h2 {
+    margin-top: 9.27px;
+    line-height: 1.0909;
   }
 }

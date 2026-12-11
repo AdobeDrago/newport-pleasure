@@ -1,17 +1,17 @@
 /*
  * survey. Measured on www.newport-pleasure.com/secure/rewards/welcome-survey.html (the
- * aem-form-survey form). Mobile first; lg 992px layer.
+ * aem-form-survey form). Mobile first; the live sizes change at 768px, 769px and 1200px.
  */
 
 /* the form runs the width of the page, 15px from its edges, as on the live site */
 .survey-container > .survey-wrapper {
   max-width: none;
-  padding: 0 var(--newport-component-survey-container-wrapper-padding-inline);
+  padding: 0 var(--newport-component-survey-padding-15);
 }
 
 .survey {
   box-sizing: border-box;
-  padding: var(--newport-component-survey-padding-block) var(--newport-component-survey-padding-inline);
+  padding: var(--newport-component-survey-block-padding-block) var(--newport-component-survey-padding-40);
   color: var(--newport-component-survey-color);
   font-family: var(--newport-component-survey-font-family);
   letter-spacing: var(--newport-component-survey-letter-spacing);
@@ -36,15 +36,15 @@
 }
 
 .survey .survey-intro {
-  margin: var(--newport-component-survey-intro-margin-top) 0 0;
-  font-size: var(--newport-component-survey-intro-font-size);
-  line-height: var(--newport-component-survey-intro-line-height);
+  margin: 23.45px 0 0;
+  font-size: var(--newport-component-survey-font-size-15);
+  line-height: var(--newport-component-survey-line-height-18);
 }
 
 /* a question */
 .survey .survey-question {
   min-width: 0;
-  margin: 0 0 var(--newport-component-survey-question-margin-bottom);
+  margin: 0 0 var(--newport-component-survey-margin-15);
   padding: 0;
   border: 0;
 }
@@ -54,8 +54,8 @@
   box-sizing: border-box;
   width: 100%;
   margin: 0 0 var(--newport-component-survey-label-margin-bottom);
-  padding: var(--newport-component-survey-label-padding-top) 0 0;
-  font-size: var(--newport-component-survey-label-font-size);
+  padding: var(--newport-component-survey-padding-25) 0 0;
+  font-size: var(--newport-component-survey-font-size-16);
   line-height: var(--newport-component-survey-label-line-height);
   letter-spacing: var(--newport-component-survey-question-letter-spacing);
 }
@@ -68,13 +68,12 @@
 .survey .survey-option {
   display: flex;
   gap: var(--newport-component-survey-option-gap);
-  align-items: center;
-  min-height: 50px;
+  align-items: flex-start;
 }
 
 .survey .survey-control:focus-visible {
-  outline: var(--newport-component-survey-control-focus-outline-width) solid var(--newport-component-survey-focus-color);
-  outline-offset: 3px;
+  outline: var(--newport-component-survey-outline-width-2) solid var(--newport-component-survey-focus-color);
+  outline-offset: var(--newport-component-survey-outline-offset-3);
 }
 
 .survey .survey-option .survey-control {
@@ -82,8 +81,8 @@
   box-sizing: border-box;
   width: 23px;
   height: 23px;
-  margin: 0;
-  border: var(--newport-component-survey-option-control-border-width) solid var(--newport-component-survey-control-border);
+  margin: 13.5px 0 0;
+  border: var(--newport-component-survey-border-width-2) solid var(--newport-component-survey-control-border);
   border-radius: 50%;
   background: none;
   appearance: none;
@@ -93,30 +92,36 @@
 .survey .survey-checkbox .survey-control {
   width: 20px;
   height: 20px;
+  margin-top: var(--newport-component-survey-margin-15);
   border-radius: 0;
 }
 
 .survey .survey-option-label {
-  font-size: var(--newport-component-survey-option-label-font-size);
+  font-size: var(--newport-component-survey-font-size-12);
   font-weight: var(--newport-component-survey-font-weight);
-  line-height: var(--newport-component-survey-option-label-line-height);
+  line-height: var(--newport-component-survey-line-height-15);
   letter-spacing: var(--newport-component-survey-question-letter-spacing);
   text-transform: uppercase;
   cursor: pointer;
+}
+
+/* the option text sets the row: 50px for one line, 65px for two, as on the live form */
+.survey .survey-option > .survey-option-label {
+  padding: var(--newport-component-survey-option-option-label-padding-top) 0 var(--newport-component-survey-option-option-label-padding-bottom);
 }
 
 /* rating scale: numbered points in a row, the meaning of its ends under them */
 .survey .survey-scale-wrap {
   display: inline-flex;
   flex-direction: column;
-  gap: var(--newport-component-survey-scale-wrap-gap);
+  gap: var(--newport-component-survey-gap-8);
   max-width: 100%;
 }
 
 .survey .survey-scale {
   display: flex;
   flex-wrap: wrap;
-  gap: var(--newport-component-survey-scale-gap);
+  gap: var(--newport-component-survey-gap-8);
 }
 
 .survey .survey-scale-point {
@@ -149,35 +154,36 @@
   min-width: 44px;
   height: 44px;
   padding: 0 var(--newport-component-survey-scale-point-option-label-padding-inline);
-  border: var(--newport-component-survey-scale-point-option-label-border-width) solid var(--newport-component-survey-control-border);
-  border-radius: var(--newport-component-survey-scale-point-option-label-border-radius);
-  font-size: var(--newport-component-survey-scale-point-option-label-font-size);
+  border: var(--newport-component-survey-border-width-2) solid var(--newport-component-survey-control-border);
+  border-radius: var(--newport-component-survey-radius-10);
+  font-size: var(--newport-component-survey-font-size-16);
 }
 
 .survey .survey-scale-point:has(:checked) .survey-option-label {
   background: var(--newport-component-survey-control-checked-background);
-  color: var(--newport-component-survey-scale-checked-color);
+  color: var(--newport-component-survey-inverse-color);
 }
 
 .survey .survey-scale-point:has(:focus-visible) .survey-option-label {
-  outline: var(--newport-component-survey-scale-point-focus-option-label-outline-width) solid var(--newport-component-survey-focus-color);
-  outline-offset: 3px;
+  outline: var(--newport-component-survey-outline-width-2) solid var(--newport-component-survey-focus-color);
+  outline-offset: var(--newport-component-survey-outline-offset-3);
 }
 
 .survey .survey-scale-ends {
   display: flex;
   gap: var(--newport-component-survey-scale-ends-gap);
   justify-content: space-between;
-  font-size: var(--newport-component-survey-scale-ends-font-size);
-  line-height: var(--newport-component-survey-scale-ends-line-height);
+  font-size: var(--newport-component-survey-font-size-12);
+  line-height: var(--newport-component-survey-line-height-15);
   text-transform: uppercase;
 }
 
 /* free text */
 .survey .survey-text .survey-label,
 .survey .survey-textarea .survey-label {
+  margin: 0;
   padding: 0 var(--newport-component-survey-text-label-padding-inline);
-  font-size: var(--newport-component-survey-text-label-font-size);
+  font-size: var(--newport-component-survey-font-size-12);
   font-weight: var(--newport-component-survey-label-font-weight);
   line-height: var(--newport-component-survey-text-label-line-height);
   letter-spacing: 0.25px;
@@ -190,13 +196,13 @@
   width: 100%;
   height: 57px;
   margin: 0;
-  padding: var(--newport-component-survey-input-padding-top) var(--newport-component-survey-input-padding-inline) var(--newport-component-survey-input-padding-bottom);
-  border: var(--newport-component-survey-input-border-width) solid var(--newport-component-survey-input-border);
+  padding: var(--newport-component-survey-padding-15) var(--newport-component-survey-padding-14) var(--newport-component-survey-padding-14);
+  border: var(--newport-component-survey-border-width-2) solid var(--newport-component-survey-input-border);
   border-radius: 0;
   background: var(--newport-component-survey-input-background);
-  color: var(--newport-component-survey-input-color);
+  color: var(--newport-component-survey-inverse-color);
   font: inherit;
-  font-size: var(--newport-component-survey-input-font-size);
+  font-size: var(--newport-component-survey-font-size-16);
   line-height: var(--newport-component-survey-input-line-height);
   letter-spacing: 0.15px;
 }
@@ -208,15 +214,15 @@
 }
 
 .survey .survey-input:focus-visible {
-  outline: var(--newport-component-survey-input-focus-outline-width) solid var(--newport-component-survey-focus-color);
-  outline-offset: 3px;
+  outline: var(--newport-component-survey-outline-width-2) solid var(--newport-component-survey-focus-color);
+  outline-offset: var(--newport-component-survey-outline-offset-3);
 }
 
 /* a question that needs attention: its message under it, its fields outlined */
 .survey .survey-error {
   margin: var(--newport-component-survey-error-margin-top) 0 0;
   color: var(--newport-component-survey-error-color);
-  font-size: var(--newport-component-survey-error-font-size);
+  font-size: var(--newport-component-survey-font-size-12);
   line-height: var(--newport-component-survey-error-line-height);
 }
 
@@ -231,8 +237,8 @@
 }
 
 .survey .survey-status {
-  font-size: var(--newport-component-survey-status-font-size);
-  line-height: var(--newport-component-survey-status-line-height);
+  font-size: var(--newport-component-survey-font-size-15);
+  line-height: var(--newport-component-survey-line-height-18);
   text-align: center;
 }
 
@@ -254,16 +260,16 @@
   min-width: 240px;
   max-width: 100%;
   height: 60px;
-  margin: var(--newport-component-survey-submit-margin-top) auto 0;
-  padding: 0 var(--newport-component-survey-submit-padding-inline);
+  margin: 21.6px auto 0;
+  padding: 0 var(--newport-component-survey-padding-25);
   border: var(--newport-component-survey-submit-border-width) solid transparent;
-  border-radius: var(--newport-component-survey-submit-border-radius);
+  border-radius: var(--newport-component-survey-radius-10);
   background: var(--newport-component-survey-submit-background);
   color: var(--newport-component-survey-submit-color);
   font-family: var(--newport-component-survey-submit-font-family);
   font-weight: var(--newport-component-survey-submit-font-weight);
-  font-size: var(--newport-component-survey-submit-font-size);
-  line-height: var(--newport-component-survey-submit-line-height);
+  font-size: var(--newport-component-survey-font-size-18);
+  line-height: var(--newport-component-survey-line-height-18);
   letter-spacing: var(--newport-component-survey-submit-letter-spacing);
   text-align: center;
   text-decoration: none;
@@ -277,14 +283,14 @@
 }
 
 .survey .survey-submit[aria-disabled='true'] {
-  opacity: 0.5;
+  opacity: var(--newport-component-survey-submit-disabled-opacity);
   cursor: progress;
 }
 
 .survey .survey-submit:focus-visible,
 .survey .survey-home:focus-visible {
-  outline: var(--newport-component-survey-submit-focus-outline-width) solid var(--newport-component-survey-focus-color);
-  outline-offset: 3px;
+  outline: var(--newport-component-survey-outline-width-2) solid var(--newport-component-survey-focus-color);
+  outline-offset: var(--newport-component-survey-outline-offset-3);
 }
 
 /* the home link shows under the survey, once it is there */
@@ -294,7 +300,7 @@
 
 /* in place of the form: sent, ended, already answered or cannot load */
 .survey .survey-message {
-  padding: var(--newport-component-survey-message-padding-block) 0;
+  padding: var(--newport-component-survey-padding-40) 0;
   text-align: center;
 }
 
@@ -311,18 +317,27 @@
   color: var(--newport-component-survey-error-color);
 }
 
-@media (width >= 992px) {
+/* the live form's spacing changes at 768px and 769px, its intro size at 1200px */
+@media (width >= 768px) {
+  .survey .survey-submit {
+    margin-top: 37.33px;
+  }
+}
+
+@media (width > 768px) {
   .survey .survey-intro {
-    margin-top: var(--newport-component-survey-intro-margin-top-lg);
-    font-size: var(--newport-component-survey-intro-font-size-lg);
-    line-height: var(--newport-component-survey-intro-line-height-lg);
+    margin-top: var(--newport-component-survey-intro-margin-top-md-up);
   }
 
   .survey .survey-label {
-    padding-top: var(--newport-component-survey-label-padding-top-lg);
+    padding-top: 21.33px;
   }
+}
 
-  .survey .survey-submit {
-    margin-top: var(--newport-component-survey-submit-margin-top-lg);
+@media (width >= 1200px) {
+  .survey .survey-intro {
+    margin-top: var(--newport-component-survey-intro-margin-top-xl);
+    font-size: var(--newport-component-survey-font-size-18);
+    line-height: var(--newport-component-survey-intro-line-height-xl);
   }
 }
